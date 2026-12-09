@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>commit-to-learn · Learning Tracker</title>
+  <meta name="description" content="Daily learning log for DSA, SQL and System Design.">
+
+  <!-- Connect early so fonts and libraries download sooner -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://api.github.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/markdown.css">
+
+  <!-- Start loading the data straight away, in parallel with the scripts -->
+  <link rel="preload" href="data.json" as="fetch" crossorigin>
+
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#/" class="brand">
+        <span class="brand__mark" aria-hidden="true">&gt;_</span>
+        <span>commit-to-learn</span>
+      </a>
+      <div class="site-header__actions">
+        <button type="button" id="lock-btn" class="btn btn--ghost btn--sm" hidden></button>
+        <a href="#/new" id="add-btn" class="btn btn--primary btn--sm" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add entry
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" class="container" tabindex="-1">
+    <p class="muted loading">Loading…</p>
+  </main>
+
+  <footer class="site-footer container">
+    Data lives in <code>data.json</code> and <code>notes/</code> in this repo · every new entry is one commit
+  </footer>
+
+  <!-- Unlock dialog: the token is kept only in this browser -->
+  <dialog id="unlock-dialog" class="dialog">
+    <form method="dialog" id="unlock-form" class="dialog__body">
+      <h2 class="dialog__title">Unlock editing</h2>
+      <p class="muted">Paste your fine-grained GitHub token. It is saved only in this browser and never added to the repo.</p>
+      <label class="field">
+        <span class="field__label">GitHub token</span>
+        <input type="password" id="unlock-input" class="input" placeholder="github_pat_…" autocomplete="off" required>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="unlock-remember" checked>
+        Remember on this device (unticked: forget when the tab closes)
+      </label>
+      <p id="unlock-error" class="error" hidden></p>
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--ghost" id="unlock-cancel">Cancel</button>
+        <button type="submit" class="btn btn--primary" id="unlock-submit">Unlock</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

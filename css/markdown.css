@@ -1,0 +1,36 @@
+/* How rendered notes look. */
+.markdown { font-size: 15px; line-height: 1.7; color: #1f2937; overflow-wrap: anywhere; }
+.markdown > * + * { margin-top: 14px; }
+.markdown h1, .markdown h2, .markdown h3 { margin-top: 26px; }
+.markdown h1 { font-size: 26px; }
+.markdown h2 { font-size: 22px; }
+.markdown h3 { font-size: 18px; }
+.markdown > :first-child { margin-top: 0; }
+.markdown ul, .markdown ol { padding-left: 22px; margin-bottom: 0; }
+.markdown li + li { margin-top: 4px; }
+.markdown blockquote { margin-left: 0; padding: 4px 16px; border-left: 3px solid var(--border-strong); color: var(--muted); }
+.markdown hr { border: 0; border-top: 1px solid var(--border); }
+.markdown img { border-radius: 8px; }
+
+.markdown :not(pre) > code {
+  font-size: 13px;
+  background: var(--subtle);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.markdown table { border-collapse: collapse; width: 100%; display: block; overflow-x: auto; font-size: 14px; }
+.markdown th, .markdown td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+.markdown th { background: #f9fafb; }
+
+/* Code blocks (highlight.js adds the colours) */
+.markdown pre,
+.code-block pre { margin: 0; padding: 14px 16px; background: #0f172a; color: #e2e8f0; overflow-x: auto; font-size: 13px; line-height: 1.6; border-radius: 12px; }
+.markdown pre code.hljs { background: transparent; padding: 0; }
+.code-block { border-radius: 12px; overflow: hidden; background: #0f172a; }
+.code-block pre { border-radius: 0; }
+.code-block__head { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 6px 14px; background: #1e293b; color: #cbd5e1; font-family: var(--font-mono); font-size: 12px; }
+.code-block__copy { min-height: 30px; padding: 0 12px; border: 1px solid #475569; background: transparent; color: #e2e8f0; border-radius: 6px; font-size: 12px; cursor: pointer; }
+.code-block__copy:hover { background: #334155; }
+
+.markdown .mermaid { display: flex; justify-content: center; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: #fff; overflow-x: auto; }
