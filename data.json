@@ -1,33 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T18:10:24.925Z",
+  "updatedAt": "2026-12-09T18:10:54.735Z",
   "entries": [
-    {
-      "id": "2026-12-09-rank-employees-by-salary-per-department",
-      "date": "2026-12-09",
-      "track": "SQL",
-      "topic": "Window functions",
-      "title": "Rank employees by salary per department",
-      "difficulty": "Medium",
-      "status": "With hints",
-      "minutes": 20,
-      "keyIdea": "DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC)",
-      "links": [
-        {
-          "url": "https://leetcode.com/problems/department-top-three-salaries/",
-          "title": "185. Department Top Three Salaries"
-        },
-        {
-          "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
-          "title": "PostgreSQL: Window functions"
-        }
-      ],
-      "notesFile": "notes/2026-12-09-rank-employees-by-salary-per-department.md",
-      "revisit": "2026-12-12",
-      "revisions": [],
-      "createdAt": "2026-12-09T10:00:00.000Z",
-      "updatedAt": "2026-12-09T10:00:00.000Z"
-    },
     {
       "id": "2026-12-08-design-a-tee-time-waitlist",
       "date": "2026-12-08",
