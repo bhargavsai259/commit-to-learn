@@ -1,27 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T12:00:00.000Z",
+  "updatedAt": "2026-12-09T18:10:24.925Z",
   "entries": [
-    {
-      "id": "2026-12-09-longest-substring-without-repeating-characters",
-      "date": "2026-12-09",
-      "track": "DSA",
-      "topic": "Sliding Window",
-      "title": "Longest Substring Without Repeating Characters",
-      "difficulty": "Medium",
-      "status": "Solved",
-      "minutes": 35,
-      "keyIdea": "Keep a window with no repeats: grow it on the right, shrink it from the left when a character repeats.",
-      "links": [
-        { "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/", "title": "3. Longest Substring Without Repeating Characters" },
-        { "url": "https://www.youtube.com/results?search_query=sliding+window+longest+substring", "title": "Sliding window explained" }
-      ],
-      "notesFile": "notes/2026-12-09-longest-substring-without-repeating-characters.md",
-      "revisit": "2026-12-12",
-      "revisions": [],
-      "createdAt": "2026-12-09T11:00:00.000Z",
-      "updatedAt": "2026-12-09T11:00:00.000Z"
-    },
     {
       "id": "2026-12-09-rank-employees-by-salary-per-department",
       "date": "2026-12-09",
@@ -33,8 +13,14 @@
       "minutes": 20,
       "keyIdea": "DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC)",
       "links": [
-        { "url": "https://leetcode.com/problems/department-top-three-salaries/", "title": "185. Department Top Three Salaries" },
-        { "url": "https://www.postgresql.org/docs/current/tutorial-window.html", "title": "PostgreSQL: Window functions" }
+        {
+          "url": "https://leetcode.com/problems/department-top-three-salaries/",
+          "title": "185. Department Top Three Salaries"
+        },
+        {
+          "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+          "title": "PostgreSQL: Window functions"
+        }
       ],
       "notesFile": "notes/2026-12-09-rank-employees-by-salary-per-department.md",
       "revisit": "2026-12-12",
@@ -69,7 +55,12 @@
       "status": "Solved",
       "minutes": 25,
       "keyIdea": "Move the shorter side inward; the taller side can never do better.",
-      "links": [{ "url": "https://leetcode.com/problems/container-with-most-water/", "title": "11. Container With Most Water" }],
+      "links": [
+        {
+          "url": "https://leetcode.com/problems/container-with-most-water/",
+          "title": "11. Container With Most Water"
+        }
+      ],
       "notesFile": null,
       "revisit": "2026-12-11",
       "revisions": [],
@@ -86,7 +77,12 @@
       "status": "Solved",
       "minutes": 10,
       "keyIdea": "Map each value to its index in one pass; look up target - x.",
-      "links": [{ "url": "https://leetcode.com/problems/two-sum/", "title": "1. Two Sum" }],
+      "links": [
+        {
+          "url": "https://leetcode.com/problems/two-sum/",
+          "title": "1. Two Sum"
+        }
+      ],
       "notesFile": null,
       "revisit": "2026-12-09",
       "revisions": [],
@@ -103,7 +99,12 @@
       "status": "Solved",
       "minutes": 12,
       "keyIdea": "LEFT JOIN orders and keep rows WHERE o.id IS NULL.",
-      "links": [{ "url": "https://leetcode.com/problems/customers-who-never-order/", "title": "183. Customers Who Never Order" }],
+      "links": [
+        {
+          "url": "https://leetcode.com/problems/customers-who-never-order/",
+          "title": "183. Customers Who Never Order"
+        }
+      ],
       "notesFile": null,
       "revisit": "2026-12-09",
       "revisions": [],
@@ -120,7 +121,12 @@
       "status": "Couldn't solve",
       "minutes": 45,
       "keyIdea": "At each step one half is sorted: check if the target is inside that half.",
-      "links": [{ "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/", "title": "33. Search in Rotated Sorted Array" }],
+      "links": [
+        {
+          "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+          "title": "33. Search in Rotated Sorted Array"
+        }
+      ],
       "notesFile": null,
       "revisit": "2026-12-07",
       "revisions": [],
