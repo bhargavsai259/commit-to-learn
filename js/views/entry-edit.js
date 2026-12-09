@@ -5,6 +5,7 @@ import { describeLink, normalizeUrl } from "../utils/links.js";
 import { renderMarkdown } from "../utils/markdown.js";
 import { esc, icon, toast } from "../utils/html.js";
 import { go } from "../router.js";
+import { confirmDelete } from "./entry-detail.js";
 
 const options = (list, selected) => list.map((o) => `<option ${o === selected ? "selected" : ""}>${esc(o)}</option>`).join("");
 
@@ -107,6 +108,7 @@ export async function render(el, id) {
             <label class="field"><span class="field__label">Commit message</span>
               <input id="commit-msg" class="input" value="Update: ${esc(entry.title)}"></label>
             <p class="error" id="edit-error" hidden></p>
+            <button type="button" class="btn btn--danger" id="delete-btn">${icon.trash} Delete this entry</button>
           </section>
         </aside>
       </div>
@@ -214,6 +216,8 @@ export async function render(el, id) {
     links.splice(Number(btn.dataset.remove), 1);
     drawLinks();
   });
+
+  el.querySelector("#delete-btn").addEventListener("click", (e) => confirmDelete(entry, e.currentTarget));
 
   // ----- save -----
   form.addEventListener("submit", async (e) => {

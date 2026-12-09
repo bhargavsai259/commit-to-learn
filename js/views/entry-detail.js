@@ -5,7 +5,8 @@ import { fmt, addDays, todayISO, daysBetween } from "../utils/dates.js";
 import { formatMinutes } from "../utils/stats.js";
 import { describeLink } from "../utils/links.js";
 import { renderMarkdown } from "../utils/markdown.js";
-import { esc, safeUrl, trackBadge, statusBadge, chip, icon } from "../utils/html.js";
+import { esc, safeUrl, trackBadge, statusBadge, chip, icon, toast } from "../utils/html.js";
+import { go } from "../router.js";
 
 function timeline(entry) {
   const items = [
@@ -57,6 +58,27 @@ function linksHtml(links) {
     .join("");
 }
 
+/** Ask, then delete the entry and go back to the list. */
+export async function confirmDelete(entry, btn) {
+  const ok = confirm(
+    `Delete "${entry.title}"?\n\nThis removes the entry${entry.notesFile ? " and its notes file" : ""} in one commit. ` +
+      `You can still get it back from the repo's commit history on GitHub.`
+  );
+  if (!ok) return;
+  const label = btn.innerHTML;
+  btn.disabled = true;
+  btn.textContent = "Deleting…";
+  try {
+    await store.deleteEntry(entry.id);
+    toast("Entry deleted.", "success");
+    go("#/");
+  } catch (err) {
+    toast(`Could not delete: ${err.message}`, "error");
+    btn.disabled = false;
+    btn.innerHTML = label;
+  }
+}
+
 export async function render(el, id) {
   const entry = store.getEntry(id);
   if (!entry) {
@@ -80,6 +102,7 @@ export async function render(el, id) {
         ${older ? `<a class="btn btn--sm" href="#/entry/${encodeURIComponent(older.id)}">← Previous</a>` : ""}
         ${newer ? `<a class="btn btn--sm" href="#/entry/${encodeURIComponent(newer.id)}">Next →</a>` : ""}
         ${owner ? `<a class="btn btn--primary btn--sm" href="#/entry/${encodeURIComponent(entry.id)}/edit">${icon.edit} Edit</a>` : ""}
+        ${owner ? `<button type="button" class="btn btn--danger btn--sm" id="delete-btn">${icon.trash} Delete</button>` : ""}
       </div>
     </nav>
 
@@ -115,6 +138,8 @@ export async function render(el, id) {
         </section>
       </aside>
     </div>`;
+
+  el.querySelector("#delete-btn")?.addEventListener("click", (e) => confirmDelete(entry, e.currentTarget));
 
   if (entry.notesFile) {
     const body = el.querySelector("#notes-body");

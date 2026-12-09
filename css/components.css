@@ -46,6 +46,8 @@
 .btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
 .btn--primary:hover { background: #1f2937; color: #fff; }
 .btn--ghost { border-color: transparent; background: transparent; }
+.btn--danger { color: #991b1b; border-color: #fecaca; background: var(--surface); }
+.btn--danger:hover { background: #fee2e2; color: #7f1d1d; }
 .btn--sm { min-height: 38px; padding: 0 14px; }
 
 .icon-btn {

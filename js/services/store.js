@@ -178,6 +178,40 @@ export async function saveEntry(entry, { note, message } = {}) {
   return updated;
 }
 
+/** Delete an entry and its notes file in one commit. */
+export async function deleteEntry(id) {
+  const entry = getEntry(id);
+  if (!entry) throw new Error("Entry not found");
+  const now = new Date().toISOString();
+
+  let next;
+  await github.commitFiles(async () => {
+    const latestText = await github.readFile(CONFIG.dataPath);
+    const latest = latestText ? parseData(latestText) : structuredClone(EMPTY);
+    latest.entries = latest.entries.filter((e) => e.id !== id);
+    latest.updatedAt = now;
+    next = latest;
+
+    const files = [{ path: CONFIG.dataPath, content: JSON.stringify(latest, null, 2) + "\n" }];
+    // Only delete the note if it really exists, or GitHub rejects the commit.
+    if (entry.notesFile && (await github.readFile(entry.notesFile)) !== null) {
+      files.push({ path: entry.notesFile, delete: true });
+    }
+    return files;
+  }, `Delete: ${entry.title}`);
+
+  data = next;
+  persist();
+  notes.delete(id);
+  try {
+    const all = noteCache();
+    delete all[id];
+    sessionStorage.setItem(NOTE_CACHE_KEY, JSON.stringify(all));
+  } catch {
+    /* ignore */
+  }
+}
+
 /** Mark today's revision as done and schedule the next one. */
 export async function markRevised(id, result = "Revised") {
   const entry = getEntry(id);

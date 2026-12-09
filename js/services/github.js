@@ -75,7 +75,12 @@ export async function commitFiles(buildFiles, message) {
         method: "POST",
         body: {
           base_tree: parent.tree.sha,
-          tree: files.map((f) => ({ path: f.path, mode: "100644", type: "blob", content: f.content })),
+          // { path, delete: true } removes a file; otherwise { path, content } writes it.
+          tree: files.map((f) =>
+            f.delete
+              ? { path: f.path, mode: "100644", type: "blob", sha: null }
+              : { path: f.path, mode: "100644", type: "blob", content: f.content }
+          ),
         },
       })
     ).json();
