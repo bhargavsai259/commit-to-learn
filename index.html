@@ -1,65 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>commit-to-learn · Learning Tracker</title>
-  <meta name="description" content="Daily learning log for DSA, SQL and System Design.">
+  <title>commit-to-learn</title>
+  <meta name="description" content="My learning notes, organised by category, one commit at a time.">
+  <meta name="color-scheme" content="dark light">
 
-  <!-- Connect early so fonts and libraries download sooner -->
+  <!-- Apply the saved theme before anything paints (dark by default) -->
+  <script>
+    try {
+      var t = localStorage.getItem("ctl_theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://api.github.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.56.0/dist/tabler-icons.min.css">
 
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/markdown.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/content.css">
+  <link rel="stylesheet" href="css/editor.css">
 
-  <!-- Start loading the data straight away, in parallel with the scripts -->
-  <link rel="preload" href="data.json" as="fetch" crossorigin>
-
+  <link rel="preload" href="index.json" as="fetch" crossorigin>
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a href="#/" class="brand">
-        <span class="brand__mark" aria-hidden="true">&gt;_</span>
-        <span>commit-to-learn</span>
-      </a>
-      <div class="site-header__actions">
-        <button type="button" id="lock-btn" class="btn btn--ghost btn--sm" hidden></button>
-        <a href="#/new" id="add-btn" class="btn btn--primary btn--sm" hidden>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          Add entry
-        </a>
-      </div>
+  <header class="topbar">
+    <button type="button" class="icon-btn topbar__menu" id="menu-btn" aria-label="Open the sidebar"><i class="ti ti-menu-2"></i></button>
+    <a href="#/" class="brand" aria-label="commit-to-learn home">
+      <span class="brand__mark" aria-hidden="true">&gt;_</span>
+      <span class="brand__name">commit-to-learn</span>
+    </a>
+    <button type="button" class="search-trigger" id="search-btn">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <span>Search notes</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="topbar__actions">
+      <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch theme"><i class="ti ti-sun"></i></button>
+      <a href="#/help" class="icon-btn" aria-label="Help" title="Help"><i class="ti ti-help"></i></a>
+      <button type="button" class="btn btn--ghost btn--sm" id="lock-btn" hidden></button>
+      <a href="#/new" class="btn btn--primary btn--sm" id="new-btn" hidden><i class="ti ti-plus" aria-hidden="true"></i><span>New</span></a>
     </div>
   </header>
 
-  <main id="app" class="container" tabindex="-1">
-    <p class="muted loading">Loading…</p>
-  </main>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Categories"></aside>
+    <div class="scrim" id="scrim" hidden></div>
+    <main class="main" id="app" tabindex="-1">
+      <p class="muted pad">Loading…</p>
+    </main>
+  </div>
 
-  <footer class="site-footer container">
-    Data lives in <code>data.json</code> and <code>notes/</code> in this repo · every new entry is one commit
-  </footer>
-
-  <!-- Unlock dialog: the token is kept only in this browser -->
+  <!-- Unlock: the token is kept only in this browser -->
   <dialog id="unlock-dialog" class="dialog">
     <form method="dialog" id="unlock-form" class="dialog__body">
       <h2 class="dialog__title">Unlock editing</h2>
-      <p class="muted">Paste your fine-grained GitHub token. It is saved only in this browser and never added to the repo.</p>
+      <p class="muted">Paste your fine-grained GitHub token. It's saved only in this browser and never added to the repo.</p>
       <label class="field">
         <span class="field__label">GitHub token</span>
         <input type="password" id="unlock-input" class="input" placeholder="github_pat_…" autocomplete="off" required>
       </label>
       <label class="check">
         <input type="checkbox" id="unlock-remember" checked>
-        Remember on this device (unticked: forget when the tab closes)
+        Remember on this device
       </label>
       <p id="unlock-error" class="error" hidden></p>
       <div class="dialog__actions">
@@ -67,6 +76,21 @@
         <button type="submit" class="btn btn--primary" id="unlock-submit">Unlock</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- Reused for small forms and confirmations -->
+  <dialog id="app-dialog" class="dialog"></dialog>
+
+  <!-- Search (Ctrl K) -->
+  <dialog id="search-dialog" class="dialog dialog--search">
+    <div class="search">
+      <div class="search__bar">
+        <i class="ti ti-search" aria-hidden="true"></i>
+        <input type="search" id="search-input" placeholder="Search records and sections" autocomplete="off" aria-label="Search">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="search__results" id="search-results" role="listbox"></ul>
+    </div>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

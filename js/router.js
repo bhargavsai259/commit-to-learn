@@ -1,42 +1,58 @@
 // Hash routes work on GitHub Pages with no server setup:
-//   #/                      home
-//   #/new                   add entry
-//   #/entry/<id>            entry detail
-//   #/entry/<id>/edit       edit entry
+//   #/                 home (all categories)
+//   #/c/<path>         a category or subsection, e.g. #/c/sql/joins
+//   #/r/<path>         a record, e.g. #/r/sql/joins/customers-who-never-order
+//   #/new/<path>       new record inside a section (#/new picks one)
+//   #/edit/<path>      edit a record
+//   #/help             how to use the app
 
 import * as home from "./views/home.js";
-import * as entryForm from "./views/entry-form.js";
-import * as entryDetail from "./views/entry-detail.js";
-import * as entryEdit from "./views/entry-edit.js";
+import * as section from "./views/section.js";
+import * as record from "./views/record.js";
+import * as recordForm from "./views/record-form.js";
+import * as help from "./views/help.js";
+import { setCurrent } from "./ui/sidebar.js";
+import { esc } from "./ui/dom.js";
 
 const routes = [
-  { pattern: /^\/?$/, view: home, live: true },
-  { pattern: /^\/new$/, view: entryForm, live: false },
-  { pattern: /^\/entry\/([^/]+)\/edit$/, view: entryEdit, live: false },
-  { pattern: /^\/entry\/([^/]+)$/, view: entryDetail, live: true },
+  { pattern: /^\/?$/, view: home, kind: "home", live: true },
+  { pattern: /^\/c\/(.+)$/, view: section, kind: "section", live: true },
+  { pattern: /^\/r\/(.+)$/, view: record, kind: "record", live: true },
+  { pattern: /^\/new(?:\/(.+))?$/, view: recordForm, kind: "new", live: false },
+  { pattern: /^\/edit\/(.+)$/, view: recordForm, kind: "edit", live: false },
+  { pattern: /^\/help$/, view: help, kind: "help", live: true },
 ];
 
 let container;
 let current;
+let leaveGuard = null;
+
+/** A view can block navigation (e.g. unsaved changes). Return true to allow leaving. */
+export const setLeaveGuard = (fn) => (leaveGuard = fn);
 
 function match() {
-  const path = location.hash.replace(/^#/, "") || "/";
+  const path = decodeURIComponent(location.hash.replace(/^#/, "")) || "/";
   for (const r of routes) {
     const m = path.match(r.pattern);
-    if (m) return { route: r, params: m.slice(1).map(decodeURIComponent) };
+    if (m) return { route: r, param: (m[1] || "").replace(/\/+$/, "") };
   }
-  return { route: routes[0], params: [] };
+  return { route: routes[0], param: "" };
 }
 
+let lastHash = location.hash;
+
 export async function render({ keepScroll = false } = {}) {
-  const { route, params } = match();
+  const { route, param } = match();
   current = route;
-  if (!keepScroll) window.scrollTo(0, 0);
+  leaveGuard = null;
+  lastHash = location.hash;
+  setCurrent(route.kind, param);
+  if (!keepScroll) container.scrollTo?.(0, 0), window.scrollTo(0, 0);
   try {
-    await route.view.render(container, ...params);
+    await route.view.render(container, param, route.kind);
   } catch (err) {
     console.error(err);
-    container.innerHTML = `<div class="card empty"><h2>Something went wrong</h2><p class="muted">${String(err.message || err)}</p><a class="btn" href="#/">Go home</a></div>`;
+    container.innerHTML = `<div class="page"><div class="empty"><i class="ti ti-alert-triangle"></i><h2>Something went wrong</h2><p>${esc(err.message || err)}</p><a class="btn" href="#/">Go home</a></div></div>`;
   }
 }
 
@@ -47,7 +63,13 @@ export function refreshIfLive() {
 
 export function startRouter(el) {
   container = el;
-  window.addEventListener("hashchange", () => render());
+  window.addEventListener("hashchange", () => {
+    if (leaveGuard && !leaveGuard()) {
+      history.replaceState(null, "", lastHash || "#/"); // stay on the page
+      return;
+    }
+    render();
+  });
   return render();
 }
 
