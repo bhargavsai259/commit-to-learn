@@ -1,4 +1,4 @@
-# commit-to-learn
+# commit-to-learn  [![pages-build-deployment](https://github.com/bhargavsai259/commit-to-learn/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/bhargavsai259/commit-to-learn/actions/workflows/pages/pages-build-deployment)
 
 My daily learning log for **DSA, SQL and System Design**, learning in public.
 Every new entry is one commit.
