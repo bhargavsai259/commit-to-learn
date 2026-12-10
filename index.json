@@ -1,16 +1,12 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10T08:32:53.556Z",
+  "updatedAt": "2026-12-10T08:33:13.820Z",
   "sections": [
     {
       "path": "system-design",
       "name": "System design",
       "icon": "topology-star",
       "color": "green"
-    },
-    {
-      "path": "system-design/queues",
-      "name": "Queues"
     },
     {
       "path": "dsa",
@@ -30,14 +26,6 @@
     }
   ],
   "records": [
-    {
-      "path": "system-design/queues/design-a-tee-time-waitlist",
-      "title": "Design a tee-time waitlist",
-      "created": "2026-12-08",
-      "updated": "2026-12-08",
-      "links": [],
-      "summary": "Key idea: One queue per tee time; on a cancellation, offer the slot to the next person with a short hold. Requirements Players join a waitlist for a full tee t…"
-    },
     {
       "path": "dsa/two-pointers/container-with-most-water",
       "title": "Container With Most Water",
