@@ -1,0 +1,106 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-10T08:00:30.322Z",
+  "sections": [
+    {
+      "path": "system-design",
+      "name": "System design",
+      "icon": "topology-star",
+      "color": "green"
+    },
+    {
+      "path": "system-design/queues",
+      "name": "Queues"
+    },
+    {
+      "path": "dsa",
+      "name": "DSA",
+      "icon": "binary-tree",
+      "color": "blue"
+    },
+    {
+      "path": "dsa/two-pointers",
+      "name": "Two Pointers"
+    },
+    {
+      "path": "dsa/hashing",
+      "name": "Hashing"
+    },
+    {
+      "path": "sql",
+      "name": "SQL",
+      "icon": "database",
+      "color": "orange"
+    },
+    {
+      "path": "sql/joins",
+      "name": "Joins"
+    },
+    {
+      "path": "dsa/binary-search",
+      "name": "Binary Search"
+    }
+  ],
+  "records": [
+    {
+      "path": "system-design/queues/design-a-tee-time-waitlist",
+      "title": "Design a tee-time waitlist",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "links": [],
+      "summary": "Key idea: One queue per tee time; on a cancellation, offer the slot to the next person with a short hold. Requirements Players join a waitlist for a full tee t…"
+    },
+    {
+      "path": "dsa/two-pointers/container-with-most-water",
+      "title": "Container With Most Water",
+      "created": "2026-12-08",
+      "updated": "2026-12-08",
+      "links": [
+        {
+          "url": "https://leetcode.com/problems/container-with-most-water/",
+          "title": "11. Container With Most Water"
+        }
+      ],
+      "summary": "Key idea: Move the shorter side inward; the taller side can never do better."
+    },
+    {
+      "path": "dsa/hashing/two-sum",
+      "title": "Two Sum",
+      "created": "2026-12-07",
+      "updated": "2026-12-07",
+      "links": [
+        {
+          "url": "https://leetcode.com/problems/two-sum/",
+          "title": "1. Two Sum"
+        }
+      ],
+      "summary": "Key idea: Map each value to its index in one pass; look up target - x."
+    },
+    {
+      "path": "sql/joins/customers-who-never-order",
+      "title": "Customers Who Never Order",
+      "created": "2026-12-07",
+      "updated": "2026-12-07",
+      "links": [
+        {
+          "url": "https://leetcode.com/problems/customers-who-never-order/",
+          "title": "183. Customers Who Never Order"
+        }
+      ],
+      "summary": "Key idea: LEFT JOIN orders and keep rows WHERE o.id IS NULL."
+    },
+    {
+      "path": "dsa/binary-search/search-in-rotated-sorted-array",
+      "title": "Search in Rotated Sorted Array",
+      "created": "2026-12-06",
+      "updated": "2026-12-06",
+      "links": [
+        {
+          "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+          "title": "33. Search in Rotated Sorted Array"
+        }
+      ],
+      "summary": "Key idea: At each step one half is sorted: check if the target is inside that half."
+    }
+  ]
+}

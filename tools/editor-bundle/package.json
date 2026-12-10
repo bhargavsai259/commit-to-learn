@@ -1,0 +1,26 @@
+{
+  "name": "ctl-editor-bundle",
+  "private": true,
+  "description": "Rebuilds vendor/tiptap.bundle.js. Only needed if you want to update the editor libraries.",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --format=esm --minify --legal-comments=eof --outfile=../../vendor/tiptap.bundle.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "@tiptap/core": "2.27.3",
+    "@tiptap/pm": "2.27.3",
+    "@tiptap/starter-kit": "2.27.3",
+    "@tiptap/extension-link": "2.27.3",
+    "@tiptap/extension-placeholder": "2.27.3",
+    "@tiptap/extension-task-list": "2.27.3",
+    "@tiptap/extension-task-item": "2.27.3",
+    "@tiptap/extension-table": "2.27.3",
+    "@tiptap/extension-table-row": "2.27.3",
+    "@tiptap/extension-table-cell": "2.27.3",
+    "@tiptap/extension-table-header": "2.27.3",
+    "@tiptap/extension-image": "2.27.3",
+    "@tiptap/extension-code-block-lowlight": "2.27.3",
+    "lowlight": "3.3.0",
+    "tiptap-markdown": "0.8.10"
+  }
+}
