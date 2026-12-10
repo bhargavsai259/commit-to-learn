@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10T08:00:30.322Z",
+  "updatedAt": "2026-12-10T08:31:55.075Z",
   "sections": [
     {
       "path": "system-design",
@@ -88,19 +88,6 @@
         }
       ],
       "summary": "Key idea: LEFT JOIN orders and keep rows WHERE o.id IS NULL."
-    },
-    {
-      "path": "dsa/binary-search/search-in-rotated-sorted-array",
-      "title": "Search in Rotated Sorted Array",
-      "created": "2026-12-06",
-      "updated": "2026-12-06",
-      "links": [
-        {
-          "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
-          "title": "33. Search in Rotated Sorted Array"
-        }
-      ],
-      "summary": "Key idea: At each step one half is sorted: check if the target is inside that half."
     }
   ]
 }
