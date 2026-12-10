@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10T08:31:55.075Z",
+  "updatedAt": "2026-12-10T08:32:13.826Z",
   "sections": [
     {
       "path": "system-design",
@@ -35,10 +35,6 @@
     {
       "path": "sql/joins",
       "name": "Joins"
-    },
-    {
-      "path": "dsa/binary-search",
-      "name": "Binary Search"
     }
   ],
   "records": [
