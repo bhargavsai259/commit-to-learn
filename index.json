@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10T08:33:38.907Z",
+  "updatedAt": "2026-12-10T08:36:01.448Z",
   "sections": [
     {
       "path": "system-design",
@@ -19,6 +19,12 @@
       "name": "SQL",
       "icon": "database",
       "color": "orange"
+    },
+    {
+      "path": "dsa/two-pointers",
+      "name": "Two pointers",
+      "icon": "folder",
+      "color": "pink"
     }
   ],
   "records": []
