@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10T08:32:13.826Z",
+  "updatedAt": "2026-12-10T08:32:37.978Z",
   "sections": [
     {
       "path": "system-design",
@@ -21,10 +21,6 @@
     {
       "path": "dsa/two-pointers",
       "name": "Two Pointers"
-    },
-    {
-      "path": "dsa/hashing",
-      "name": "Hashing"
     },
     {
       "path": "sql",
@@ -58,19 +54,6 @@
         }
       ],
       "summary": "Key idea: Move the shorter side inward; the taller side can never do better."
-    },
-    {
-      "path": "dsa/hashing/two-sum",
-      "title": "Two Sum",
-      "created": "2026-12-07",
-      "updated": "2026-12-07",
-      "links": [
-        {
-          "url": "https://leetcode.com/problems/two-sum/",
-          "title": "1. Two Sum"
-        }
-      ],
-      "summary": "Key idea: Map each value to its index in one pass; look up target - x."
     },
     {
       "path": "sql/joins/customers-who-never-order",
