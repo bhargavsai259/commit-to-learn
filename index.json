@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10T08:32:37.978Z",
+  "updatedAt": "2026-12-10T08:32:53.556Z",
   "sections": [
     {
       "path": "system-design",
@@ -27,10 +27,6 @@
       "name": "SQL",
       "icon": "database",
       "color": "orange"
-    },
-    {
-      "path": "sql/joins",
-      "name": "Joins"
     }
   ],
   "records": [
@@ -54,19 +50,6 @@
         }
       ],
       "summary": "Key idea: Move the shorter side inward; the taller side can never do better."
-    },
-    {
-      "path": "sql/joins/customers-who-never-order",
-      "title": "Customers Who Never Order",
-      "created": "2026-12-07",
-      "updated": "2026-12-07",
-      "links": [
-        {
-          "url": "https://leetcode.com/problems/customers-who-never-order/",
-          "title": "183. Customers Who Never Order"
-        }
-      ],
-      "summary": "Key idea: LEFT JOIN orders and keep rows WHERE o.id IS NULL."
     }
   ]
 }
