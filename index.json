@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:26:05.735Z",
+  "updatedAt": "2026-12-11T17:26:51.077Z",
   "sections": [
     {
       "path": "system-design",
@@ -103,6 +103,14 @@
       "updated": "2026-12-11",
       "links": [],
       "summary": "Step 4 – RAG (Retrieval-Augmented Generation) Time: 1–2 months. Goal: make an LLM answer from your documents, with citations, and measure how good the answers…"
+    },
+    {
+      "path": "llm-engineer/05-ai-agents/step-5-ai-agents-topics-libraries-projects",
+      "title": "Step 5 – AI agents: topics, libraries, projects",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "links": [],
+      "summary": "Step 5 – AI agents (agentic AI) Time: 1–2 months. Goal: build systems where the LLM decides which tools to call, in what order, until a task is done – safely a…"
     }
   ]
 }
