@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:19:18.858Z",
+  "updatedAt": "2026-12-11T17:19:51.360Z",
   "sections": [
     {
       "path": "system-design",
@@ -33,5 +33,14 @@
       "color": "teal"
     }
   ],
-  "records": []
+  "records": [
+    {
+      "path": "llm-engineer/path-to-become-an-llm-engineer",
+      "title": "Path to become an LLM Engineer",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "links": [],
+      "summary": "Path to become an LLM Engineer An LLM engineer builds apps on top of existing models (no need to train your own). Already coding? You can be job-ready in about…"
+    }
+  ]
 }
