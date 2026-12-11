@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-10T08:36:01.448Z",
+  "updatedAt": "2026-12-11T17:19:18.858Z",
   "sections": [
     {
       "path": "system-design",
@@ -25,6 +25,12 @@
       "name": "Two pointers",
       "icon": "folder",
       "color": "pink"
+    },
+    {
+      "path": "llm-engineer",
+      "name": "LLM Engineer",
+      "icon": "brain",
+      "color": "teal"
     }
   ],
   "records": []
