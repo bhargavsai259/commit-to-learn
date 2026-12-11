@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:25:00.162Z",
+  "updatedAt": "2026-12-11T17:25:43.200Z",
   "sections": [
     {
       "path": "system-design",
@@ -89,6 +89,14 @@
       "updated": "2026-12-11",
       "links": [],
       "summary": "Step 3 – LLM APIs and prompt engineering Time: \\ 1 month. Goal: reliably get useful, structured output from any LLM through its API – the core of the daily job…"
+    },
+    {
+      "path": "llm-engineer/04-rag/step-4-rag-topics-libraries-projects",
+      "title": "Step 4 – RAG: topics, libraries, projects",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "links": [],
+      "summary": "Step 4 – RAG (Retrieval-Augmented Generation) Time: 1–2 months. Goal: make an LLM answer from your documents, with citations, and measure how good the answers…"
     }
   ]
 }
