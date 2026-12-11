@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:22:19.318Z",
+  "updatedAt": "2026-12-11T17:22:49.849Z",
   "sections": [
     {
       "path": "system-design",
@@ -37,6 +37,12 @@
       "name": "01 Python and foundations",
       "icon": "brand-python",
       "color": "blue"
+    },
+    {
+      "path": "llm-engineer/02-ml-basics",
+      "name": "02 ML basics",
+      "icon": "book",
+      "color": "green"
     }
   ],
   "records": [
