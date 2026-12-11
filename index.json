@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:23:37.584Z",
+  "updatedAt": "2026-12-11T17:23:58.174Z",
   "sections": [
     {
       "path": "system-design",
@@ -43,6 +43,12 @@
       "name": "02 ML basics",
       "icon": "book",
       "color": "green"
+    },
+    {
+      "path": "llm-engineer/03-llm-apis-and-prompting",
+      "name": "03 LLM APIs and prompting",
+      "icon": "terminal-2",
+      "color": "violet"
     }
   ],
   "records": [
