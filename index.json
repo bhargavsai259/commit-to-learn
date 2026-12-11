@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:25:43.200Z",
+  "updatedAt": "2026-12-11T17:26:05.735Z",
   "sections": [
     {
       "path": "system-design",
@@ -55,6 +55,12 @@
       "name": "04 RAG",
       "icon": "database",
       "color": "orange"
+    },
+    {
+      "path": "llm-engineer/05-ai-agents",
+      "name": "05 AI agents",
+      "icon": "topology-star",
+      "color": "pink"
     }
   ],
   "records": [
