@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:30:03.638Z",
+  "updatedAt": "2026-12-11T17:31:21.016Z",
   "sections": [
     {
       "path": "system-design",
@@ -145,6 +145,14 @@
       "updated": "2026-12-11",
       "links": [],
       "summary": "Step 7 – Fine-tuning and open models (optional / senior) Time: 1–2 months, after you have shipped RAG and agents. Goal: know when to fine-tune, do it cheaply w…"
+    },
+    {
+      "path": "llm-engineer/08-capstone-projects-and-interview-prep/step-8-capstone-projects-and-interview-prep",
+      "title": "Step 8 – Capstone projects and interview prep",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "links": [],
+      "summary": "Step 8 – Capstone projects and interview prep Goal: 2–3 portfolio projects that combine everything (APIs + RAG + agents + evals + deployment), then interview p…"
     }
   ]
 }
