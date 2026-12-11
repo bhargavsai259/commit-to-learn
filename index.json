@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:24:38.583Z",
+  "updatedAt": "2026-12-11T17:25:00.162Z",
   "sections": [
     {
       "path": "system-design",
@@ -49,6 +49,12 @@
       "name": "03 LLM APIs and prompting",
       "icon": "terminal-2",
       "color": "violet"
+    },
+    {
+      "path": "llm-engineer/04-rag",
+      "name": "04 RAG",
+      "icon": "database",
+      "color": "orange"
     }
   ],
   "records": [
