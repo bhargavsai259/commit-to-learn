@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:43:30.405Z",
+  "updatedAt": "2026-12-11T17:44:22.492Z",
   "sections": [
     {
       "path": "system-design",
@@ -207,6 +207,14 @@
       "updated": "2026-12-11",
       "links": [],
       "summary": "Fine-tuning and model serving – interview Q&A 1. When should you fine-tune instead of prompting or RAG? When you need consistent style or format, a narrow task…"
+    },
+    {
+      "path": "llm-engineer/09-interview-questions/qa-7-llm-system-design-and-behavioural-14-questions",
+      "title": "Q&A 7 – LLM system design and behavioural (14 questions)",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "links": [],
+      "summary": "LLM system design and behavioural – interview Q&A Framework for any LLM design question (45 min): 1. Clarify: users, scale, latency, data sensitivity, accuracy…"
     }
   ]
 }
