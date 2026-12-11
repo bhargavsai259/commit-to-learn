@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:22:49.849Z",
+  "updatedAt": "2026-12-11T17:23:37.584Z",
   "sections": [
     {
       "path": "system-design",
@@ -61,6 +61,14 @@
       "updated": "2026-12-11",
       "links": [],
       "summary": "Step 1 – Python and foundations Time: 1–2 months. Goal: write clean Python that calls APIs, handles data and ships as a small web service. Already a working de…"
+    },
+    {
+      "path": "llm-engineer/02-ml-basics/step-2-ml-basics-topics-libraries-projects",
+      "title": "Step 2 – ML basics: topics, libraries, projects",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "links": [],
+      "summary": "Step 2 – ML basics (concepts, not heavy math) Time: \\ 1 month. Goal: understand why LLMs behave the way they do – tokens, embeddings, attention, sampling – so…"
     }
   ]
 }
