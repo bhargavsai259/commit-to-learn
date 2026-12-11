@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:23:58.174Z",
+  "updatedAt": "2026-12-11T17:24:38.583Z",
   "sections": [
     {
       "path": "system-design",
@@ -75,6 +75,14 @@
       "updated": "2026-12-11",
       "links": [],
       "summary": "Step 2 – ML basics (concepts, not heavy math) Time: \\ 1 month. Goal: understand why LLMs behave the way they do – tokens, embeddings, attention, sampling – so…"
+    },
+    {
+      "path": "llm-engineer/03-llm-apis-and-prompting/step-3-llm-apis-and-prompting-topics-libraries-projects",
+      "title": "Step 3 – LLM APIs and prompting: topics, libraries, projects",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "links": [],
+      "summary": "Step 3 – LLM APIs and prompt engineering Time: \\ 1 month. Goal: reliably get useful, structured output from any LLM through its API – the core of the daily job…"
     }
   ]
 }
