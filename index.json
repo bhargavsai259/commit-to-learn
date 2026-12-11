@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:42:43.199Z",
+  "updatedAt": "2026-12-11T17:43:30.405Z",
   "sections": [
     {
       "path": "system-design",
@@ -199,6 +199,14 @@
       "updated": "2026-12-11",
       "links": [],
       "summary": "Evals, LLMOps and security – interview Q&A 1. Why is evaluating LLM apps hard? Outputs are open-ended text, there are many valid answers, results are non-deter…"
+    },
+    {
+      "path": "llm-engineer/09-interview-questions/qa-6-fine-tuning-and-model-serving-16-questions",
+      "title": "Q&A 6 – Fine-tuning and model serving (16 questions)",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "links": [],
+      "summary": "Fine-tuning and model serving – interview Q&A 1. When should you fine-tune instead of prompting or RAG? When you need consistent style or format, a narrow task…"
     }
   ]
 }
