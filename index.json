@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:41:55.450Z",
+  "updatedAt": "2026-12-11T17:42:43.199Z",
   "sections": [
     {
       "path": "system-design",
@@ -191,6 +191,14 @@
       "updated": "2026-12-11",
       "links": [],
       "summary": "AI agents and MCP – interview Q&A 1. What is an AI agent? An LLM running in a loop: it looks at the goal and current state, decides the next action (usually a…"
+    },
+    {
+      "path": "llm-engineer/09-interview-questions/qa-5-evals-llmops-and-security-16-questions",
+      "title": "Q&A 5 – Evals, LLMOps and security (16 questions)",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "links": [],
+      "summary": "Evals, LLMOps and security – interview Q&A 1. Why is evaluating LLM apps hard? Outputs are open-ended text, there are many valid answers, results are non-deter…"
     }
   ]
 }
