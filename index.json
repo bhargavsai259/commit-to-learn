@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:27:12.541Z",
+  "updatedAt": "2026-12-11T17:27:56.973Z",
   "sections": [
     {
       "path": "system-design",
@@ -117,6 +117,14 @@
       "updated": "2026-12-11",
       "links": [],
       "summary": "Step 5 – AI agents (agentic AI) Time: 1–2 months. Goal: build systems where the LLM decides which tools to call, in what order, until a task is done – safely a…"
+    },
+    {
+      "path": "llm-engineer/06-evals-and-llmops/step-6-evals-and-llmops-topics-libraries-projects",
+      "title": "Step 6 – Evals and LLMOps: topics, libraries, projects",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "links": [],
+      "summary": "Step 6 – Evals and LLMOps (production readiness) Time: \\ 1 month (then ongoing). Goal: prove your LLM app works, catch regressions before users do, and run it…"
     }
   ]
 }
