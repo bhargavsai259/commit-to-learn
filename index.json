@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:38:25.069Z",
+  "updatedAt": "2026-12-11T17:39:25.997Z",
   "sections": [
     {
       "path": "system-design",
@@ -159,6 +159,14 @@
       "updated": "2026-12-11",
       "links": [],
       "summary": "Step 8 – Capstone projects and interview prep Goal: 2–3 portfolio projects that combine everything (APIs + RAG + agents + evals + deployment), then interview p…"
+    },
+    {
+      "path": "llm-engineer/09-interview-questions/qa-1-llm-fundamentals-22-questions",
+      "title": "Q&A 1 – LLM fundamentals (22 questions)",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "links": [],
+      "summary": "LLM fundamentals – interview Q&A Answer in 3 layers: one-line definition → how it works → why it matters in practice . Interviewers reward the \"why it matters\"…"
     }
   ]
 }
