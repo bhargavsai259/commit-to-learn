@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:26:51.077Z",
+  "updatedAt": "2026-12-11T17:27:12.541Z",
   "sections": [
     {
       "path": "system-design",
@@ -61,6 +61,12 @@
       "name": "05 AI agents",
       "icon": "topology-star",
       "color": "pink"
+    },
+    {
+      "path": "llm-engineer/06-evals-and-llmops",
+      "name": "06 Evals and LLMOps",
+      "icon": "chart-line",
+      "color": "teal"
     }
   ],
   "records": [
