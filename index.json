@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:40:13.215Z",
+  "updatedAt": "2026-12-11T17:41:09.578Z",
   "sections": [
     {
       "path": "system-design",
@@ -175,6 +175,14 @@
       "updated": "2026-12-11",
       "links": [],
       "summary": "Prompting, APIs and structured output – interview Q&A 1. System prompt vs user prompt? The system prompt sets persistent behaviour: role, rules, tone, output f…"
+    },
+    {
+      "path": "llm-engineer/09-interview-questions/qa-3-rag-22-questions",
+      "title": "Q&A 3 – RAG (22 questions)",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "links": [],
+      "summary": "RAG – interview Q&A RAG is the most-asked topic. Always mention how you evaluated it – that is what separates strong candidates. 1. What is RAG and why use it?…"
     }
   ]
 }
