@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:39:25.997Z",
+  "updatedAt": "2026-12-11T17:40:13.215Z",
   "sections": [
     {
       "path": "system-design",
@@ -167,6 +167,14 @@
       "updated": "2026-12-11",
       "links": [],
       "summary": "LLM fundamentals – interview Q&A Answer in 3 layers: one-line definition → how it works → why it matters in practice . Interviewers reward the \"why it matters\"…"
+    },
+    {
+      "path": "llm-engineer/09-interview-questions/qa-2-prompting-apis-and-structured-output-16-questions",
+      "title": "Q&A 2 – Prompting, APIs and structured output (16 questions)",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "links": [],
+      "summary": "Prompting, APIs and structured output – interview Q&A 1. System prompt vs user prompt? The system prompt sets persistent behaviour: role, rules, tone, output f…"
     }
   ]
 }
