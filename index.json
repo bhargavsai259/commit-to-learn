@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:41:09.578Z",
+  "updatedAt": "2026-12-11T17:41:55.450Z",
   "sections": [
     {
       "path": "system-design",
@@ -183,6 +183,14 @@
       "updated": "2026-12-11",
       "links": [],
       "summary": "RAG – interview Q&A RAG is the most-asked topic. Always mention how you evaluated it – that is what separates strong candidates. 1. What is RAG and why use it?…"
+    },
+    {
+      "path": "llm-engineer/09-interview-questions/qa-4-ai-agents-and-mcp-16-questions",
+      "title": "Q&A 4 – AI agents and MCP (16 questions)",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "links": [],
+      "summary": "AI agents and MCP – interview Q&A 1. What is an AI agent? An LLM running in a loop: it looks at the goal and current state, decides the next action (usually a…"
     }
   ]
 }
