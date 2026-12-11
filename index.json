@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:29:32.089Z",
+  "updatedAt": "2026-12-11T17:30:03.638Z",
   "sections": [
     {
       "path": "system-design",
@@ -73,6 +73,12 @@
       "name": "07 Fine-tuning and open models",
       "icon": "brain",
       "color": "yellow"
+    },
+    {
+      "path": "llm-engineer/08-capstone-projects-and-interview-prep",
+      "name": "08 Capstone projects and interview prep",
+      "icon": "bulb",
+      "color": "red"
     }
   ],
   "records": [
