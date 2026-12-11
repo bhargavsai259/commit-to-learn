@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:27:56.973Z",
+  "updatedAt": "2026-12-11T17:28:34.470Z",
   "sections": [
     {
       "path": "system-design",
@@ -67,6 +67,12 @@
       "name": "06 Evals and LLMOps",
       "icon": "chart-line",
       "color": "teal"
+    },
+    {
+      "path": "llm-engineer/07-fine-tuning-and-open-models",
+      "name": "07 Fine-tuning and open models",
+      "icon": "brain",
+      "color": "yellow"
     }
   ],
   "records": [
