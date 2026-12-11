@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-11T17:19:51.360Z",
+  "updatedAt": "2026-12-11T17:21:13.781Z",
   "sections": [
     {
       "path": "system-design",
@@ -31,6 +31,12 @@
       "name": "LLM Engineer",
       "icon": "brain",
       "color": "teal"
+    },
+    {
+      "path": "llm-engineer/01-python-and-foundations",
+      "name": "01 Python and foundations",
+      "icon": "brand-python",
+      "color": "blue"
     }
   ],
   "records": [
