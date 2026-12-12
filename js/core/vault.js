@@ -6,6 +6,8 @@
 // Your password and the plain token are never saved anywhere. Use a long password:
 // anyone can download vault.json and try guesses offline.
 
+import { VAULT_DATA } from "../vault-data.js";
+
 export const VAULT_PATH = "vault.json";
 const ITERATIONS = 600000;
 
@@ -48,13 +50,22 @@ export async function decryptToken(vault, password) {
   return dec.decode(plain);
 }
 
-/** Read vault.json from the published site. Returns null if there isn't one yet. */
+const isVault = (v) => Boolean(v && v.salt && v.iv && v.data);
+
+/** True when js/vault-data.js holds encrypted data: then Unlock asks only for the password. */
+export const HAS_EMBEDDED_VAULT = isVault(VAULT_DATA);
+
+/**
+ * Find the encrypted token. js/vault-data.js comes first (made with tools/vault-generator.html);
+ * otherwise read vault.json from the published site. Returns null if there's neither.
+ */
 export async function loadVault() {
+  if (HAS_EMBEDDED_VAULT) return VAULT_DATA;
   try {
     const res = await fetch(VAULT_PATH, { cache: "no-store" });
     if (!res.ok) return null;
     const v = await res.json();
-    return v && v.salt && v.iv && v.data ? v : null;
+    return isVault(v) ? v : null;
   } catch {
     return null;
   }

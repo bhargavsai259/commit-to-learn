@@ -2,7 +2,7 @@ import { startRouter, refreshIfLive, render } from "./router.js";
 import * as store from "./core/store.js";
 import { isOwner, saveToken, clearToken, onTokenChange } from "./core/token.js";
 import { verifyToken, commitFiles } from "./core/github.js";
-import { VAULT_PATH, loadVault, encryptToken, decryptToken } from "./core/vault.js";
+import { VAULT_PATH, HAS_EMBEDDED_VAULT, loadVault, encryptToken, decryptToken } from "./core/vault.js";
 import { CONFIG } from "./config.js";
 import { icon, toast, errorText } from "./ui/dom.js";
 import { initSidebar } from "./ui/sidebar.js";
@@ -51,7 +51,7 @@ function updateHeader() {
   newBtn.hidden = !owner;
   lockBtn.hidden = false;
   lockBtn.innerHTML = owner ? `${icon("lock")} Lock` : `${icon("lock-open")} Unlock`;
-  lockBtn.title = owner ? "Forget the token on this device" : "Paste your token to add and edit";
+  lockBtn.title = owner ? "Forget the token on this device" : HAS_EMBEDDED_VAULT ? "Enter your password to add and edit" : "Paste your token to add and edit";
 }
 
 // New: start in the section you're looking at.
@@ -84,14 +84,17 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ---------- unlock ----------
-// Two ways in: your password (decrypts vault.json) or pasting the token.
-// Pasting the token with an "Unlock password" also (re)creates vault.json.
+// Two ways in: your password (decrypts js/vault-data.js or vault.json) or pasting the token.
+// If js/vault-data.js is filled in, the dialog asks only for the password ("Paste token instead"
+// stays as a fallback). Otherwise, pasting the token with an "Unlock password" (re)creates vault.json.
 
 const dialog = document.getElementById("unlock-dialog");
 const form = document.getElementById("unlock-form");
 const input = document.getElementById("unlock-input");
 const pwInput = document.getElementById("unlock-password");
 const newPwInput = document.getElementById("unlock-new-password");
+// vault-data.js wins over vault.json, so saving a vault.json would do nothing: hide that option.
+if (HAS_EMBEDDED_VAULT) document.getElementById("unlock-new-password-field").hidden = true;
 const pwPanel = document.getElementById("unlock-pw-panel");
 const tokenPanel = document.getElementById("unlock-token-panel");
 const modeBtn = document.getElementById("unlock-mode");
@@ -149,7 +152,7 @@ form.addEventListener("submit", async (e) => {
     } else {
       token = input.value.trim();
       if (!token) throw friendly("Paste your GitHub token.");
-      newPassword = newPwInput.value;
+      newPassword = HAS_EMBEDDED_VAULT ? "" : newPwInput.value;
     }
 
     submit.textContent = "Checking…";
@@ -172,6 +175,7 @@ form.addEventListener("submit", async (e) => {
   } catch (err) {
     errorEl.textContent =
       err.friendly ? err.message
+      : err.status === 401 && mode === "password" && HAS_EMBEDDED_VAULT ? "The saved token has expired or was revoked. Make a new token, run tools/vault-generator.html again and push the new js/vault-data.js."
       : err.status === 401 && mode === "password" ? "The saved token has expired or was revoked. Paste a new token and set your password again."
       : err.status === 401 ? "GitHub didn't accept this token. Check it was copied fully and hasn't expired."
       : err.status === 404 ? `The token can't see ${CONFIG.owner}/${CONFIG.repo}. Check the repo name in js/config.js and the token's repository access.`

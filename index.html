@@ -57,7 +57,7 @@
     </main>
   </div>
 
-  <!-- Unlock: with your password (decrypts vault.json) or by pasting the token.
+  <!-- Unlock: with your password (decrypts js/vault-data.js or vault.json) or by pasting the token.
        The plain token is kept only in this browser. -->
   <dialog id="unlock-dialog" class="dialog">
     <form method="dialog" id="unlock-form" class="dialog__body" novalidate>
@@ -77,7 +77,7 @@
           <span class="field__label">GitHub token</span>
           <input type="password" id="unlock-input" class="input" placeholder="github_pat_…" autocomplete="off">
         </label>
-        <label class="field">
+        <label class="field" id="unlock-new-password-field">
           <span class="field__label">Unlock password (optional)</span>
           <input type="password" id="unlock-new-password" class="input" placeholder="Choose a password" autocomplete="new-password">
           <span class="field__hint">Fill this in to unlock with a password next time. An encrypted copy of the token is saved as vault.json in the repo, so a longer password is safer.</span>

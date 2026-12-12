@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vault generator · commit-to-learn</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0f1115; --card:#171a21; --line:#2a2f3a; --text:#e6e8ee; --muted:#9aa3b2; --accent:#8b7cf6; --ok:#3ecf8e; --err:#f26d6d; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width:720px; margin:40px auto; padding:0 20px; }
+    h1 { font-size:22px; margin:0 0 4px; }
+    p { color:var(--muted); margin:0 0 16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:20px; }
+    label { display:block; font-weight:600; margin:14px 0 6px; }
+    label:first-child { margin-top:0; }
+    input, textarea { width:100%; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font:inherit; }
+    textarea { font:13px/1.45 ui-monospace, Consolas, monospace; min-height:240px; resize:vertical; }
+    .hint { font-size:13px; color:var(--muted); margin-top:4px; }
+    button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:10px 18px; font:inherit; font-weight:600; cursor:pointer; margin-top:16px; }
+    button.ghost { background:transparent; border:1px solid var(--line); color:var(--text); }
+    button:disabled { opacity:.6; cursor:wait; }
+    .msg { margin-top:12px; font-size:14px; }
+    .msg.ok { color:var(--ok); } .msg.err { color:var(--err); }
+    ol { color:var(--muted); padding-left:20px; margin:0; }
+    code { background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:1px 5px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Vault generator</h1>
+  <p>Turns your GitHub token and a password into encrypted data for <code>js/vault-data.js</code>. After that, the site unlocks with just the password. Everything runs in this page: nothing is sent anywhere.</p>
+
+  <form class="card" id="form" autocomplete="off">
+    <label for="token">GitHub token</label>
+    <input type="password" id="token" placeholder="github_pat_…">
+    <div class="hint">A fine-grained token with access to only this repo and Contents: Read and write.</div>
+
+    <label for="pw">Password</label>
+    <input type="password" id="pw" autocomplete="new-password">
+    <div class="hint">Use a long one (4+ random words, or 16+ characters). The data is public, so anyone can try guessing it offline.</div>
+
+    <label for="pw2">Confirm password</label>
+    <input type="password" id="pw2" autocomplete="new-password">
+
+    <button type="submit" id="go">Generate</button>
+    <div class="msg" id="msg" hidden></div>
+  </form>
+
+  <div class="card" id="out-card" hidden>
+    <label for="out">Replace the whole of <code>js/vault-data.js</code> with this</label>
+    <textarea id="out" readonly></textarea>
+    <button type="button" id="copy">Copy</button>
+    <div class="msg" id="copy-msg" hidden></div>
+  </div>
+
+  <div class="card">
+    <ol>
+      <li>Fill in the form and click <b>Generate</b>. The page decrypts the result once to check it works.</li>
+      <li>Click <b>Copy</b> and paste over everything in <code>js/vault-data.js</code>.</li>
+      <li>Commit and push. When GitHub Pages updates, click <b>Unlock</b> on your site and type the password.</li>
+      <li>When the token expires or you change the password, come back here and do it again.</li>
+    </ol>
+  </div>
+</main>
+
+<script>
+  // Must match js/core/vault.js (PBKDF2-SHA256 → AES-GCM 256).
+  const ITERATIONS = 600000;
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  const toB64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+  const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+  async function deriveKey(password, salt, iterations) {
+    const base = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt, iterations }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+
+  async function encryptToken(token, password) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveKey(password, salt, ITERATIONS);
+    const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, enc.encode(token));
+    return { version: 1, kdf: "PBKDF2-SHA256", iterations: ITERATIONS, salt: toB64(salt), iv: toB64(iv), data: toB64(data) };
+  }
+
+  async function decryptToken(vault, password) {
+    const key = await deriveKey(password, fromB64(vault.salt), vault.iterations);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64(vault.iv) }, key, fromB64(vault.data));
+    return dec.decode(plain);
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const show = (el, text, ok) => { el.textContent = text; el.className = "msg " + (ok ? "ok" : "err"); el.hidden = false; };
+
+  $("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const token = $("token").value.trim();
+    const pw = $("pw").value;
+    $("out-card").hidden = true;
+    if (!crypto.subtle) return show($("msg"), "This browser can't encrypt here. Open the file in Chrome, Edge or Firefox.", false);
+    if (!token) return show($("msg"), "Paste your GitHub token.", false);
+    if (!/^(github_pat_|ghp_)/.test(token)) return show($("msg"), "That doesn't look like a GitHub token (it should start with github_pat_ or ghp_).", false);
+    if (pw.length < 12) return show($("msg"), "Use a password of at least 12 characters.", false);
+    if (pw !== $("pw2").value) return show($("msg"), "The passwords don't match.", false);
+
+    $("go").disabled = true;
+    $("go").textContent = "Encrypting…";
+    try {
+      const vault = await encryptToken(token, pw);
+      if ((await decryptToken(vault, pw)) !== token) throw new Error("check failed");
+      $("out").value =
+        "// Generated by tools/vault-generator.html. Encrypted: safe to commit.\n" +
+        "// To change the password or token, generate again and replace this file.\n\n" +
+        "export const VAULT_DATA = " + JSON.stringify(vault, null, 2) + ";\n";
+      $("out-card").hidden = false;
+      show($("msg"), "Done, and checked: the password decrypts it.", true);
+      $("token").value = $("pw").value = $("pw2").value = "";
+    } catch (err) {
+      show($("msg"), "Something went wrong: " + err.message, false);
+    } finally {
+      $("go").disabled = false;
+      $("go").textContent = "Generate";
+    }
+  });
+
+  $("copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText($("out").value);
+      show($("copy-msg"), "Copied. Paste it over everything in js/vault-data.js.", true);
+    } catch {
+      $("out").select();
+      show($("copy-msg"), "Couldn't copy automatically. The text is selected: press Ctrl+C.", false);
+    }
+  });
+</script>
+</body>
+</html>
