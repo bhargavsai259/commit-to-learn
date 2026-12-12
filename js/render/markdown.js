@@ -1,10 +1,12 @@
 // Turns a README into safe HTML for the record page.
 // The libraries load only when a record is opened; Mermaid only if the note has a diagram.
 
+// marked, DOMPurify and highlight.js are served from this site (vendor/markdown/), so notes open even
+// when a CDN is slow or blocked. Mermaid is about 3 MB, so it stays on the CDN and loads only for diagrams.
 const CDN = {
-  marked: "https://cdn.jsdelivr.net/npm/marked@12.0.2/+esm",
-  purify: "https://cdn.jsdelivr.net/npm/dompurify@3.1.6/+esm",
-  hljs: "https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/es/highlight.min.js",
+  marked: new URL("../../vendor/markdown/marked.min.js", import.meta.url).href,
+  purify: new URL("../../vendor/markdown/purify.min.js", import.meta.url).href,
+  hljs: new URL("../../vendor/markdown/highlight.min.js", import.meta.url).href,
   mermaid: "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs",
 };
 
