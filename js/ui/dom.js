@@ -35,7 +35,28 @@ export const href = {
   newRecord: (parent) => (parent ? `#/new/${parent}` : "#/new"),
   edit: (path) => `#/edit/${path}`,
   help: () => "#/help",
+  tag: (tag) => `#/t/${encodeURIComponent(tag)}`,
+  tags: () => "#/t",
+  revise: (path) => `#/r/${path}@revise`,
 };
+
+// ---------- difficulty, status and tag labels ----------
+
+const STATUS_LABEL = { learning: "Learning", "needs-revision": "Needs revision", done: "Done" };
+export const statusLabel = (s) => STATUS_LABEL[s] || s;
+
+/** Small coloured labels for a record. `links: false` makes tags plain text (inside another link). */
+export function recordPills(r, { links = true, max = 99 } = {}) {
+  const out = [];
+  if (r.difficulty) out.push(`<span class="pill pill--${esc(r.difficulty)}">${esc(r.difficulty)}</span>`);
+  if (r.status) out.push(`<span class="pill pill--${esc(r.status)}">${esc(statusLabel(r.status))}</span>`);
+  const tags = r.tags || [];
+  for (const t of tags.slice(0, max)) {
+    out.push(links ? `<a class="pill pill--tag" href="${href.tag(t)}">#${esc(t)}</a>` : `<span class="pill pill--tag">#${esc(t)}</span>`);
+  }
+  if (tags.length > max) out.push(`<span class="pill pill--tag">+${tags.length - max}</span>`);
+  return out.join("");
+}
 
 export const icon = (name, extra = "") => `<i class="ti ti-${esc(name)} ${extra}" aria-hidden="true"></i>`;
 

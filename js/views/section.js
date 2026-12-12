@@ -63,7 +63,9 @@ export async function render(el, path) {
 
       ${recs.length ? `
         <h2 class="section-label">Records</h2>
-        <div class="rows">${recs.map((r) => recordRow(r)).join("")}</div>` : ""}
+        ${filterBar(recs)}
+        <div class="rows" data-rows>${recs.map((r) => recordRow(r)).join("")}</div>
+        <p class="muted" data-no-match hidden>No records match these filters.</p>` : ""}
 
       ${!subs.length && !recs.length ? `
         <div class="empty">
@@ -79,6 +81,7 @@ export async function render(el, path) {
     </div>`;
 
   wireMenu(el);
+  wireFilters(el);
   el.querySelectorAll("[data-add-sub]").forEach((b) =>
     b.addEventListener("click", async () => {
       const p = await addSectionDialog(path);
@@ -94,4 +97,45 @@ export async function render(el, path) {
       go(parent ? href.section(parent) : "#/");
     }
   });
+}
+
+// ---------- difficulty and status filters ----------
+
+const FILTERS = {
+  difficulty: [["", "Any"], ["easy", "Easy"], ["medium", "Medium"], ["hard", "Hard"]],
+  status: [["", "Any"], ["learning", "Learning"], ["needs-revision", "Needs revision"], ["done", "Done"]],
+};
+
+/** Shown only when some records here have a difficulty or status. */
+function filterBar(recs) {
+  const used = (key) => recs.some((r) => r[key]);
+  const group = (key, label) =>
+    used(key)
+      ? `<div class="filter" data-filter="${key}"><span class="faint">${label}</span>${FILTERS[key]
+          .map(([v, t]) => `<button type="button" class="filter__btn ${v ? `pill--${v}` : ""} ${v === "" ? "is-on" : ""}" data-value="${v}">${t}</button>`)
+          .join("")}</div>`
+      : "";
+  const html = group("difficulty", "Difficulty") + group("status", "Status");
+  return html ? `<div class="filters">${html}</div>` : "";
+}
+
+function wireFilters(el) {
+  const rows = el.querySelector("[data-rows]");
+  if (!rows) return;
+  const chosen = { difficulty: "", status: "" };
+  el.querySelectorAll("[data-filter]").forEach((g) =>
+    g.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-value]");
+      if (!b) return;
+      chosen[g.dataset.filter] = b.dataset.value;
+      g.querySelectorAll("[data-value]").forEach((x) => x.classList.toggle("is-on", x === b));
+      let shown = 0;
+      rows.querySelectorAll(".row").forEach((row) => {
+        const ok = (!chosen.difficulty || row.dataset.difficulty === chosen.difficulty) && (!chosen.status || row.dataset.status === chosen.status);
+        row.hidden = !ok;
+        if (ok) shown++;
+      });
+      el.querySelector("[data-no-match]").hidden = shown > 0;
+    })
+  );
 }

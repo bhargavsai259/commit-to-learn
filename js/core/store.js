@@ -3,8 +3,11 @@
 // index.json = {
 //   version: 2, updatedAt,
 //   sections: [{ path: "sql", name: "SQL", icon: "database", color: "orange" }, { path: "sql/joins", name: "Joins" }],
-//   records:  [{ path: "sql/joins/customers-who-never-order", title, links, created, updated, summary }]
+//   records:  [{ path: "sql/joins/customers-who-never-order", title, links, created, updated, summary,
+//               difficulty, status, tags }]
 // }
+// search.json = { version: 1, records: { "<record path>": [{ h: heading, x: plain text }, …] } }
+//   Full text of every note, split by heading. Loaded only when you open search (Ctrl K).
 // A section's files live in content/<path>/_section.json; a record's in content/<path>/README.md.
 //
 // Visitors read the static files from GitHub Pages. You (unlocked) read through the API, which is
@@ -13,10 +16,11 @@
 import { CONFIG } from "../config.js";
 import { isOwner } from "./token.js";
 import * as github from "./github.js";
-import { serializeReadme, parseReadme, summarize } from "./readme.js";
+import { serializeReadme, parseReadme, summarize, searchChunks, cleanTags } from "./readme.js";
 import { slugify } from "../ui/dom.js";
 
 const CACHE_KEY = "ctl_index_cache_v2";
+const SEARCH_PATH = "search.json";
 const EMPTY = () => ({ version: 2, updatedAt: null, sections: [], records: [] });
 
 let data = EMPTY();
@@ -25,6 +29,7 @@ const readmes = new Map(); // record path -> { meta, body }
 const listeners = new Set();
 
 export const onChange = (fn) => listeners.add(fn);
+export const offChange = (fn) => listeners.delete(fn);
 const emit = () => listeners.forEach((fn) => fn());
 
 // ---------- paths ----------
@@ -48,8 +53,9 @@ export const getRecord = (path) => data.records.find((r) => r.path === path);
 export const allSections = () => [...data.sections];
 export const allRecords = () => [...data.records];
 
-const bySectionOrder = (a, b) => (a.order ?? 999) - (b.order ?? 999) || a.name.localeCompare(b.name);
-const byTitle = (a, b) => a.title.localeCompare(b.title);
+const bySectionOrder = (a, b) => (a.order ?? 999) - (b.order ?? 999) || a.name.localeCompare(b.name, undefined, { numeric: true });
+// numeric: true puts "Q&A 2" before "Q&A 10".
+const byTitle = (a, b) => a.title.localeCompare(b.title, undefined, { numeric: true });
 
 export const childSections = (path = "") =>
   data.sections.filter((s) => parentOf(s.path) === path).sort(bySectionOrder);
@@ -57,6 +63,14 @@ export const childRecords = (path = "") =>
   data.records.filter((r) => parentOf(r.path) === path).sort(byTitle);
 export const countRecords = (path) => data.records.filter((r) => isInside(parentOf(r.path), path)).length;
 export const countSections = (path) => data.sections.filter((s) => s.path !== path && isInside(s.path, path)).length;
+/** Every tag in use, most used first: [{ tag, count }]. */
+export function allTags() {
+  const counts = new Map();
+  for (const r of data.records) for (const t of r.tags || []) counts.set(t, (counts.get(t) || 0) + 1);
+  return [...counts].map(([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+}
+export const recordsWithTag = (tag) => data.records.filter((r) => r.tags?.includes(tag)).sort(byTitle);
+
 export const recentRecords = (n = 8) =>
   [...data.records].sort((a, b) => (b.updated || "").localeCompare(a.updated || "") || byTitle(a, b)).slice(0, n);
 
@@ -162,17 +176,53 @@ const indexFile = (idx) => ({ path: CONFIG.indexPath, content: JSON.stringify(id
 
 async function commit(mutate, message) {
   let next;
+  let nextSearch;
   await github.commitFiles(async () => {
     next = await fetchIndex(); // always start from the newest copy on GitHub
     const out = await mutate(next);
     const files = Array.isArray(out) ? out : out.files;
     next.updatedAt = new Date().toISOString();
-    return { files: [...files, indexFile(next)], message: (!Array.isArray(out) && out.message) || message };
+    const extra = [indexFile(next)];
+    // Keep search.json in step: add/replace edited notes, drop deleted or moved ones.
+    const change = !Array.isArray(out) && out.search;
+    if (change) {
+      nextSearch = change.all || (await fetchSearch());
+      for (const [path, body] of Object.entries(change.set || {})) nextSearch.records[path] = searchChunks(body);
+      const keep = new Set(next.records.map((r) => r.path));
+      for (const path of Object.keys(nextSearch.records)) if (!keep.has(path)) delete nextSearch.records[path];
+      extra.push({ path: SEARCH_PATH, content: JSON.stringify(nextSearch) + "\n" });
+    }
+    return { files: [...files, ...extra], message: (!Array.isArray(out) && out.message) || message };
   }, message);
   data = next;
   loaded = true;
+  if (nextSearch) searchPromise = Promise.resolve(nextSearch);
   persist();
   emit();
+}
+
+// ---------- full-text search data ----------
+
+let searchPromise;
+async function fetchSearch() {
+  try {
+    const text = await readLatest(SEARCH_PATH);
+    const parsed = text ? JSON.parse(text) : null;
+    if (parsed?.records && typeof parsed.records === "object") return parsed;
+  } catch (err) {
+    if (err.status === 401) throw err;
+    console.warn("search.json couldn't be read; starting a new one", err);
+  }
+  return { version: 1, records: {} };
+}
+
+/** The full text of every note (search.json), loaded once when search first opens. */
+export function loadSearch() {
+  searchPromise ??= fetchSearch().catch((err) => {
+    searchPromise = undefined;
+    throw err;
+  });
+  return searchPromise;
 }
 
 function uniqueSlug(idx, parent, base, ignorePath) {
@@ -184,6 +234,17 @@ function uniqueSlug(idx, parent, base, ignorePath) {
   const clean = base || "untitled";
   if (!taken.has(clean)) return clean;
   for (let n = 2; ; n++) if (!taken.has(`${clean}-${n}`)) return `${clean}-${n}`;
+}
+
+/** The index entry keeps only fields that are set (so index.json stays small). */
+function trimMeta({ title, created, updated, difficulty, status, tags, links }) {
+  return {
+    title, created, updated,
+    ...(difficulty ? { difficulty } : {}),
+    ...(status ? { status } : {}),
+    ...(tags?.length ? { tags } : {}),
+    links: links || [],
+  };
 }
 
 const join = (parent, slug) => (parent ? `${parent}/${slug}` : slug);
@@ -220,7 +281,7 @@ export async function deleteSection(path) {
     const files = await github.listFiles(`${CONFIG.contentDir}/${path}/`);
     idx.sections = idx.sections.filter((s) => !isInside(s.path, path));
     idx.records = idx.records.filter((r) => !isInside(r.path, path));
-    return files.map((f) => ({ path: f, delete: true }));
+    return { files: files.map((f) => ({ path: f, delete: true })), search: {} };
   }, `Delete section: ${name}`);
   for (const key of [...readmes.keys()]) if (isInside(key, path)) readmes.delete(key);
 }
@@ -229,7 +290,7 @@ export async function deleteSection(path) {
  * Create or update a record. Pass `path` to edit an existing one.
  * Changing `parent` moves it: the old README is deleted and the new one added in the same commit.
  */
-export async function saveRecord({ path = null, parent, title, links = [], body = "" }) {
+export async function saveRecord({ path = null, parent, title, links = [], body = "", difficulty = "", status = "", tags = [] }) {
   let newPath;
   let message;
   const cleanTitle = title.trim();
@@ -251,14 +312,14 @@ export async function saveRecord({ path = null, parent, title, links = [], body 
       message = `Update: ${cleanTitle}`;
     }
 
-    const meta = { title: cleanTitle, created: old?.created || today(), updated: today(), links };
+    const meta = { title: cleanTitle, created: old?.created || today(), updated: today(), difficulty, status, tags: cleanTags(tags), links };
     files.push({ path: readmeFile(newPath), content: serializeReadme(meta, body) });
 
-    const entry = { path: newPath, ...meta, summary: summarize(body) };
+    const entry = { path: newPath, ...trimMeta(meta), summary: summarize(body) };
     idx.records = idx.records.filter((r) => r.path !== path && r.path !== newPath);
     idx.records.push(entry);
     readmes.set(newPath, { meta, body: String(body || "").trimEnd() });
-    return { files, message };
+    return { files, message, search: { set: { [newPath]: body } } };
   }, "Update record");
   if (path && path !== newPath) readmes.delete(path);
   return newPath;
@@ -270,7 +331,7 @@ export async function deleteRecord(path) {
     const files = await github.listFiles(`${CONFIG.contentDir}/${path}/`);
     idx.records = idx.records.filter((r) => r.path !== path);
     const list = files.length ? files : [readmeFile(path)];
-    return list.map((f) => ({ path: f, delete: true }));
+    return { files: list.map((f) => ({ path: f, delete: true })), search: {} };
   }, `Delete: ${title}`);
   readmes.delete(path);
 }
@@ -282,6 +343,7 @@ export async function rebuildIndex() {
     const files = await github.listFiles(prefix);
     const sections = [];
     const records = [];
+    const all = { version: 1, records: {} };
     const read = async (file) => {
       const text = await github.readFile(file);
       const rel = file.slice(prefix.length);
@@ -297,7 +359,8 @@ export async function rebuildIndex() {
       } else if (file.endsWith("/README.md")) {
         const path = rel.slice(0, -"/README.md".length);
         const { meta, body } = parseReadme(text);
-        records.push({ path, title: meta.title || lastPart(path), created: meta.created || today(), updated: meta.updated || meta.created || today(), links: meta.links, summary: summarize(body) });
+        records.push({ path, ...trimMeta({ ...meta, title: meta.title || lastPart(path), created: meta.created || today(), updated: meta.updated || meta.created || today() }), summary: summarize(body) });
+        all.records[path] = searchChunks(body);
       }
     };
     const wanted = files.filter((f) => f.endsWith("/_section.json") || f.endsWith("/README.md"));
@@ -312,7 +375,7 @@ export async function rebuildIndex() {
     }
     idx.sections = sections;
     idx.records = records;
-    return [];
+    return { files: [], search: { all } };
   }, "Rebuild index");
   readmes.clear();
 }

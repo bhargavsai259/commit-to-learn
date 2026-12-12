@@ -20,13 +20,16 @@ content/
     └── queues/
         └── design-a-tee-time-waitlist/README.md
 index.json                            ← table of contents the site loads (kept up to date by the app)
+search.json                           ← the text of every note, for search (kept up to date by the app)
 ```
+
+A record's header can also hold `difficulty` (easy, medium, hard), `status` (learning, needs-revision, done) and `tags`.
 
 | You do this in the app | Commit |
 |---|---|
 | Add a category or subsection | adds `content/<path>/_section.json`, updates `index.json` |
-| Add a record | adds `content/<path>/README.md`, updates `index.json` |
-| Edit a record | updates its `README.md` (and `index.json`) |
+| Add a record | adds `content/<path>/README.md`, updates `index.json` and `search.json` |
+| Edit a record | updates its `README.md` (and `index.json`, `search.json`) |
 | Move a record (change *Saves to*) | deletes the old README and adds the new one in **one** commit |
 | Rename a section | updates its `_section.json` (the folder keeps its name) |
 | Delete a record or section | deletes its files, updates `index.json` |
@@ -44,6 +47,13 @@ If you edit files directly on github.com, open the home page's **⋯ › Rebuild
 5. Open your site, click **Unlock** and paste the token.
 
 The token is kept only in your browser (localStorage). It's never in the code. Visitors get a read-only site. **Lock** removes the token. Never put it in any file in this repo.
+
+## Revising
+
+- **Revise mode** (press **R** on a note): each `###` heading becomes a question with a hidden answer. Rate each one *Got it* or *Again*.
+- **Mark as revised** schedules the note again after 1, 3, 7, 21, then 60 days. The home page lists what's **due today**. The schedule is kept in your browser (localStorage).
+- **Search** (Ctrl K or /) looks inside every note. Type `#tag` to search by tag.
+- **Templates**: new records start from their category's template (SQL problem, DSA problem, System design, Concept, Interview Q&A).
 
 ## The editor
 
@@ -80,11 +90,11 @@ js/
 ├── app.js          start-up, theme, Unlock/Lock
 ├── router.js       #/  #/c/<section>  #/r/<record>  #/new/<section>  #/edit/<record>  #/help
 ├── config.js       repo owner, name and branch (NO token)
-├── core/           github.js (API and commits), store.js (index and changes), readme.js, token.js
+├── core/           github.js (API and commits), store.js (index, search and changes), readme.js, token.js, revise.js
 ├── ui/             sidebar, search (Ctrl K), dialogs, helpers
-├── views/          home, section, record, record-form, help
-├── editor/         rich text editor and its help
+├── views/          home, section, record (and revise mode), record-form, tags, help
+├── editor/         rich text editor, its help, and note templates
 └── render/         markdown → HTML for the record page
-vendor/             pre-built editor bundle
-tools/              how the editor bundle is built
+vendor/             pre-built editor bundle, fonts, icons, markdown libraries
+tools/              how the editor bundle and the icon font are built
 ```

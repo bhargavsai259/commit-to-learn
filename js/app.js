@@ -62,6 +62,26 @@ newBtn.addEventListener("click", (e) => {
   location.hash = `#/new/${section}`;
 });
 
+// ---------- keyboard shortcuts (not while typing) ----------
+//   /  search      R  revise mode on a note      E  edit the note      N  new record
+
+document.addEventListener("keydown", (e) => {
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest?.("input, textarea, select, [contenteditable], dialog[open]")) return;
+  const rec = location.hash.match(/^#\/r\/([^@]+)(@.*)?$/);
+  const k = e.key.toLowerCase();
+  if (e.key === "/") {
+    e.preventDefault();
+    document.getElementById("search-btn").click();
+  } else if (k === "r" && rec && !rec[2]?.startsWith("@revise")) {
+    location.hash = `#/r/${rec[1]}@revise`;
+  } else if (k === "e" && rec && isOwner()) {
+    location.hash = `#/edit/${rec[1]}`;
+  } else if (k === "n" && isOwner() && !location.hash.startsWith("#/new") && !location.hash.startsWith("#/edit")) {
+    newBtn.click(); // starts in the section you're looking at
+  }
+});
+
 // ---------- unlock ----------
 
 const dialog = document.getElementById("unlock-dialog");

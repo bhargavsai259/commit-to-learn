@@ -1,6 +1,8 @@
 // Turns a README into safe HTML for the record page.
 // The libraries load only when a record is opened; Mermaid only if the note has a diagram.
 
+import { slugify } from "../ui/dom.js";
+
 // marked, DOMPurify and highlight.js are served from this site (vendor/markdown/), so notes open even
 // when a CDN is slow or blocked. Mermaid is about 3 MB, so it stays on the CDN and loads only for diagrams.
 const CDN = {
@@ -105,6 +107,16 @@ export async function renderMarkdown(el, md) {
   el.innerHTML = DOMPurify.sanitize(html);
 
   upgradeCallouts(el);
+
+  // Give headings an id ("h-" + slug) so search results and links can jump to them.
+  const seen = new Set();
+  el.querySelectorAll("h1, h2, h3, h4").forEach((h) => {
+    let id = slugify(h.textContent);
+    if (!id) return;
+    for (let n = 2; seen.has(id); n++) id = `${slugify(h.textContent)}-${n}`;
+    seen.add(id);
+    h.id = `h-${id}`;
+  });
 
   el.querySelectorAll("a[href^='http']").forEach((a) => {
     a.target = "_blank";
