@@ -57,21 +57,40 @@
     </main>
   </div>
 
-  <!-- Unlock: the token is kept only in this browser -->
+  <!-- Unlock: with your password (decrypts vault.json) or by pasting the token.
+       The plain token is kept only in this browser. -->
   <dialog id="unlock-dialog" class="dialog">
-    <form method="dialog" id="unlock-form" class="dialog__body">
+    <form method="dialog" id="unlock-form" class="dialog__body" novalidate>
       <h2 class="dialog__title">Unlock editing</h2>
-      <p class="muted">Paste your fine-grained GitHub token. It's saved only in this browser and never added to the repo.</p>
-      <label class="field">
-        <span class="field__label">GitHub token</span>
-        <input type="password" id="unlock-input" class="input" placeholder="github_pat_…" autocomplete="off" required>
-      </label>
+
+      <div id="unlock-pw-panel" hidden>
+        <p class="muted">Enter your unlock password.</p>
+        <label class="field">
+          <span class="field__label">Password</span>
+          <input type="password" id="unlock-password" class="input" autocomplete="current-password">
+        </label>
+      </div>
+
+      <div id="unlock-token-panel">
+        <p class="muted">Paste your fine-grained GitHub token. It's saved only in this browser and never added to the repo.</p>
+        <label class="field">
+          <span class="field__label">GitHub token</span>
+          <input type="password" id="unlock-input" class="input" placeholder="github_pat_…" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field__label">Unlock password (optional)</span>
+          <input type="password" id="unlock-new-password" class="input" placeholder="At least 14 characters" autocomplete="new-password">
+          <span class="field__hint">Fill this in to unlock with a password next time. An encrypted copy of the token is saved as vault.json in the repo, so use a long password.</span>
+        </label>
+      </div>
+
       <label class="check">
         <input type="checkbox" id="unlock-remember" checked>
         Remember on this device
       </label>
       <p id="unlock-error" class="error" hidden></p>
       <div class="dialog__actions">
+        <button type="button" class="btn btn--ghost btn--sm" id="unlock-mode" style="margin-right:auto" hidden>Paste token instead</button>
         <button type="button" class="btn btn--ghost" id="unlock-cancel">Cancel</button>
         <button type="submit" class="btn btn--primary" id="unlock-submit">Unlock</button>
       </div>

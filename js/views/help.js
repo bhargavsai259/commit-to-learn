@@ -76,8 +76,10 @@ export async function render(el) {
           <ol>
             <li>Click <strong>Unlock</strong> at the top.</li>
             <li>Paste your fine-grained GitHub token (Contents: read and write, this repo only).</li>
+            <li>Optional: also fill in <strong>Unlock password</strong> (14+ characters). Next time you only type the password.</li>
             <li>It's kept only in this browser. <strong>Lock</strong> removes it.</li>
           </ol>
+          <p class="muted">Password unlock saves an encrypted copy of the token as <code>vault.json</code>. When the token expires, paste a new one with your password again.</p>
         </div>
         <div class="help-card">
           <h3>${icon("folders")} Categories and subsections</h3>

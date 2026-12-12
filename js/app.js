@@ -1,7 +1,8 @@
 import { startRouter, refreshIfLive, render } from "./router.js";
 import * as store from "./core/store.js";
 import { isOwner, saveToken, clearToken, onTokenChange } from "./core/token.js";
-import { verifyToken } from "./core/github.js";
+import { verifyToken, commitFiles } from "./core/github.js";
+import { VAULT_PATH, loadVault, encryptToken, decryptToken } from "./core/vault.js";
 import { CONFIG } from "./config.js";
 import { icon, toast, errorText } from "./ui/dom.js";
 import { initSidebar } from "./ui/sidebar.js";
@@ -83,41 +84,100 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ---------- unlock ----------
+// Two ways in: your password (decrypts vault.json) or pasting the token.
+// Pasting the token with an "Unlock password" also (re)creates vault.json.
 
 const dialog = document.getElementById("unlock-dialog");
 const form = document.getElementById("unlock-form");
 const input = document.getElementById("unlock-input");
+const pwInput = document.getElementById("unlock-password");
+const newPwInput = document.getElementById("unlock-new-password");
+const pwPanel = document.getElementById("unlock-pw-panel");
+const tokenPanel = document.getElementById("unlock-token-panel");
+const modeBtn = document.getElementById("unlock-mode");
 const remember = document.getElementById("unlock-remember");
 const errorEl = document.getElementById("unlock-error");
 const submit = document.getElementById("unlock-submit");
 
-lockBtn.addEventListener("click", () => {
+const MIN_PASSWORD = 14;
+let vault = null;
+const vaultReady = loadVault().then((v) => (vault = v));
+let mode = "token";
+
+function setMode(next) {
+  mode = next === "password" && vault ? "password" : "token";
+  pwPanel.hidden = mode !== "password";
+  tokenPanel.hidden = mode !== "token";
+  modeBtn.hidden = !vault;
+  modeBtn.textContent = mode === "password" ? "Paste token instead" : "Use password instead";
+  errorEl.hidden = true;
+  (mode === "password" ? pwInput : input).focus();
+}
+
+const friendly = (message) => Object.assign(new Error(message), { friendly: true });
+
+lockBtn.addEventListener("click", async () => {
   if (isOwner()) {
     clearToken();
     toast("Locked. The token was removed from this browser.");
     return;
   }
-  input.value = "";
+  input.value = pwInput.value = newPwInput.value = "";
   errorEl.hidden = true;
   dialog.showModal();
-  input.focus();
+  await vaultReady;
+  setMode("password");
 });
+modeBtn.addEventListener("click", () => setMode(mode === "password" ? "token" : "password"));
 document.getElementById("unlock-cancel").addEventListener("click", () => dialog.close());
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const token = input.value.trim();
-  if (!token) return;
+  errorEl.hidden = true;
   submit.disabled = true;
-  submit.textContent = "Checking…";
   try {
+    let token;
+    let newPassword = "";
+    if (mode === "password") {
+      const password = pwInput.value;
+      if (!password) throw friendly("Enter your password.");
+      submit.textContent = "Decrypting…";
+      try {
+        token = await decryptToken(vault, password);
+      } catch {
+        throw friendly("Wrong password. Try again, or paste your token instead.");
+      }
+    } else {
+      token = input.value.trim();
+      if (!token) throw friendly("Paste your GitHub token.");
+      newPassword = newPwInput.value;
+      if (newPassword && newPassword.length < MIN_PASSWORD) {
+        throw friendly(`Use at least ${MIN_PASSWORD} characters for the unlock password.`);
+      }
+    }
+
+    submit.textContent = "Checking…";
     await verifyToken(token);
     saveToken(token, remember.checked);
     dialog.close();
     toast("Unlocked. You can add and edit now.", "success");
+
+    if (newPassword) {
+      try {
+        const blob = await encryptToken(token, newPassword);
+        await commitFiles(() => [{ path: VAULT_PATH, content: JSON.stringify(blob, null, 2) + "\n" }], "Update password unlock (vault.json)");
+        vault = blob; // works on this device right away; elsewhere once GitHub Pages updates
+        toast("Password unlock saved. Next time, unlock with your password.", "success");
+      } catch (err) {
+        console.error(err);
+        toast(`Unlocked, but the password couldn't be saved: ${errorText(err)}`, "error");
+      }
+    }
   } catch (err) {
     errorEl.textContent =
-      err.status === 401 ? "GitHub didn't accept this token. Check it was copied fully and hasn't expired."
+      err.friendly ? err.message
+      : err.status === 401 && mode === "password" ? "The saved token has expired or was revoked. Paste a new token and set your password again."
+      : err.status === 401 ? "GitHub didn't accept this token. Check it was copied fully and hasn't expired."
       : err.status === 404 ? `The token can't see ${CONFIG.owner}/${CONFIG.repo}. Check the repo name in js/config.js and the token's repository access.`
       : errorText(err);
     errorEl.hidden = false;
