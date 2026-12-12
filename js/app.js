@@ -99,7 +99,6 @@ const remember = document.getElementById("unlock-remember");
 const errorEl = document.getElementById("unlock-error");
 const submit = document.getElementById("unlock-submit");
 
-const MIN_PASSWORD = 14;
 let vault = null;
 const vaultReady = loadVault().then((v) => (vault = v));
 let mode = "token";
@@ -151,9 +150,6 @@ form.addEventListener("submit", async (e) => {
       token = input.value.trim();
       if (!token) throw friendly("Paste your GitHub token.");
       newPassword = newPwInput.value;
-      if (newPassword && newPassword.length < MIN_PASSWORD) {
-        throw friendly(`Use at least ${MIN_PASSWORD} characters for the unlock password.`);
-      }
     }
 
     submit.textContent = "Checking…";
