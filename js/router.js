@@ -2,6 +2,8 @@
 //   #/                 home (all categories)
 //   #/c/<path>         a category or subsection, e.g. #/c/sql/joins
 //   #/r/<path>         a record, e.g. #/r/sql/joins/customers-who-never-order
+//   #/r/<path>@<id>    a record, scrolled to a heading (from search), or @revise for revise mode
+//   #/t  #/t/<tag>     all tags, or every record with one tag
 //   #/new/<path>       new record inside a section (#/new picks one)
 //   #/edit/<path>      edit a record
 //   #/help             how to use the app
@@ -11,6 +13,7 @@ import * as section from "./views/section.js";
 import * as record from "./views/record.js";
 import * as recordForm from "./views/record-form.js";
 import * as help from "./views/help.js";
+import * as tags from "./views/tags.js";
 import { setCurrent } from "./ui/sidebar.js";
 import { esc } from "./ui/dom.js";
 
@@ -21,6 +24,7 @@ const routes = [
   { pattern: /^\/new(?:\/(.+))?$/, view: recordForm, kind: "new", live: false },
   { pattern: /^\/edit\/(.+)$/, view: recordForm, kind: "edit", live: false },
   { pattern: /^\/help$/, view: help, kind: "help", live: true },
+  { pattern: /^\/t(?:\/(.+))?$/, view: tags, kind: "tags", live: true },
 ];
 
 let container;
@@ -42,14 +46,17 @@ function match() {
 let lastHash = location.hash;
 
 export async function render({ keepScroll = false } = {}) {
-  const { route, param } = match();
+  let { route, param } = match();
   current = route;
   leaveGuard = null;
   lastHash = location.hash;
+  // "#/r/<path>@<anchor>": the anchor is a heading to scroll to, or "revise".
+  let anchor = "";
+  if (route.kind === "record" && param.includes("@")) [param, anchor] = [param.slice(0, param.indexOf("@")), param.slice(param.indexOf("@") + 1)];
   setCurrent(route.kind, param);
   if (!keepScroll) container.scrollTo?.(0, 0), window.scrollTo(0, 0);
   try {
-    await route.view.render(container, param, route.kind);
+    await route.view.render(container, param, route.kind, anchor);
   } catch (err) {
     console.error(err);
     container.innerHTML = `<div class="page"><div class="empty"><i class="ti ti-alert-triangle"></i><h2>Something went wrong</h2><p>${esc(err.message || err)}</p><a class="btn" href="#/">Go home</a></div></div>`;

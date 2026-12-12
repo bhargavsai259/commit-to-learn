@@ -5,6 +5,9 @@ import { isOwner } from "../core/token.js";
 import { esc, icon, href, linkChip, describeLink, normalizeUrl, toast, errorText, formatDate } from "../ui/dom.js";
 import { addSectionDialog, confirmDialog } from "../ui/dialogs.js";
 import { createEditor } from "../editor/editor.js";
+import { TEMPLATES, getTemplate, templateFor } from "../editor/templates.js";
+import { cleanTag, cleanTags, DIFFICULTIES, STATUSES } from "../core/readme.js";
+import { statusLabel } from "../ui/dom.js";
 import { go, setLeaveGuard } from "../router.js";
 
 const LAST_PARENT_KEY = "ctl_last_parent";
@@ -38,6 +41,13 @@ export async function render(el, param, kind) {
   if (!isOwner()) return locked(el, kind);
   if (!store.isLoaded()) {
     el.innerHTML = `<div class="page"><p class="muted">Loading…</p></div>`;
+    // This page isn't redrawn automatically (so typing is never interrupted), so draw it once the data arrives.
+    const hash = location.hash;
+    const retry = () => {
+      store.offChange(retry);
+      if (el.isConnected && location.hash === hash) render(el, param, kind);
+    };
+    store.onChange(retry);
     return;
   }
 
@@ -70,7 +80,10 @@ export async function render(el, param, kind) {
     el.innerHTML = `<div class="page"><p class="muted">Loading the record…</p></div>`;
     try {
       const { meta, body } = await store.getContent(param);
-      start = { parent: store.parentOf(param), title: existing.title || meta.title, links: meta.links || existing.links || [], body };
+      start = {
+        parent: store.parentOf(param), title: existing.title || meta.title, links: meta.links || existing.links || [], body,
+        difficulty: meta.difficulty || "", status: meta.status || "", tags: meta.tags || [],
+      };
     } catch (err) {
       el.innerHTML = `<div class="page"><div class="empty">${icon("alert-triangle")}<h2>Couldn't load this record</h2><p>${esc(errorText(err))}</p><a class="btn" href="${href.record(param)}">Back</a></div></div>`;
       return;
@@ -85,16 +98,24 @@ export async function render(el, param, kind) {
         /* ignore */
       }
     }
-    start = { parent: parent || tree[0].path, title: "", links: [], body: "" };
+    parent ||= tree[0].path;
+    const template = templateFor(parent);
+    start = { parent, title: "", links: [], body: getTemplate(template).body, template, difficulty: "", status: "learning", tags: [] };
   }
 
   const key = draftKey(kind, param);
   const draft = readDraft(key);
+  const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
   const hasDraft =
-    draft && (draft.title !== start.title || draft.body !== start.body || JSON.stringify(draft.links) !== JSON.stringify(start.links) || draft.parent !== start.parent);
+    draft &&
+    (draft.title !== start.title || draft.body !== start.body || !same(draft.links, start.links) || draft.parent !== start.parent ||
+      (draft.difficulty ?? start.difficulty) !== start.difficulty || (draft.status ?? start.status) !== start.status || !same(draft.tags ?? start.tags, start.tags));
   const values = hasDraft ? { ...start, ...draft } : { ...start };
   if (!store.getSection(values.parent)) values.parent = start.parent;
   let links = [...(values.links || [])];
+  let tags = cleanTags(values.tags || []);
+  // True once you type in the editor, so switching template asks before replacing your text.
+  let textEdited = editing || (hasDraft && draft.body !== getTemplate(values.template || start.template).body);
 
   // ---------- layout ----------
   el.innerHTML = `
@@ -133,8 +154,40 @@ export async function render(el, param, kind) {
             <input type="url" data-link-input placeholder="Paste a link and press Enter" autocomplete="off" aria-label="Add a link">
           </div>
         </div>
+        <div class="form-grid form-grid--meta">
+          <label class="field">
+            <span class="field__label">Difficulty <span class="faint">(optional)</span></span>
+            <select class="select" name="difficulty">
+              <option value="">—</option>
+              ${DIFFICULTIES.map((d) => `<option value="${d}" ${d === values.difficulty ? "selected" : ""}>${d[0].toUpperCase() + d.slice(1)}</option>`).join("")}
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Status</span>
+            <select class="select" name="status">
+              <option value="">—</option>
+              ${STATUSES.map((st) => `<option value="${st}" ${st === values.status ? "selected" : ""}>${statusLabel(st)}</option>`).join("")}
+            </select>
+          </label>
+          <div class="field">
+            <span class="field__label">Tags <span class="faint">(Enter after each)</span></span>
+            <div class="links-input" data-tags>
+              <span class="chips" data-tag-chips></span>
+              <input type="text" data-tag-input list="tag-suggestions" placeholder="${tags.length ? "" : "joins, window-functions…"}" autocomplete="off" aria-label="Add a tag">
+              <datalist id="tag-suggestions">${store.allTags().map((t) => `<option value="${esc(t.tag)}">`).join("")}</datalist>
+            </div>
+          </div>
+        </div>
         <div class="field">
-          <span class="field__label">Notes and code</span>
+          <div class="field__row">
+            <span class="field__label">Notes and code</span>
+            ${editing ? "" : `
+            <label class="template-pick">${icon("template")} Start from
+              <select class="select select--sm" data-template>
+                ${TEMPLATES.map((t) => `<option value="${t.id}" ${t.id === (values.template || start.template) ? "selected" : ""}>${esc(t.name)}</option>`).join("")}
+              </select>
+            </label>`}
+          </div>
           <div data-editor><p class="muted">Loading the editor…</p></div>
         </div>
       </div>
@@ -203,6 +256,95 @@ export async function render(el, param, kind) {
     } else if (e.target === e.currentTarget || e.target === chipsEl) linkInput.focus();
   });
 
+  // ---------- tags ----------
+  const tagInput = el.querySelector("[data-tag-input]");
+  const tagChips = el.querySelector("[data-tag-chips]");
+  const drawTags = () => {
+    tagChips.innerHTML = tags
+      .map((t, i) => `<span class="chip chip--tag">#${esc(t)}<button type="button" data-remove-tag="${i}" aria-label="Remove tag ${esc(t)}">${icon("x")}</button></span>`)
+      .join("");
+    tagInput.placeholder = tags.length ? "" : "joins, window-functions…";
+  };
+  drawTags();
+  function addTags(text) {
+    let added = false;
+    for (const part of String(text).split(",")) {
+      const t = cleanTag(part);
+      if (t && !tags.includes(t)) {
+        tags.push(t);
+        added = true;
+      }
+    }
+    if (added) {
+      drawTags();
+      changed();
+    }
+    return added;
+  }
+  tagInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === ",") {
+      e.preventDefault();
+      if (addTags(tagInput.value)) tagInput.value = "";
+    } else if (e.key === "Backspace" && !tagInput.value && tags.length) {
+      tags.pop();
+      drawTags();
+      changed();
+    }
+  });
+  // Picking a suggestion from the list adds it straight away.
+  tagInput.addEventListener("input", (e) => {
+    if (e.inputType === "insertReplacementText" || (!e.inputType && store.allTags().some((t) => t.tag === tagInput.value))) {
+      if (addTags(tagInput.value)) tagInput.value = "";
+    }
+  });
+  tagInput.addEventListener("blur", () => {
+    if (tagInput.value.trim() && addTags(tagInput.value)) tagInput.value = "";
+  });
+  el.querySelector("[data-tags]").addEventListener("click", (e) => {
+    const rm = e.target.closest("[data-remove-tag]");
+    if (rm) {
+      tags.splice(Number(rm.dataset.removeTag), 1);
+      drawTags();
+      changed();
+    } else if (e.target === e.currentTarget || e.target === tagChips) tagInput.focus();
+  });
+
+  // ---------- template ----------
+  const templateSel = el.querySelector("[data-template]");
+  templateSel?.addEventListener("change", async () => {
+    const next = getTemplate(templateSel.value);
+    const current = activeEditor ? activeEditor.getMarkdown() : values.body;
+    const untouched = !current.trim() || !textEdited;
+    const apply = () => {
+      activeEditor?.setMarkdown(next.body);
+      textEdited = false;
+      values.template = next.id;
+      changed();
+    };
+    if (untouched) return apply();
+    const prev = templateSel.dataset.prev || start.template;
+    await confirmDialog({
+      title: `Start from "${next.name}"?`,
+      message: "This replaces the text you've written so far.",
+      confirmLabel: "Replace text",
+      onConfirm: async () => {
+        apply();
+        return true;
+      },
+    });
+    if (values.template !== next.id) templateSel.value = prev; // cancelled
+  });
+  templateSel?.addEventListener("focus", () => (templateSel.dataset.prev = templateSel.value));
+  // Changing "Saves to" before you've typed anything switches to that category's template.
+  form.parent.addEventListener("change", () => {
+    if (!templateSel || textEdited) return;
+    const id = templateFor(form.parent.value);
+    if (id === templateSel.value) return;
+    templateSel.value = id;
+    activeEditor?.setMarkdown(getTemplate(id).body);
+    values.template = id;
+  });
+
   // ---------- drafts ----------
   let dirty = Boolean(hasDraft);
   let draftTimer;
@@ -211,6 +353,10 @@ export async function render(el, param, kind) {
     title: form.title.value,
     links,
     body: activeEditor ? activeEditor.getMarkdown() : values.body,
+    difficulty: form.difficulty.value,
+    status: form.status.value,
+    tags,
+    template: values.template || start.template,
   });
   function saveDraft() {
     try {
@@ -236,6 +382,8 @@ export async function render(el, param, kind) {
   };
   form.title.addEventListener("input", changed);
   form.parent.addEventListener("change", changed);
+  form.difficulty.addEventListener("change", changed);
+  form.status.addEventListener("change", changed);
 
   el.querySelector("[data-discard]")?.addEventListener("click", () => {
     clearDraft();
@@ -284,6 +432,7 @@ export async function render(el, param, kind) {
       return;
     }
     if (linkInput.value.trim()) addLinks(linkInput.value) && (linkInput.value = "");
+    if (tagInput.value.trim()) addTags(tagInput.value) && (tagInput.value = "");
     saving = true;
     saveBtn.disabled = true;
     saveBtn.innerHTML = `${icon("loader-2", "spin")} Saving…`;
@@ -295,6 +444,9 @@ export async function render(el, param, kind) {
         title,
         links,
         body: activeEditor ? activeEditor.getMarkdown() : values.body,
+        difficulty: form.difficulty.value,
+        status: form.status.value,
+        tags,
       });
       clearDraft();
       dirty = false;
@@ -339,7 +491,10 @@ export async function render(el, param, kind) {
     activeEditor = await createEditor({
       mount: el.querySelector("[data-editor]"),
       markdown: values.body,
-      onChange: changed,
+      onChange: () => {
+        textEdited = true;
+        changed();
+      },
       onSave: save,
     });
     if (!el.isConnected) {

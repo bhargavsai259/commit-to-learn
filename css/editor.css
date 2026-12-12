@@ -156,3 +156,15 @@ body.rte-full-open { overflow: hidden; }
 }
 .rte__prose ul[data-type="taskList"] li > div > p { margin: 0; }
 .rte__prose li > p { margin: 0; }
+
+/* ---------- Difficulty, status, tags and template picker ---------- */
+.form-grid--meta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr); }
+.chip--tag { color: var(--text-2); background: var(--surface); border-color: var(--border); }
+.field__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.field__row .field__label { margin: 0; }
+.template-pick { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.select.select--sm { height: 30px; min-height: 0; font-size: 12.5px; padding: 0 30px 0 10px; line-height: 28px; width: auto; }
+@media (max-width: 860px) {
+  .form-grid--meta { grid-template-columns: 1fr 1fr; }
+  .form-grid--meta > :last-child { grid-column: 1 / -1; }
+}

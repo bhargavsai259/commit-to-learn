@@ -434,3 +434,97 @@ a.chip:hover { border-color: var(--link); }
   .row__meta { display: none; }
   #new-btn span { display: none; }
 }
+
+/* ---------- Tags, difficulty and status labels ---------- */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pills--inline { display: inline-flex; gap: 4px; margin-left: 8px; vertical-align: 1px; }
+.pills--big .pill { font-size: 13px; padding: 4px 10px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+  font-size: 11.5px; font-weight: 500; line-height: 1.5; padding: 1px 8px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--muted); text-decoration: none !important;
+}
+.pill .ti { font-size: 13px; }
+a.pill:hover { border-color: var(--muted); color: var(--text); }
+.pill--tag { color: var(--text-2); }
+.pill--accent { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
+.pill--easy { background: color-mix(in srgb, var(--c-green) 14%, transparent); border-color: transparent; color: var(--c-green); }
+.pill--medium { background: color-mix(in srgb, var(--c-yellow) 16%, transparent); border-color: transparent; color: var(--c-yellow); }
+.pill--hard { background: color-mix(in srgb, var(--c-red) 14%, transparent); border-color: transparent; color: var(--c-red); }
+.pill--learning { background: color-mix(in srgb, var(--c-blue) 14%, transparent); border-color: transparent; color: var(--c-blue); }
+.pill--needs-revision, .pill--overdue { background: color-mix(in srgb, var(--c-orange) 16%, transparent); border-color: transparent; color: var(--c-orange); }
+.pill--done { background: var(--success-soft); border-color: transparent; color: var(--success); }
+
+/* ---------- Home: due for revision ---------- */
+.stat--due b { color: var(--c-orange) !important; }
+.row--due:hover { background: var(--bg); }
+.row--due .row__main { color: inherit; text-decoration: none !important; }
+.row--due .row__main:hover .row__title { color: var(--link); }
+.row__meta--due { gap: 10px; }
+.hint { display: flex; align-items: center; gap: 8px; margin: 20px 0 0; font-size: 13px; color: var(--muted); }
+.hint .ti { color: var(--c-yellow); font-size: 16px; }
+
+/* ---------- Section filters ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 10px; }
+.filter { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12.5px; }
+.filter > .faint { margin-right: 4px; }
+.filter__btn {
+  font: inherit; font-size: 12px; padding: 2px 10px; border-radius: 999px; cursor: pointer;
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+}
+.filter__btn:hover { color: var(--text); border-color: var(--muted); }
+.filter__btn.is-on { border-color: currentColor; color: var(--text); background: var(--surface); }
+.filter__btn[class*="pill--"].is-on { color: inherit; }
+.filter__btn.pill--easy, .filter__btn.pill--medium, .filter__btn.pill--hard, .filter__btn.pill--learning,
+.filter__btn.pill--needs-revision, .filter__btn.pill--done { background: transparent; border: 1px solid var(--border); }
+.filter__btn.pill--easy.is-on { background: color-mix(in srgb, var(--c-green) 14%, transparent); color: var(--c-green); border-color: transparent; }
+.filter__btn.pill--medium.is-on { background: color-mix(in srgb, var(--c-yellow) 16%, transparent); color: var(--c-yellow); border-color: transparent; }
+.filter__btn.pill--hard.is-on { background: color-mix(in srgb, var(--c-red) 14%, transparent); color: var(--c-red); border-color: transparent; }
+.filter__btn.pill--learning.is-on { background: color-mix(in srgb, var(--c-blue) 14%, transparent); color: var(--c-blue); border-color: transparent; }
+.filter__btn.pill--needs-revision.is-on { background: color-mix(in srgb, var(--c-orange) 16%, transparent); color: var(--c-orange); border-color: transparent; }
+.filter__btn.pill--done.is-on { background: var(--success-soft); color: var(--success); border-color: transparent; }
+.row[hidden] { display: none; }
+
+/* ---------- Note: revision bar and revise mode ---------- */
+.revise-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 20px; }
+.revise-bar__info { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--faint); margin-right: auto; }
+.revise-bar--on {
+  position: sticky; top: 8px; z-index: 5; padding: 10px 14px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg-raised); box-shadow: var(--shadow);
+}
+.revise-bar--on .revise-bar__info { margin-right: 0; }
+.rv-progress { flex: 1; min-width: 80px; height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; }
+.rv-progress i { display: block; height: 100%; background: var(--accent); transition: width .25s; }
+.rv-keys { font-size: 11.5px; color: var(--faint); }
+.rv-keys kbd { font-size: 10.5px; }
+.md .rv-card {
+  border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin: 0 0 10px;
+  background: var(--surface); scroll-margin-top: 90px;
+}
+.md .rv-card.is-current { border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); }
+.md .rv-card--good { border-color: color-mix(in srgb, var(--success) 45%, var(--border)); }
+.md .rv-card--again { border-color: color-mix(in srgb, var(--c-orange) 55%, var(--border)); }
+.md .rv-head { display: flex; align-items: center; gap: 10px; }
+.md .rv-head .rv-q { margin: 0; font-size: 15px; flex: 1; border: 0; padding: 0; }
+.md .rv-num { color: var(--faint); font-size: 12.5px; font-weight: 500; min-width: 24px; }
+.md .rv-show { flex: none; }
+.md .rv-answer { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+.md .rv-rate { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 12.5px; }
+.md .flash { animation: flash 1.6s ease-out; scroll-margin-top: 16px; }
+@keyframes flash { from { background: color-mix(in srgb, var(--c-yellow) 30%, transparent); } to { background: transparent; } }
+
+/* ---------- Search: text inside notes ---------- */
+.search__text { min-width: 0; }
+.search__snip { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; line-height: 1.45; }
+.search__item mark { background: color-mix(in srgb, var(--c-yellow) 32%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.search__note { list-style: none; padding: 8px 10px 4px; font-size: 12px; color: var(--faint); text-align: center; }
+
+@media (max-width: 860px) {
+  .row__meta.row__meta--due { display: flex; }
+  .row--due .row__meta--due .pill { display: none; }
+  .pills--inline { display: none; }
+  .rv-keys { display: none; }
+  .revise-bar--on { top: 4px; }
+}
+.stats { flex-wrap: wrap; row-gap: 2px; }
+.stats span { white-space: nowrap; }
