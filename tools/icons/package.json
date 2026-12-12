@@ -1,0 +1,13 @@
+{
+  "name": "icons",
+  "private": true,
+  "type": "module",
+  "description": "Builds vendor/icons/: a small Tabler icon font with only the icons this site uses.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@tabler/icons-webfont": "3.56.0",
+    "subset-font": "^2.4.0"
+  }
+}
