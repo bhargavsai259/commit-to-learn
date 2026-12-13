@@ -2,7 +2,7 @@
   "version": 1,
   "kdf": "PBKDF2-SHA256",
   "iterations": 600000,
-  "salt": "n+uqBp8vIevZBXGZ1VZpTg==",
-  "iv": "uOv2KQgSca2HCAYZ",
-  "data": "c6sFQlOJkKmU0ANcVPL6Pwc275tjaPmPG6tmPX7RTqu24AL5h5AJEUpNhdc8cYZfTK3gWNnw2LnSI6CAcve80+hoqlQFQDhTWeC/CeKtlcGsfyk1WeeV7JY3x9EFeSkU2nuQbuwsltWRXYddKA=="
+  "salt": "2OP6bQVGfZkSG4vc17hHCQ==",
+  "iv": "yyuEdvy3z4TSlMpK",
+  "data": "D5nIBX40Obwpy75vqMCljUx+Bvo+Ud//+s2dkLtzHkKrc6jF1Fd8oS9UHtKIlOKKa5cc8sECEh7dIklR4rB5MDE/eDof02HwFITF10ByRnZjrSHWtQGjXZSz8bhcGBo6QYrwv5zvwJLiIQFP4w=="
 }
