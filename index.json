@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-14T18:43:55.892Z",
+  "updatedAt": "2026-12-14T19:05:31.035Z",
   "sections": [
     {
       "path": "sql",
@@ -28,7 +28,7 @@
         "dataengieering"
       ],
       "links": [],
-      "summary": "Data Engineering & Databricks – Basics (Lessons 1–2) Category: Data Engineering 1. The Big Picture (Food Delivery App Story)My MERN app saves orders in MongoDB…"
+      "summary": "Data Engineering & Databricks – Basics (Lessons 1–3) Category: Data Engineering 1. The Big Picture (Food Delivery App Story)My MERN app saves orders in MongoDB…"
     }
   ]
 }
