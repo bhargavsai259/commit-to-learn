@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-14T19:17:06.751Z",
+  "updatedAt": "2026-12-14T19:17:25.356Z",
   "sections": [
     {
       "path": "sql",
@@ -11,12 +11,6 @@
     {
       "path": "data",
       "name": "data",
-      "icon": "folder",
-      "color": "violet"
-    },
-    {
-      "path": "data-engineering-foundations-etl-lakehouse-spark",
-      "name": "**Data Engineering Foundations: ETL, Lakehouse & Spark**",
       "icon": "folder",
       "color": "violet"
     }
