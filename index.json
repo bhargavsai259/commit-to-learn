@@ -1,11 +1,17 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-12T18:45:38.279Z",
+  "updatedAt": "2026-12-14T18:28:02.206Z",
   "sections": [
     {
       "path": "sql",
       "name": "sql",
       "icon": "database",
+      "color": "violet"
+    },
+    {
+      "path": "data",
+      "name": "data",
+      "icon": "folder",
       "color": "violet"
     }
   ],
