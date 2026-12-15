@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-15T10:35:20.624Z",
+  "updatedAt": "2026-12-15T10:36:21.808Z",
   "sections": [
     {
       "path": "sql",
@@ -49,6 +49,19 @@
       ],
       "links": [],
       "summary": "SQL – Lesson 1: Setup & First Queries Category SQL Tools PostgreSQL + DBeaver 1. The Tools What is the difference between PostgreSQL and DBeaver? Tool What it…"
+    },
+    {
+      "path": "sql/roadmap",
+      "title": "Roadmap",
+      "created": "2026-12-15",
+      "updated": "2026-12-15",
+      "status": "learning",
+      "tags": [
+        "roadmap",
+        "sql"
+      ],
+      "links": [],
+      "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story Food delivery app: customers, restaurant…"
     }
   ]
 }
