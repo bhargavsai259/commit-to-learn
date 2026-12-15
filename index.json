@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-14T19:17:25.356Z",
+  "updatedAt": "2026-12-15T10:23:39.301Z",
   "sections": [
     {
       "path": "sql",
@@ -29,6 +29,20 @@
       ],
       "links": [],
       "summary": "Data Engineering & Databricks – Basics (Lessons 1–3) Category Data Engineering 1. The Big Picture (Food Delivery App Story) Item Details Situation My MERN app…"
+    },
+    {
+      "path": "sql/setup-first-queries",
+      "title": "Setup & First Queries",
+      "created": "2026-12-15",
+      "updated": "2026-12-15",
+      "status": "learning",
+      "tags": [
+        "postgresql",
+        "dbeaver",
+        "basics"
+      ],
+      "links": [],
+      "summary": "SQL – Lesson 1: Setup & First Queries Category SQL Tools PostgreSQL + DBeaver 1. The Tools What is the difference between PostgreSQL and DBeaver? Tool What it…"
     }
   ]
 }
