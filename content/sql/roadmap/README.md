@@ -14,8 +14,8 @@ tags: ["roadmap", "sql"]
 | Practice DB | `learn_sql` (PostgreSQL, DBeaver) |
 | Practice story | Food delivery app: customers, restaurants, orders |
 | Pace | 1–2 hours a day |
-| Current lesson | 2 – Tables & data types** |
-| Daily notes | sql › daily-lessons** |
+| Current lesson | 2 – Tables & data types |
+| Daily notes | sql › daily-lessons |
 
 ---
 
@@ -157,6 +157,6 @@ Phase 5 – Beyond SQL (\~2–3 months)
 | 1 | Learn the idea | Understand before typing |
 | 2 | Type & run queries in `learn_sql` | Typing builds memory |
 | 3 | Do 2–3 practice tasks | Prove I can do it alone |
-| 4 | ve the day's note in **sql › daily-lessons** | vise later with **R** |
+| 4 | e day's note in **sql › daily-lessons** |  later with **R** |
 | 5 | Tick the lesson's checkbox here | Always know where I am |
 | 6 | Mark revised when due | 1, 3, 7, 21, 60 days |
