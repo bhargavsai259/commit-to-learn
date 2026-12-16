@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-16T11:00:07.826Z",
+  "updatedAt": "2026-12-16T11:00:42.128Z",
   "sections": [
     {
       "path": "sql",
@@ -13,12 +13,6 @@
       "name": "data",
       "icon": "folder",
       "color": "violet"
-    },
-    {
-      "path": "sql/daily-lessons",
-      "name": "daily-lessons",
-      "icon": "book",
-      "color": "green"
     },
     {
       "path": "sql/01-basics",
