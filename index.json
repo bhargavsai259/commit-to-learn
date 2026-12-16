@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-16T10:56:42.141Z",
+  "updatedAt": "2026-12-16T10:57:04.236Z",
   "sections": [
     {
       "path": "sql",
@@ -24,6 +24,11 @@
       "path": "sql/01-basics",
       "name": "01 - Basics",
       "icon": "book"
+    },
+    {
+      "path": "sql/02-data-types",
+      "name": "02 - Data types",
+      "icon": "code"
     }
   ],
   "records": [
