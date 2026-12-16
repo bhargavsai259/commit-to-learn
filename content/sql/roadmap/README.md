@@ -1,7 +1,7 @@
 ---
 title: "Roadmap"
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 status: learning
 tags: ["roadmap", "sql"]
 ---
@@ -14,8 +14,8 @@ tags: ["roadmap", "sql"]
 | Practice DB | `learn_sql` (PostgreSQL, DBeaver) |
 | Practice story | Food delivery app: customers, restaurants, orders |
 | Pace | 1–2 hours a day |
-| Current lesson | 2 – Tables & data types |
-| Daily notes | sql › daily-lessons |
+| Current lesson | 3 – UPDATE and DELETE |
+| Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data |
 
 ---
 
@@ -82,9 +82,9 @@ flowchart TD
     classDef todo fill:#334155,stroke:#475569,color:#e2e8f0
     classDef ends fill:#7c3aed,stroke:#6d28d9,color:#ffffff
 
-    class L1 done
-    class L2 current
-    class L3,L4,L5,L6,L7,L8,L9,L10,L11,L12,L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
+    class L1,L2,L4 done
+    class L3 current
+    class L5,L6,L7,L8,L9,L10,L11,L12,L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
     class START,GOAL ends
 ```
 
@@ -104,9 +104,9 @@ flowchart TD
 Phase 1 – SQL Basics (\~2 weeks)
 
 - [x] 1\. Setup & first queries
-- [ ] 2\. Tables & data types
+- [x] 2\. Tables & data types
 - [ ] 3\. INSERT, UPDATE, DELETE
-- [ ] 4\. SELECT, WHERE, ORDER BY, LIMIT
+- [x] 4\. SELECT, WHERE, ORDER BY, LIMIT
 - [ ] 5\. AND/OR, IN, BETWEEN, LIKE, IS NULL
 - [ ] 6\. Text, number & date functions
 
@@ -157,6 +157,6 @@ Phase 5 – Beyond SQL (\~2–3 months)
 | 1 | Learn the idea | Understand before typing |
 | 2 | Type & run queries in `learn_sql` | Typing builds memory |
 | 3 | Do 2–3 practice tasks | Prove I can do it alone |
-| 4 | e day's note in **sql › daily-lessons** |  later with **R** |
+| 4 | Add notes to the matching topic section in sql | Revise later with R |
 | 5 | Tick the lesson's checkbox here | Always know where I am |
 | 6 | Mark revised when due | 1, 3, 7, 21, 60 days |
