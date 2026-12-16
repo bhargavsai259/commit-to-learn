@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-16T10:57:22.180Z",
+  "updatedAt": "2026-12-16T10:57:40.358Z",
   "sections": [
     {
       "path": "sql",
@@ -34,6 +34,11 @@
       "path": "sql/03-create-and-change-data",
       "name": "03 - Create and change data",
       "icon": "terminal-2"
+    },
+    {
+      "path": "sql/04-reading-data",
+      "name": "04 - Reading data",
+      "icon": "chart-line"
     }
   ],
   "records": [
