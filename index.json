@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-16T10:57:40.358Z",
+  "updatedAt": "2026-12-16T10:58:24.600Z",
   "sections": [
     {
       "path": "sql",
@@ -82,6 +82,19 @@
       ],
       "links": [],
       "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story Food delivery app: customers, restaurant…"
+    },
+    {
+      "path": "sql/01-basics/sql-basics",
+      "title": "SQL Basics",
+      "created": "2026-12-16",
+      "updated": "2026-12-16",
+      "status": "learning",
+      "tags": [
+        "sql",
+        "basics"
+      ],
+      "links": [],
+      "summary": "SQL Basics Covers Status What SQL is, SQL databases, command types, query shape, SELECT, AS, databases Learned Syntax at a glance Say it in English: \"Show me ……"
     }
   ]
 }
