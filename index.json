@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-15T10:37:02.764Z",
+  "updatedAt": "2026-12-16T10:56:42.141Z",
   "sections": [
     {
       "path": "sql",
@@ -19,6 +19,11 @@
       "name": "daily-lessons",
       "icon": "book",
       "color": "green"
+    },
+    {
+      "path": "sql/01-basics",
+      "name": "01 - Basics",
+      "icon": "book"
     }
   ],
   "records": [
