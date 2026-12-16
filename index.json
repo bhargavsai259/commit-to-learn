@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-16T10:57:04.236Z",
+  "updatedAt": "2026-12-16T10:57:22.180Z",
   "sections": [
     {
       "path": "sql",
@@ -29,6 +29,11 @@
       "path": "sql/02-data-types",
       "name": "02 - Data types",
       "icon": "code"
+    },
+    {
+      "path": "sql/03-create-and-change-data",
+      "name": "03 - Create and change data",
+      "icon": "terminal-2"
     }
   ],
   "records": [
