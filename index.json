@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-16T10:59:34.468Z",
+  "updatedAt": "2026-12-16T11:00:07.826Z",
   "sections": [
     {
       "path": "sql",
@@ -121,6 +121,19 @@
       ],
       "links": [],
       "summary": "CREATE TABLE, INSERT, UPDATE, DELETE Covers Status CREATE TABLE, INSERT one row and many rows Learned UPDATE, DELETE Next Syntax at a glance What is the CREATE…"
+    },
+    {
+      "path": "sql/04-reading-data/select-where-order-by-limit",
+      "title": "SELECT, WHERE, ORDER BY, LIMIT",
+      "created": "2026-12-16",
+      "updated": "2026-12-16",
+      "status": "learning",
+      "tags": [
+        "sql",
+        "select"
+      ],
+      "links": [],
+      "summary": "SELECT, WHERE, ORDER BY, LIMIT Covers Status SELECT, WHERE, comparison signs, ORDER BY, ASC/DESC, NULLS FIRST/LAST, LIMIT Learned Syntax at a glance Order is f…"
     }
   ]
 }
