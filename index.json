@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-16T11:01:55.411Z",
+  "updatedAt": "2026-12-17T11:22:20.562Z",
   "sections": [
     {
       "path": "sql",
@@ -77,19 +77,6 @@
       "summary": "Data Types & NULL Covers Status INTEGER, NUMERIC(p,s), TEXT, VARCHAR, BOOLEAN, DATE, TIMESTAMP, NULL, quotes Learned Syntax at a glance Quotes: numbers and TRU…"
     },
     {
-      "path": "sql/03-create-and-change-data/create-table-insert-update-delete",
-      "title": "CREATE TABLE, INSERT, UPDATE, DELETE",
-      "created": "2026-12-16",
-      "updated": "2026-12-16",
-      "status": "learning",
-      "tags": [
-        "sql",
-        "ddl-dml"
-      ],
-      "links": [],
-      "summary": "CREATE TABLE, INSERT, UPDATE, DELETE Covers Status CREATE TABLE, INSERT one row and many rows Learned UPDATE, DELETE Next Syntax at a glance What is the CREATE…"
-    },
-    {
       "path": "sql/04-reading-data/select-where-order-by-limit",
       "title": "SELECT, WHERE, ORDER BY, LIMIT",
       "created": "2026-12-16",
@@ -114,6 +101,19 @@
       ],
       "links": [],
       "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story Food delivery app: customers, restaurant…"
+    },
+    {
+      "path": "sql/03-create-and-change-data/create-table-insert-update-delete",
+      "title": "CREATE TABLE, INSERT, UPDATE, DELETE",
+      "created": "2026-12-16",
+      "updated": "2026-12-17",
+      "status": "learning",
+      "tags": [
+        "sql",
+        "ddl-dml"
+      ],
+      "links": [],
+      "summary": "CREATE TABLE, INSERT, UPDATE, DELETE Covers Status CREATE TABLE, DROP TABLE, INSERT, UPDATE, DELETE Learned Syntax at a glance What is the CREATE TABLE syntax?…"
     }
   ]
 }
