@@ -1,7 +1,7 @@
 ---
 title: "SELECT, WHERE, ORDER BY, LIMIT"
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 status: learning
 tags: ["sql", "select"]
 ---
@@ -143,3 +143,20 @@ SELECT name FROM restaurants ORDER BY rating DESC NULLS LAST LIMIT 2;
 | 3 | WHERE |
 | 4 | ORDER BY |
 | 5 | LIMIT |
+
+---
+
+### How do I see a table's schema (columns and types)?
+
+```sql
+SELECT * FROM tasks LIMIT 0;   -- column names only, no rows
+
+SELECT column_name, data_type
+FROM information_schema.columns
+WHERE table_name = 'tasks';     -- names and data types
+```
+
+| Way | Shows |
+| --- | --- |
+| LIMIT 0 | Column names, 0 rows |
+| information_schema.columns | Every column with its data type |
