@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-17T11:22:20.562Z",
+  "updatedAt": "2026-12-17T11:22:53.216Z",
   "sections": [
     {
       "path": "sql",
@@ -114,6 +114,19 @@
       ],
       "links": [],
       "summary": "CREATE TABLE, INSERT, UPDATE, DELETE Covers Status CREATE TABLE, DROP TABLE, INSERT, UPDATE, DELETE Learned Syntax at a glance What is the CREATE TABLE syntax?…"
+    },
+    {
+      "path": "sql/03-create-and-change-data/constraints-primary-key-not-null",
+      "title": "Constraints: PRIMARY KEY, NOT NULL",
+      "created": "2026-12-17",
+      "updated": "2026-12-17",
+      "status": "learning",
+      "tags": [
+        "sql",
+        "constraints"
+      ],
+      "links": [],
+      "summary": "Constraints: PRIMARY KEY, NOT NULL Covers Status PRIMARY KEY, NOT NULL, adding them to an existing table Learned CHECK, DEFAULT Next Syntax at a glance What is…"
     }
   ]
 }
