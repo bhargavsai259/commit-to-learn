@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-17T11:24:30.962Z",
+  "updatedAt": "2026-12-17T11:44:41.841Z",
   "sections": [
     {
       "path": "sql",
@@ -108,19 +108,6 @@
       "summary": "Constraints: PRIMARY KEY, NOT NULL Covers Status PRIMARY KEY, NOT NULL, adding them to an existing table Learned CHECK, DEFAULT Next Syntax at a glance What is…"
     },
     {
-      "path": "sql/05-filtering-more/and-or-not-is-null-in",
-      "title": "AND, OR, NOT, IS NULL, IN",
-      "created": "2026-12-17",
-      "updated": "2026-12-17",
-      "status": "learning",
-      "tags": [
-        "sql",
-        "filtering"
-      ],
-      "links": [],
-      "summary": "AND, OR, NOT, IS NULL, IN Covers Status AND, OR, NOT, IS NULL, IS NOT NULL Learned IN, NOT IN Started BETWEEN, LIKE Next Syntax at a glance What does AND do? P…"
-    },
-    {
       "path": "sql/04-reading-data/select-where-order-by-limit",
       "title": "SELECT, WHERE, ORDER BY, LIMIT",
       "created": "2026-12-16",
@@ -145,6 +132,19 @@
       ],
       "links": [],
       "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
+    },
+    {
+      "path": "sql/05-filtering-more/and-or-not-is-null-in",
+      "title": "AND, OR, NOT, IS NULL, IN",
+      "created": "2026-12-17",
+      "updated": "2026-12-17",
+      "status": "learning",
+      "tags": [
+        "sql",
+        "filtering"
+      ],
+      "links": [],
+      "summary": "AND, OR, NOT, IS NULL, IN, BETWEEN, LIKE Covers Status AND, OR, NOT, IS NULL, IS NOT NULL Learned IN, NOT IN, BETWEEN, NOT BETWEEN Learned LIKE, ILIKE Started…"
     }
   ]
 }
