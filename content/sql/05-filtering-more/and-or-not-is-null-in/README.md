@@ -112,11 +112,22 @@ Think of a form: 0 means I wrote zero, NULL means I left the box blank.
 
 ### What's the difference between = FALSE, IS FALSE and IS NOT TRUE?
 
-| Write | Matches |
-| --- | --- |
-| is_done = FALSE | FALSE only |
-| is_done IS FALSE | FALSE only (reads more naturally) |
-| is_done IS NOT TRUE | FALSE and NULL |
+My test on habits.is_active: TRUE for 5 habits, FALSE for Gym, NULL for Journal and No sugar.
+
+```sql
+SELECT name FROM habits WHERE is_active = FALSE;      -- Gym
+SELECT name FROM habits WHERE is_active IS FALSE;     -- Gym
+SELECT name FROM habits WHERE is_active IS NOT TRUE;  -- Gym, Journal, No sugar
+```
+
+| Query | Gym (FALSE) | Journal, No sugar (NULL) |
+| --- | --- | --- |
+| = FALSE | Yes | No |
+| IS FALSE | Yes | No |
+| IS NOT TRUE | Yes | Yes |
+
+> [!TIP]
+> IS NOT TRUE is the only one that also catches empty (NULL) values, because NULL is not TRUE.
 
 ---
 
