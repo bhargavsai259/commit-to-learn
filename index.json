@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-17T11:22:53.216Z",
+  "updatedAt": "2026-12-17T11:23:12.711Z",
   "sections": [
     {
       "path": "sql",
@@ -33,6 +33,11 @@
       "path": "sql/04-reading-data",
       "name": "04 - Reading data",
       "icon": "chart-line"
+    },
+    {
+      "path": "sql/05-filtering-more",
+      "name": "05 - Filtering more",
+      "icon": "bulb"
     }
   ],
   "records": [
