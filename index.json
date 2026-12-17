@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-17T11:23:12.711Z",
+  "updatedAt": "2026-12-17T11:23:44.637Z",
   "sections": [
     {
       "path": "sql",
@@ -132,6 +132,19 @@
       ],
       "links": [],
       "summary": "Constraints: PRIMARY KEY, NOT NULL Covers Status PRIMARY KEY, NOT NULL, adding them to an existing table Learned CHECK, DEFAULT Next Syntax at a glance What is…"
+    },
+    {
+      "path": "sql/05-filtering-more/and-or-not-is-null-in",
+      "title": "AND, OR, NOT, IS NULL, IN",
+      "created": "2026-12-17",
+      "updated": "2026-12-17",
+      "status": "learning",
+      "tags": [
+        "sql",
+        "filtering"
+      ],
+      "links": [],
+      "summary": "AND, OR, NOT, IS NULL, IN Covers Status AND, OR, NOT, IS NULL, IS NOT NULL Learned IN, NOT IN Started BETWEEN, LIKE Next Syntax at a glance What does AND do? P…"
     }
   ]
 }
