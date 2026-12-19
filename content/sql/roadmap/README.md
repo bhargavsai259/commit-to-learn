@@ -1,7 +1,7 @@
 ---
 title: "Roadmap"
 created: 2026-12-15
-updated: 2026-12-17
+updated: 2026-12-19
 status: learning
 tags: ["roadmap", "sql"]
 ---
@@ -14,7 +14,7 @@ tags: ["roadmap", "sql"]
 | Practice DB | `learn_sql` (PostgreSQL, DBeaver) |
 | Practice story | My self-management tool: tasks, habits |
 | Pace | 1–2 hours a day |
-| Current lesson | 5 – IN, BETWEEN, LIKE |
+| Current lesson | 7 – COUNT, SUM, AVG, GROUP BY (data engineer track) |
 | Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data, 05 Filtering more |
 
 ---
@@ -82,9 +82,9 @@ flowchart TD
     classDef todo fill:#334155,stroke:#475569,color:#e2e8f0
     classDef ends fill:#7c3aed,stroke:#6d28d9,color:#ffffff
 
-    class L1,L2,L3,L4 done
-    class L5 current
-    class L6,L7,L8,L9,L10,L11,L12,L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
+    class L1,L2,L3,L4,L5 done
+    class L7 current
+    class L6,L8,L9,L10,L11,L12,L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
     class START,GOAL ends
 ```
 
@@ -107,7 +107,7 @@ Phase 1 – SQL Basics (\~2 weeks)
 - [x] 2\. Tables & data types
 - [x] 3\. INSERT, UPDATE, DELETE
 - [x] 4\. SELECT, WHERE, ORDER BY, LIMIT
-- [ ] 5\. AND/OR, IN, BETWEEN, LIKE, IS NULL
+- [x] 5\. AND/OR, IN, BETWEEN, LIKE, IS NULL
 - [ ] 6\. Text, number & date functions
 
 Phase 2 – Core SQL (\~3 weeks)

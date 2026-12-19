@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-19T15:29:55.966Z",
+  "updatedAt": "2026-12-19T15:30:18.189Z",
   "sections": [
     {
       "path": "sql",
@@ -121,19 +121,6 @@
       "summary": "SELECT, WHERE, ORDER BY, LIMIT Covers Status SELECT, WHERE, comparison signs, ORDER BY, ASC/DESC, NULLS FIRST/LAST, LIMIT Learned Syntax at a glance Order is f…"
     },
     {
-      "path": "sql/roadmap",
-      "title": "Roadmap",
-      "created": "2026-12-15",
-      "updated": "2026-12-17",
-      "status": "learning",
-      "tags": [
-        "roadmap",
-        "sql"
-      ],
-      "links": [],
-      "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
-    },
-    {
       "path": "sql/05-filtering-more/and-or-not-is-null-in",
       "title": "AND, OR, NOT, IS NULL, IN",
       "created": "2026-12-17",
@@ -145,6 +132,19 @@
       ],
       "links": [],
       "summary": "AND, OR, NOT, IS NULL, IN, BETWEEN, LIKE Covers Status AND, OR, NOT, IS NULL, IS NOT NULL Learned IN, NOT IN, BETWEEN, NOT BETWEEN Learned LIKE, ILIKE, % and \\…"
+    },
+    {
+      "path": "sql/roadmap",
+      "title": "Roadmap",
+      "created": "2026-12-15",
+      "updated": "2026-12-19",
+      "status": "learning",
+      "tags": [
+        "roadmap",
+        "sql"
+      ],
+      "links": [],
+      "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
     }
   ]
 }
