@@ -1,7 +1,7 @@
 ---
 title: "AND, OR, NOT, IS NULL, IN"
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-19
 status: learning
 tags: ["sql", "filtering"]
 ---
@@ -12,7 +12,7 @@ tags: ["sql", "filtering"]
 | --- | --- |
 | AND, OR, NOT, IS NULL, IS NOT NULL | Learned |
 | IN, NOT IN, BETWEEN, NOT BETWEEN | Learned |
-| LIKE, ILIKE | Started |
+| LIKE, ILIKE, % and \_ | Learned |
 
 Syntax at a glance
 
@@ -200,18 +200,59 @@ FROM table_name
 WHERE column_name LIKE 'pattern';
 ```
 
-| Symbol | Means | Example | Matches |
-| --- | --- | --- | --- |
-| % | Any number of characters, even zero | 'Read%' | Read 30 min |
-| \_ | Exactly one character | 'Gy\_' | Gym |
-
-| Pattern | Means |
+| Part | Meaning |
 | --- | --- |
-| 'S%' | Starts with S |
-| '%water' | Ends with water |
-| '%SQL%' | Contains SQL anywhere |
+| LIKE | Matches this pattern |
+| 'pattern' | Text to look for, always in quotes |
+| % | Any text here, or nothing at all |
+
+Memory trick: % means "anything here".
+
+### Where does % go for starts, ends and contains?
+
+| Pattern | Means | My result |
+| --- | --- | --- |
+| 'R%' | Starts with R | Read 30 min |
+| '%min' | Ends with min | Read 30 min |
+| '%water%' | Contains water | Drink 3L water |
+
+```sql
+SELECT name FROM habits WHERE name LIKE 'R%';
+SELECT name FROM habits WHERE name LIKE '%min';
+SELECT name FROM habits WHERE name LIKE '%water%';
+```
+
+> [!WARNING]
+> My mistake: wrote 'w%' for "contains water". That means starts with w, and returned nothing. Contains needs % on both sides.
+
+### Does LIKE care about capital letters?
+
+| Write | Pattern 'r%' matches |
+| --- | --- |
+| LIKE 'r%' | running only |
+| ILIKE 'r%' | running and Read 30 min |
+
+ILIKE = I for Ignore case. PostgreSQL only.
+
+### What does \_ do?
+
+| Symbol | Means |
+| --- | --- |
+| % | Any amount of text, even none |
+| \_ | Exactly one character |
+
+| Pattern | Matches | Doesn't match |
+| --- | --- | --- |
+| 'Gy\_' | Gym | Gyms |
+| '\__\_' | Any 3-character name, like Gym | Journal |
+
+```sql
+SELECT name FROM habits WHERE name LIKE '___';   -- Gym
+```
+
+> [!WARNING]
+> My mistake: forgot the SELECT line. Every query starts with SELECT.
 
 | Write | Means |
 | --- | --- |
 | NOT LIKE | Does not match the pattern |
-| ILIKE | Like LIKE but ignores capitals (PostgreSQL only) |

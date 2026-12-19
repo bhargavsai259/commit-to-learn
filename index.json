@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-17T12:10:59.117Z",
+  "updatedAt": "2026-12-19T15:29:55.966Z",
   "sections": [
     {
       "path": "sql",
@@ -137,14 +137,14 @@
       "path": "sql/05-filtering-more/and-or-not-is-null-in",
       "title": "AND, OR, NOT, IS NULL, IN",
       "created": "2026-12-17",
-      "updated": "2026-12-17",
+      "updated": "2026-12-19",
       "status": "learning",
       "tags": [
         "sql",
         "filtering"
       ],
       "links": [],
-      "summary": "AND, OR, NOT, IS NULL, IN, BETWEEN, LIKE Covers Status AND, OR, NOT, IS NULL, IS NOT NULL Learned IN, NOT IN, BETWEEN, NOT BETWEEN Learned LIKE, ILIKE Started…"
+      "summary": "AND, OR, NOT, IS NULL, IN, BETWEEN, LIKE Covers Status AND, OR, NOT, IS NULL, IS NOT NULL Learned IN, NOT IN, BETWEEN, NOT BETWEEN Learned LIKE, ILIKE, % and \\…"
     }
   ]
 }
