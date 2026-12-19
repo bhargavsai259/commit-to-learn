@@ -111,12 +111,53 @@ GROUP BY column_name;
 
 | Part | Meaning |
 | --- | --- |
-| GROUP BY column | Put rows with the same value into one group |
-| COUNT(\*) | Count the rows in each group |
-| SELECT column | Show which group each count belongs to |
+| GROUP BY column | Put rows with the same value into one pile |
+| COUNT(\*) | Count the rows in each pile |
+| SELECT column | Show which pile each count belongs to |
 
 | Without GROUP BY | With GROUP BY |
 | --- | --- |
-| One number for the whole table | One number per group |
+| One number for the whole table | One number per pile |
 
 English: "How many … for each …?"
+
+### How do I picture GROUP BY? (fruit example)
+
+| Step | What you do | Result |
+| --- | --- | --- |
+| 1 | A mixed basket: apple, banana, apple, apple, banana, orange | 6 fruits |
+| 2 | Make piles of the same fruit (GROUP BY) | apple pile, banana pile, orange pile |
+| 3 | Count each pile (COUNT) | apple 3, banana 2, orange 1 |
+
+### How does GROUP BY work on my habits table?
+
+```sql
+SELECT is_active, COUNT(*)
+FROM habits
+GROUP BY is_active;
+```
+
+Step 2, the piles:
+
+| Pile (is_active) | Habits in it |
+| --- | --- |
+| TRUE | running, Read 30 min, Learn SQL, Meditate, Drink 3L water |
+| FALSE | Gym |
+| NULL | Journal, No sugar |
+
+Step 3, the result:
+
+| is_active | count |
+| --- | --- |
+| TRUE | 5 |
+| FALSE | 1 |
+| NULL | 2 |
+
+| Line | Does |
+| --- | --- |
+| SELECT is_active, COUNT(\*) | Show each pile's name and its count |
+| FROM habits | From the habits table |
+| GROUP BY is_active | Make piles by is_active |
+
+> [!TIP]
+> Use GROUP BY when the question says "for each". The column after GROUP BY must also be after SELECT. NULLs form their own pile.
