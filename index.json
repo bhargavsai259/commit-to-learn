@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-19T15:31:49.642Z",
+  "updatedAt": "2026-12-19T15:46:16.848Z",
   "sections": [
     {
       "path": "sql",
@@ -38,6 +38,11 @@
       "path": "sql/05-filtering-more",
       "name": "05 - Filtering more",
       "icon": "bulb"
+    },
+    {
+      "path": "sql/06-aggregates-and-group-by",
+      "name": "06 - Aggregates and GROUP BY",
+      "icon": "chart-line"
     }
   ],
   "records": [
