@@ -19,6 +19,19 @@ tags: ["roadmap", "sql"]
 
 ---
 
+## ▶️ Resume here
+
+| Item | Details |
+| --- | --- |
+| Last session | 2026-12-19 |
+| Lesson in progress | 7 – COUNT, SUM, AVG, GROUP BY, HAVING |
+| Done last time | COUNT(\*), COUNT(column), SUM, AVG, MIN, MAX, GROUP BY with COUNT and SUM |
+| Last correct query | SELECT is_active, SUM(goal_per_week) FROM habits GROUP BY is_active; |
+| Next step | HAVING: syntax already shown, start with the first HAVING question on habits |
+| Open question | Show each is_active value in habits that has more than 1 habit |
+
+---
+
 ## 📊 Progress
 
 ```
@@ -41,7 +54,7 @@ pie showData
 | 5 – Beyond SQL | 0 | 7 | 0% |
 | Overall | 5 | 32 | 16% |
 
-Last updated: 2026-12-19 · In progress: Lesson 7 (COUNT, SUM, AVG, MIN, MAX done, GROUP BY started, HAVING next)
+Last updated: 2026-12-19 · In progress: Lesson 7 (aggregates and GROUP BY done, HAVING next)
 
 ---
 
