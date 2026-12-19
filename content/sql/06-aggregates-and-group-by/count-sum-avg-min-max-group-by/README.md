@@ -11,8 +11,8 @@ tags: ["sql", "aggregates"]
 | Covers | Status |
 | --- | --- |
 | COUNT(\*), COUNT(column), SUM, AVG, MIN, MAX | Learned |
-| GROUP BY | Started |
-| HAVING | Next |
+| GROUP BY (COUNT, SUM per group) | Learned |
+| HAVING | Syntax only, practice next |
 
 Syntax at a glance
 
@@ -161,3 +161,48 @@ Step 3, the result:
 
 > [!TIP]
 > Use GROUP BY when the question says "for each". The column after GROUP BY must also be after SELECT. NULLs form their own pile.
+
+### Should I use COUNT(\*) or COUNT(column) with GROUP BY?
+
+```sql
+SELECT is_done, COUNT(is_done)
+FROM tasks
+GROUP BY is_done;      -- FALSE | 7 (all my tasks are not done yet)
+```
+
+| Write | For a NULL pile it shows |
+| --- | --- |
+| COUNT(\*) | The real number of rows |
+| COUNT(column) | 0, because it skips NULLs |
+
+Use COUNT(\*) with GROUP BY.
+
+### Can I use SUM, AVG, MIN, MAX with GROUP BY?
+
+```sql
+SELECT is_active, SUM(goal_per_week)
+FROM habits
+GROUP BY is_active;
+```
+
+| is_active | sum | Why |
+| --- | --- | --- |
+| TRUE | 21 | 3 + 5 + 6 + 7, Meditate is NULL |
+| FALSE | 4 | Gym |
+| NULL | 5 | No sugar, Journal is NULL |
+
+Any aggregate works per pile.
+
+### What does HAVING do? (syntax only, practice next time)
+
+```sql
+SELECT column_name, COUNT(*)
+FROM table_name
+GROUP BY column_name
+HAVING COUNT(*) > number;
+```
+
+| Part | Filters | When |
+| --- | --- | --- |
+| WHERE | Rows | Before making piles |
+| HAVING | Piles | After making piles |
