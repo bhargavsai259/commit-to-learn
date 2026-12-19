@@ -19,6 +19,32 @@ tags: ["roadmap", "sql"]
 
 ---
 
+## 📊 Progress
+
+```
+███░░░░░░░░░░░░░░░░░  16%   (5 of 32 lessons done)
+```
+
+```mermaid
+pie showData
+    title Overall progress
+    "Done" : 5
+    "Left" : 27
+```
+
+| Phase | Done | Total | % |
+| --- | --- | --- | --- |
+| 1 – SQL Basics | 5 | 6 | 83% |
+| 2 – Core SQL | 0 | 6 | 0% |
+| 3 – Advanced SQL | 0 | 6 | 0% |
+| 4 – SQL for Data Engineering | 0 | 7 | 0% |
+| 5 – Beyond SQL | 0 | 7 | 0% |
+| Overall | 5 | 32 | 16% |
+
+Last updated: 2026-12-19
+
+---
+
 ## Roadmap Flowchart
 
 ```mermaid
