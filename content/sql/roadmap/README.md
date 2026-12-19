@@ -41,7 +41,7 @@ pie showData
 | 5 – Beyond SQL | 0 | 7 | 0% |
 | Overall | 5 | 32 | 16% |
 
-Last updated: 2026-12-19
+Last updated: 2026-12-19 · In progress: Lesson 7 (COUNT, SUM, AVG, MIN, MAX done, GROUP BY started, HAVING next)
 
 ---
 
