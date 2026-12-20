@@ -1,7 +1,7 @@
 ---
 title: "Roadmap"
 created: 2026-12-15
-updated: 2026-12-19
+updated: 2026-12-20
 status: learning
 tags: ["roadmap", "sql"]
 ---
@@ -151,8 +151,8 @@ Phase 1 – SQL Basics (\~2 weeks)
 
 Phase 2 – Core SQL (\~3 weeks)
 
-- [ ] 7\. COUNT, SUM, AVG, GROUP BY, HAVING
-- [ ] 8\. Primary & foreign keys
+- [ ] 7\. COUNT, SUM, AVG, GROUP BY, HAVING 🔄 in progress: COUNT, SUM, AVG, MIN, MAX, GROUP BY done, HAVING next
+- [ ] 8\. Primary & foreign keys ⏳ partly done: PRIMARY KEY, NOT NULL learned, FOREIGN KEY later
 - [ ] 9\. JOINs (inner, left, right, full, self)
 - [ ] 10\. Subqueries
 - [ ] 11\. CASE WHEN
