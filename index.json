@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-21T19:51:38.271Z",
+  "updatedAt": "2026-12-21T19:52:10.031Z",
   "sections": [
     {
       "path": "sql",
@@ -126,19 +126,6 @@
       "summary": "SELECT, WHERE, ORDER BY, LIMIT Covers Status SELECT, WHERE, comparison signs, ORDER BY, ASC/DESC, NULLS FIRST/LAST, LIMIT Learned Syntax at a glance Order is f…"
     },
     {
-      "path": "sql/05-filtering-more/and-or-not-is-null-in",
-      "title": "AND, OR, NOT, IS NULL, IN",
-      "created": "2026-12-17",
-      "updated": "2026-12-19",
-      "status": "learning",
-      "tags": [
-        "sql",
-        "filtering"
-      ],
-      "links": [],
-      "summary": "AND, OR, NOT, IS NULL, IN, BETWEEN, LIKE Covers Status AND, OR, NOT, IS NULL, IS NOT NULL Learned IN, NOT IN, BETWEEN, NOT BETWEEN Learned LIKE, ILIKE, % and \\…"
-    },
-    {
       "path": "sql/roadmap",
       "title": "Roadmap",
       "created": "2026-12-15",
@@ -163,6 +150,19 @@
       ],
       "links": [],
       "summary": "COUNT, SUM, AVG, MIN, MAX, GROUP BY Covers Status COUNT(\\ ), COUNT(column), SUM, AVG, MIN, MAX Learned GROUP BY (COUNT, SUM per group) Learned HAVING, WHERE vs…"
+    },
+    {
+      "path": "sql/05-filtering-more/and-or-not-is-null-in",
+      "title": "AND, OR, NOT, IS NULL, IN",
+      "created": "2026-12-17",
+      "updated": "2026-12-22",
+      "status": "learning",
+      "tags": [
+        "sql",
+        "filtering"
+      ],
+      "links": [],
+      "summary": "AND, OR, NOT, IS NULL, IN, BETWEEN, LIKE Covers Status AND, OR, NOT, IS NULL, IS NOT NULL Learned IN, NOT IN, BETWEEN, NOT BETWEEN Learned LIKE, ILIKE, % and \\…"
     }
   ]
 }

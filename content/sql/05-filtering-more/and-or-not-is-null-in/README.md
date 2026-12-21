@@ -1,7 +1,7 @@
 ---
 title: "AND, OR, NOT, IS NULL, IN"
 created: 2026-12-17
-updated: 2026-12-19
+updated: 2026-12-22
 status: learning
 tags: ["sql", "filtering"]
 ---
@@ -256,3 +256,67 @@ SELECT name FROM habits WHERE name LIKE '___';   -- Gym
 | Write | Means |
 | --- | --- |
 | NOT LIKE | Does not match the pattern |
+
+---
+
+### What did LeetCode 584 (Find Customer Referee) teach me?
+
+Task: names of customers not referred by customer 2, including customers with no referee.
+
+| referee_id | Referred by 2? | In the result? |
+| --- | --- | --- |
+| 2 | Yes | No |
+| 1 or 3 | No | Yes |
+| NULL | No | Yes |
+
+```sql
+SELECT name
+FROM customer
+WHERE referee_id <> 2 OR referee_id IS NULL;
+```
+
+> [!WARNING]
+> My mistakes: wrote IS NOT NULL (picks people who have a referee, the opposite), wrote "is referee_id NOT 2" in English order (not valid SQL), and forgot that &lt;&gt; skips NULL rows.
+
+### What 3-step habit stops these mistakes?
+
+| Step | Ask yourself |
+| --- | --- |
+| 1 | What kinds of values can this column have? Include NULL. |
+| 2 | Which kinds belong in the result? Make a quick Yes/No table. |
+| 3 | Write each condition as column, sign, value, then join with AND or OR |
+
+| English | SQL |
+| --- | --- |
+| is not 2 | &lt;&gt; 2 |
+| is empty | IS NULL |
+| IS is only used with | NULL, TRUE, FALSE |
+
+Same pattern on my habits:
+
+```sql
+SELECT name FROM habits h
+WHERE h.goal_per_week <> 5 OR h.goal_per_week IS NULL;   -- 6 habits
+```
+
+habits h gives the table a short nickname (alias), so h.goal_per_week means goal_per_week from habits.
+
+### What did LeetCode 1527 (Patients With a Condition) teach me?
+
+Task: patients with a condition code that starts with DIAB1. Codes are separated by spaces.
+
+| conditions | Code starts with DIAB1? | '%DIAB1%' says |
+| --- | --- | --- |
+| DIAB100 MYOP | Yes | Yes |
+| ACNE DIAB100 | Yes | Yes |
+| SADIAB100 | No, DIAB1 is inside a word | Yes, wrong |
+
+```sql
+SELECT patient_id, patient_name, conditions
+FROM Patients
+WHERE conditions LIKE 'DIAB1%'       -- at the start
+   OR conditions LIKE '% DIAB1%';    -- right after a space
+```
+
+> [!WARNING]
+> My mistake: '%DIAB1%' means anywhere, even inside another word. When a word must start with something, check the start and after-a-space cases.
