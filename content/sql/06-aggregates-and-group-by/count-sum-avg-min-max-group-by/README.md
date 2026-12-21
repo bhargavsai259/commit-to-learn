@@ -1,7 +1,7 @@
 ---
 title: "COUNT, SUM, AVG, MIN, MAX, GROUP BY"
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-22
 status: learning
 tags: ["sql", "aggregates"]
 ---
@@ -12,7 +12,7 @@ tags: ["sql", "aggregates"]
 | --- | --- |
 | COUNT(\*), COUNT(column), SUM, AVG, MIN, MAX | Learned |
 | GROUP BY (COUNT, SUM per group) | Learned |
-| HAVING | Syntax only, practice next |
+| HAVING, WHERE vs HAVING, COUNT(\*) vs COUNT(column) | Learned |
 
 Syntax at a glance
 
@@ -193,7 +193,7 @@ GROUP BY is_active;
 
 Any aggregate works per pile.
 
-### What does HAVING do? (syntax only, practice next time)
+### What does HAVING do?
 
 ```sql
 SELECT column_name, COUNT(*)
@@ -202,7 +202,79 @@ GROUP BY column_name
 HAVING COUNT(*) > number;
 ```
 
-| Part | Filters | When |
+HAVING is a second filter that runs after the piles are made.
+
+|  | WHERE | HAVING |
 | --- | --- | --- |
-| WHERE | Rows | Before making piles |
-| HAVING | Piles | After making piles |
+| Checks | Each row | Each pile (group) |
+| Runs | Before GROUP BY | After GROUP BY |
+| Can use COUNT, SUM, AVG… | No | Yes |
+
+Fruit picture: piles apple 3, banana 2, orange 1 → HAVING COUNT(\*) &gt; 1 keeps apple and banana.
+
+### Why can't WHERE use COUNT?
+
+```sql
+WHERE COUNT(*) > 1    -- Error: no piles exist yet
+HAVING COUNT(*) > 1   -- Works: piles exist, so they can be counted
+```
+
+### How did I use HAVING on my habits?
+
+Question: show each is_active value that has more than 1 habit.
+
+| is_active | Count | More than 1? |
+| --- | --- | --- |
+| TRUE | 5 | Yes |
+| FALSE | 1 | No |
+| NULL | 2 | Yes |
+
+```sql
+SELECT is_active, COUNT(*)
+FROM habits h
+GROUP BY h.is_active
+HAVING COUNT(*) > 1;      -- TRUE 5, NULL 2
+```
+
+> [!WARNING]
+> My mistake: I wrote COUNT(h.is_active). The NULL pile then counts as 0, so it disappeared and I got only TRUE 5. Use COUNT(\*) with GROUP BY and HAVING.
+
+### Can I use WHERE and HAVING together?
+
+```sql
+SELECT is_active, COUNT(*)
+FROM habits
+WHERE goal_per_week > 3     -- 1. keep only these rows
+GROUP BY is_active          -- 2. make piles
+HAVING COUNT(*) > 1;        -- 3. keep only the big piles
+```
+
+### What order do all the parts go in?
+
+| Order | Clause |
+| --- | --- |
+| 1 | SELECT |
+| 2 | FROM |
+| 3 | WHERE |
+| 4 | GROUP BY |
+| 5 | HAVING |
+| 6 | ORDER BY |
+| 7 | LIMIT |
+
+### When do I use COUNT(\*) vs COUNT(column)?
+
+Ask: am I counting rows, or counting filled-in values?
+
+| Use | When the question is… | Habits example |
+| --- | --- | --- |
+| COUNT(\*) | How many rows / items? | 8 habits |
+| COUNT(column) | How many have a value in this column? | 6 have a goal |
+
+| Situation | Use |
+| --- | --- |
+| Normal counting | COUNT(\*) (default) |
+| With GROUP BY / HAVING | COUNT(\*) so NULL piles count correctly |
+| Finding missing data | Compare COUNT(\*) with COUNT(column) |
+| "How many have a …?" | COUNT(column) |
+
+Memory trick: \* means every row. A column name means only rows where it's filled in.
