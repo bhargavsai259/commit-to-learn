@@ -1,7 +1,7 @@
 ---
 title: "Roadmap"
 created: 2026-12-15
-updated: 2026-12-20
+updated: 2026-12-22
 status: learning
 tags: ["roadmap", "sql"]
 ---
@@ -14,7 +14,7 @@ tags: ["roadmap", "sql"]
 | Practice DB | `learn_sql` (PostgreSQL, DBeaver) |
 | Practice story | My self-management tool: tasks, habits |
 | Pace | 1–2 hours a day |
-| Current lesson | 7 – COUNT, SUM, AVG, GROUP BY (data engineer track) |
+| Current lesson | 8 – FOREIGN KEY (then 9 – JOINs) |
 | Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data, 05 Filtering more |
 
 ---
@@ -23,38 +23,38 @@ tags: ["roadmap", "sql"]
 
 | Item | Details |
 | --- | --- |
-| Last session | 2026-12-19 |
-| Lesson in progress | 7 – COUNT, SUM, AVG, GROUP BY, HAVING |
-| Done last time | COUNT(\*), COUNT(column), SUM, AVG, MIN, MAX, GROUP BY with COUNT and SUM |
-| Last correct query | SELECT is_active, SUM(goal_per_week) FROM habits GROUP BY is_active; |
-| Next step | HAVING: syntax already shown, start with the first HAVING question on habits |
-| Open question | Show each is_active value in habits that has more than 1 habit |
+| Last session | 2026-12-22 |
+| Lesson finished | 7 – COUNT, SUM, AVG, MIN, MAX, GROUP BY, HAVING |
+| Last correct query | SELECT is_active, COUNT(*) FROM habits h GROUP BY h.is_active HAVING COUNT(*) &gt; 1; |
+| Also practised | LeetCode 584 (NULL trap) and 1527 (LIKE at start of word) |
+| Next step | Try LeetCode 596 (HAVING), then Lesson 8: FOREIGN KEY syntax, linking habit_logs to habits, then JOINs |
+| Open question | None |
 
 ---
 
 ## 📊 Progress
 
 ```
-███░░░░░░░░░░░░░░░░░  16%   (5 of 32 lessons done)
+████░░░░░░░░░░░░░░░░  19%   (6 of 32 lessons done)
 ```
 
 ```mermaid
 pie showData
     title Overall progress
-    "Done" : 5
-    "Left" : 27
+    "Done" : 6
+    "Left" : 26
 ```
 
 | Phase | Done | Total | % |
 | --- | --- | --- | --- |
 | 1 – SQL Basics | 5 | 6 | 83% |
-| 2 – Core SQL | 0 | 6 | 0% |
+| 2 – Core SQL | 1 | 6 | 17% |
 | 3 – Advanced SQL | 0 | 6 | 0% |
 | 4 – SQL for Data Engineering | 0 | 7 | 0% |
 | 5 – Beyond SQL | 0 | 7 | 0% |
-| Overall | 5 | 32 | 16% |
+| Overall | 6 | 32 | 19% |
 
-Last updated: 2026-12-19 · In progress: Lesson 7 (aggregates and GROUP BY done, HAVING next)
+Last updated: 2026-12-22 · In progress: Lesson 8 (PRIMARY KEY, NOT NULL done, FOREIGN KEY next)
 
 ---
 
@@ -121,9 +121,9 @@ flowchart TD
     classDef todo fill:#334155,stroke:#475569,color:#e2e8f0
     classDef ends fill:#7c3aed,stroke:#6d28d9,color:#ffffff
 
-    class L1,L2,L3,L4,L5 done
-    class L7 current
-    class L6,L8,L9,L10,L11,L12,L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
+    class L1,L2,L3,L4,L5,L7 done
+    class L8 current
+    class L6,L9,L10,L11,L12,L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
     class START,GOAL ends
 ```
 
@@ -151,8 +151,8 @@ Phase 1 – SQL Basics (\~2 weeks)
 
 Phase 2 – Core SQL (\~3 weeks)
 
-- [ ] 7\. COUNT, SUM, AVG, GROUP BY, HAVING 🔄 in progress: COUNT, SUM, AVG, MIN, MAX, GROUP BY done, HAVING next
-- [ ] 8\. Primary & foreign keys ⏳ partly done: PRIMARY KEY, NOT NULL learned, FOREIGN KEY later
+- [x] 7\. COUNT, SUM, AVG, GROUP BY, HAVING
+- [ ] 8\. Primary & foreign keys 🔄 in progress: PRIMARY KEY, NOT NULL learned, FOREIGN KEY next
 - [ ] 9\. JOINs (inner, left, right, full, self)
 - [ ] 10\. Subqueries
 - [ ] 11\. CASE WHEN
