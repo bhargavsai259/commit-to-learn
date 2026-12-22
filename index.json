@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-22T07:26:07.518Z",
+  "updatedAt": "2026-12-22T07:26:40.383Z",
   "sections": [
     {
       "path": "sql",
@@ -139,19 +139,6 @@
       "summary": "AND, OR, NOT, IS NULL, IN, BETWEEN, LIKE Covers Status AND, OR, NOT, IS NULL, IS NOT NULL Learned IN, NOT IN, BETWEEN, NOT BETWEEN Learned LIKE, ILIKE, % and \\…"
     },
     {
-      "path": "sql/roadmap",
-      "title": "Roadmap",
-      "created": "2026-12-15",
-      "updated": "2026-12-22",
-      "status": "learning",
-      "tags": [
-        "roadmap",
-        "sql"
-      ],
-      "links": [],
-      "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
-    },
-    {
       "path": "sql/03-create-and-change-data/constraints-primary-key-not-null",
       "title": "Constraints: PRIMARY KEY, NOT NULL, FOREIGN KEY",
       "created": "2026-12-17",
@@ -163,6 +150,19 @@
       ],
       "links": [],
       "summary": "Constraints: PRIMARY KEY, NOT NULL, FOREIGN KEY Covers Status PRIMARY KEY, NOT NULL, adding them to an existing table Learned FOREIGN KEY (REFERENCES) Learned…"
+    },
+    {
+      "path": "sql/roadmap",
+      "title": "Roadmap",
+      "created": "2026-12-15",
+      "updated": "2026-12-22",
+      "status": "learning",
+      "tags": [
+        "roadmap",
+        "sql"
+      ],
+      "links": [],
+      "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
     }
   ]
 }

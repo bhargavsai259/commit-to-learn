@@ -14,7 +14,7 @@ tags: ["roadmap", "sql"]
 | Practice DB | `learn_sql` (PostgreSQL, DBeaver) |
 | Practice story | My self-management tool: tasks, habits |
 | Pace | 1–2 hours a day |
-| Current lesson | 8 – FOREIGN KEY (then 9 – JOINs) |
+| Current lesson | 9 – JOINs |
 | Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data, 05 Filtering more |
 
 ---
@@ -24,37 +24,36 @@ tags: ["roadmap", "sql"]
 | Item | Details |
 | --- | --- |
 | Last session | 2026-12-22 |
-| Lesson finished | 7 – COUNT, SUM, AVG, MIN, MAX, GROUP BY, HAVING |
-| Last correct query | SELECT is_active, COUNT(*) FROM habits h GROUP BY h.is_active HAVING COUNT(*) &gt; 1; |
-| Also practised | LeetCode 584 (NULL trap) and 1527 (LIKE at start of word) |
-| Next step | Try LeetCode 596 (HAVING), then Lesson 8: FOREIGN KEY syntax, linking habit_logs to habits, then JOINs |
-| Open question | None |
+| Lesson finished | 8 – PRIMARY KEY, NOT NULL, FOREIGN KEY (REFERENCES) |
+| Last thing done | Created habit_logs with habit_id REFERENCES habits(id), saw both FK errors (habit 99, deleting habit 3) |
+| Next step | Lesson 9: INNER JOIN syntax, then show each habit_logs row with its habit name |
+| Open question | None (LeetCode 596 optional) |
 
 ---
 
 ## 📊 Progress
 
 ```
-████░░░░░░░░░░░░░░░░  19%   (6 of 32 lessons done)
+█████░░░░░░░░░░░░░░░  22%   (7 of 32 lessons done)
 ```
 
 ```mermaid
 pie showData
     title Overall progress
-    "Done" : 6
-    "Left" : 26
+    "Done" : 7
+    "Left" : 25
 ```
 
 | Phase | Done | Total | % |
 | --- | --- | --- | --- |
 | 1 – SQL Basics | 5 | 6 | 83% |
-| 2 – Core SQL | 1 | 6 | 17% |
+| 2 – Core SQL | 2 | 6 | 33% |
 | 3 – Advanced SQL | 0 | 6 | 0% |
 | 4 – SQL for Data Engineering | 0 | 7 | 0% |
 | 5 – Beyond SQL | 0 | 7 | 0% |
-| Overall | 6 | 32 | 19% |
+| Overall | 7 | 32 | 22% |
 
-Last updated: 2026-12-22 · In progress: Lesson 8 (PRIMARY KEY, NOT NULL done, FOREIGN KEY next)
+Last updated: 2026-12-22 · In progress: Lesson 9 (JOINs, starting with INNER JOIN)
 
 ---
 
@@ -121,9 +120,9 @@ flowchart TD
     classDef todo fill:#334155,stroke:#475569,color:#e2e8f0
     classDef ends fill:#7c3aed,stroke:#6d28d9,color:#ffffff
 
-    class L1,L2,L3,L4,L5,L7 done
-    class L8 current
-    class L6,L9,L10,L11,L12,L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
+    class L1,L2,L3,L4,L5,L7,L8 done
+    class L9 current
+    class L6,L10,L11,L12,L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
     class START,GOAL ends
 ```
 
@@ -152,8 +151,8 @@ Phase 1 – SQL Basics (\~2 weeks)
 Phase 2 – Core SQL (\~3 weeks)
 
 - [x] 7\. COUNT, SUM, AVG, GROUP BY, HAVING
-- [ ] 8\. Primary & foreign keys 🔄 in progress: PRIMARY KEY, NOT NULL learned, FOREIGN KEY next
-- [ ] 9\. JOINs (inner, left, right, full, self)
+- [x] 8\. Primary & foreign keys
+- [ ] 9\. JOINs (inner, left, right, full, self) 🔄 in progress: next, INNER JOIN habit_logs with habits
 - [ ] 10\. Subqueries
 - [ ] 11\. CASE WHEN
 - [ ] 12\. UNION, INTERSECT, EXCEPT
