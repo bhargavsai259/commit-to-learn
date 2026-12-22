@@ -1,16 +1,17 @@
 ---
-title: "Constraints: PRIMARY KEY, NOT NULL"
+title: "Constraints: PRIMARY KEY, NOT NULL, FOREIGN KEY"
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-22
 status: learning
 tags: ["sql", "constraints"]
 ---
 
-# Constraints: PRIMARY KEY, NOT NULL
+# Constraints: PRIMARY KEY, NOT NULL, FOREIGN KEY
 
 | Covers | Status |
 | --- | --- |
 | PRIMARY KEY, NOT NULL, adding them to an existing table | Learned |
+| FOREIGN KEY (REFERENCES) | Learned |
 | CHECK, DEFAULT | Next |
 
 Syntax at a glance
@@ -19,6 +20,7 @@ Syntax at a glance
 CREATE TABLE t (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
 ALTER TABLE t ADD PRIMARY KEY (id);
 ALTER TABLE t ALTER COLUMN name SET NOT NULL;
+CREATE TABLE child (id INTEGER PRIMARY KEY, parent_id INTEGER REFERENCES parent(id));
 ```
 
 ---
@@ -121,3 +123,76 @@ INSERT INTO tasks (id, title, priority, is_done, due_date)
 VALUES (2, 'test', 1, FALSE, '2027-01-05');
 -- Error: duplicate key, so the PRIMARY KEY is protecting the table
 ```
+
+---
+
+### What is a FOREIGN KEY?
+
+A rule that says: this column must match an id that really exists in another table.
+
+Movie ticket picture: your seat number must be a seat that exists in the hall. And a seat can't be removed while someone holds a ticket for it.
+
+```sql
+column_name  data_type  REFERENCES other_table(other_column)
+```
+
+| Part | Meaning |
+| --- | --- |
+| REFERENCES | Must match a value in… |
+| other_table(other_column) | The table and column it points to, like habits(id) |
+
+Longer way, same rule (goes at the end of CREATE TABLE):
+
+```sql
+FOREIGN KEY (habit_id) REFERENCES habits(id)
+```
+
+### How did I use a FOREIGN KEY in my app?
+
+habit_logs records each day I did a habit. habit_id points to habits.id.
+
+```sql
+CREATE TABLE habit_logs (
+    id        INTEGER PRIMARY KEY,
+    habit_id  INTEGER REFERENCES habits(id),
+    done_on   DATE NOT NULL
+);
+
+INSERT INTO habit_logs (id, habit_id, done_on)
+VALUES
+    (1, 3, '2026-12-20'),   -- Learn SQL
+    (2, 3, '2026-12-21'),
+    (3, 3, '2026-12-22'),
+    (4, 5, '2026-12-21'),   -- Drink 3L water
+    (5, 5, '2026-12-22'),
+    (6, 2, '2026-12-22');   -- Read 30 min
+```
+
+\-- starts a comment: SQL ignores the rest of that line.
+
+### What does a FOREIGN KEY block?
+
+```sql
+INSERT INTO habit_logs (id, habit_id, done_on) VALUES (7, 99, '2026-12-22');
+-- ERROR: violates foreign key constraint, Key (habit_id)=(99) is not present in table "habits"
+
+DELETE FROM habits WHERE id = 3;
+-- ERROR: Key (id)=(3) is still referenced from table "habit_logs"
+```
+
+| You try | Result | Why |
+| --- | --- | --- |
+| Add a log for habit 99 | Blocked | Habit 99 doesn't exist |
+| Delete habit 3, which has logs | Blocked | Its logs would point to nothing |
+| Add a log for habit 3 | Allowed | Habit 3 exists |
+| Delete habit 8, which has no logs | Allowed | Nothing points to it |
+
+### Which table is the parent and which is the child?
+
+| Table | Role | Has |
+| --- | --- | --- |
+| habits | Parent | The id being pointed to |
+| habit_logs | Child | The FOREIGN KEY column (habit_id) |
+
+> [!TIP]
+> The FOREIGN KEY lives in the child table. JOINs use this link to show each log with its habit's name.
