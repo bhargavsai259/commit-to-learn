@@ -1,7 +1,7 @@
 ---
 title: "Roadmap"
 created: 2026-12-15
-updated: 2026-12-22
+updated: 2026-12-23
 status: learning
 tags: ["roadmap", "sql"]
 ---
@@ -23,10 +23,10 @@ tags: ["roadmap", "sql"]
 
 | Item | Details |
 | --- | --- |
-| Last session | 2026-12-22 |
+| Last session | 2026-12-23 |
 | Lesson finished | 8 – PRIMARY KEY, NOT NULL, FOREIGN KEY (REFERENCES) |
 | Last thing done | Created habit_logs with habit_id REFERENCES habits(id), saw both FK errors (habit 99, deleting habit 3) |
-| Next step | Lesson 9: INNER JOIN syntax, then show each habit_logs row with its habit name |
+| Next step | Lesson 9: LEFT JOIN on orders and customers (keep the customer with no orders), then RIGHT, FULL, SELF JOIN |
 | Open question | None (LeetCode 596 optional) |
 
 ---
@@ -53,7 +53,7 @@ pie showData
 | 5 – Beyond SQL | 0 | 7 | 0% |
 | Overall | 7 | 32 | 22% |
 
-Last updated: 2026-12-22 · In progress: Lesson 9 (JOINs, starting with INNER JOIN)
+Last updated: 2026-12-23 · In progress: Lesson 9 (INNER JOIN done, LEFT JOIN next)
 
 ---
 
@@ -152,7 +152,7 @@ Phase 2 – Core SQL (\~3 weeks)
 
 - [x] 7\. COUNT, SUM, AVG, GROUP BY, HAVING
 - [x] 8\. Primary & foreign keys
-- [ ] 9\. JOINs (inner, left, right, full, self) 🔄 in progress: next, INNER JOIN habit_logs with habits
+- [ ] 9\. JOINs (inner, left, right, full, self) 🔄 in progress: INNER JOIN (JOIN + WHERE, GROUP BY, HAVING, ORDER BY) done, LEFT JOIN next, then RIGHT, FULL, SELF
 - [ ] 10\. Subqueries
 - [ ] 11\. CASE WHEN
 - [ ] 12\. UNION, INTERSECT, EXCEPT

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-22T07:26:40.383Z",
+  "updatedAt": "2026-12-23T13:40:46.933Z",
   "sections": [
     {
       "path": "sql",
@@ -155,7 +155,7 @@
       "path": "sql/roadmap",
       "title": "Roadmap",
       "created": "2026-12-15",
-      "updated": "2026-12-22",
+      "updated": "2026-12-23",
       "status": "learning",
       "tags": [
         "roadmap",
