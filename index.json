@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-23T17:07:50.313Z",
+  "updatedAt": "2026-12-23T17:08:27.189Z",
   "sections": [
     {
       "path": "sql",
@@ -157,19 +157,6 @@
       "summary": "Constraints: PRIMARY KEY, NOT NULL, FOREIGN KEY Covers Status PRIMARY KEY, NOT NULL, adding them to an existing table Learned FOREIGN KEY (REFERENCES) Learned…"
     },
     {
-      "path": "sql/roadmap",
-      "title": "Roadmap",
-      "created": "2026-12-15",
-      "updated": "2026-12-23",
-      "status": "learning",
-      "tags": [
-        "roadmap",
-        "sql"
-      ],
-      "links": [],
-      "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
-    },
-    {
       "path": "sql/07-joins/join-left-right-full-self-join",
       "title": "JOIN, LEFT, RIGHT, FULL, SELF JOIN",
       "created": "2026-12-23",
@@ -181,6 +168,19 @@
       ],
       "links": [],
       "summary": "JOIN, LEFT, RIGHT, FULL, SELF JOIN Covers Status JOIN (inner), aliases, JOIN with WHERE, GROUP BY, HAVING, ORDER BY Learned LEFT JOIN, finding missing rows wit…"
+    },
+    {
+      "path": "sql/roadmap",
+      "title": "Roadmap",
+      "created": "2026-12-15",
+      "updated": "2026-12-23",
+      "status": "learning",
+      "tags": [
+        "roadmap",
+        "sql"
+      ],
+      "links": [],
+      "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
     }
   ]
 }

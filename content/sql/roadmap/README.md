@@ -14,8 +14,8 @@ tags: ["roadmap", "sql"]
 | Practice DB | `learn_sql` (PostgreSQL, DBeaver) |
 | Practice story | My self-management tool: tasks, habits |
 | Pace | 1–2 hours a day |
-| Current lesson | 9 – JOINs |
-| Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data, 05 Filtering more |
+| Current lesson | 10 – Subqueries |
+| Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data, 05 Filtering more, 06 Aggregates and GROUP BY, 07 Joins |
 
 ---
 
@@ -24,36 +24,36 @@ tags: ["roadmap", "sql"]
 | Item | Details |
 | --- | --- |
 | Last session | 2026-12-23 |
-| Lesson finished | 8 – PRIMARY KEY, NOT NULL, FOREIGN KEY (REFERENCES) |
-| Last thing done | Created habit_logs with habit_id REFERENCES habits(id), saw both FK errors (habit 99, deleting habit 3) |
-| Next step | Lesson 9: LEFT JOIN on orders and customers (keep the customer with no orders), then RIGHT, FULL, SELF JOIN |
-| Open question | None (LeetCode 596 optional) |
+| Lesson finished | 9 – JOIN, LEFT JOIN, RIGHT JOIN, FULL JOIN, SELF JOIN |
+| Last thing done | Self join on employees (employee and manager), habits never logged with LEFT JOIN + IS NULL |
+| Next step | Lesson 10: subquery syntax (a query inside another query), step by step on habits, habit_logs, orders and customers |
+| Open question | None |
 
 ---
 
 ## 📊 Progress
 
 ```
-█████░░░░░░░░░░░░░░░  22%   (7 of 32 lessons done)
+█████░░░░░░░░░░░░░░░  25%   (8 of 32 lessons done)
 ```
 
 ```mermaid
 pie showData
     title Overall progress
-    "Done" : 7
-    "Left" : 25
+    "Done" : 8
+    "Left" : 24
 ```
 
 | Phase | Done | Total | % |
 | --- | --- | --- | --- |
 | 1 – SQL Basics | 5 | 6 | 83% |
-| 2 – Core SQL | 2 | 6 | 33% |
+| 2 – Core SQL | 3 | 6 | 50% |
 | 3 – Advanced SQL | 0 | 6 | 0% |
 | 4 – SQL for Data Engineering | 0 | 7 | 0% |
 | 5 – Beyond SQL | 0 | 7 | 0% |
-| Overall | 7 | 32 | 22% |
+| Overall | 8 | 32 | 25% |
 
-Last updated: 2026-12-23 · In progress: Lesson 9 (INNER JOIN done, LEFT JOIN next)
+Last updated: 2026-12-23 · In progress: Lesson 10 (Subqueries)
 
 ---
 
@@ -120,9 +120,9 @@ flowchart TD
     classDef todo fill:#334155,stroke:#475569,color:#e2e8f0
     classDef ends fill:#7c3aed,stroke:#6d28d9,color:#ffffff
 
-    class L1,L2,L3,L4,L5,L7,L8 done
-    class L9 current
-    class L6,L10,L11,L12,L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
+    class L1,L2,L3,L4,L5,L7,L8,L9 done
+    class L10 current
+    class L6,L11,L12,L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
     class START,GOAL ends
 ```
 
@@ -152,8 +152,8 @@ Phase 2 – Core SQL (\~3 weeks)
 
 - [x] 7\. COUNT, SUM, AVG, GROUP BY, HAVING
 - [x] 8\. Primary & foreign keys
-- [ ] 9\. JOINs (inner, left, right, full, self) 🔄 in progress: INNER JOIN (JOIN + WHERE, GROUP BY, HAVING, ORDER BY) done, LEFT JOIN next, then RIGHT, FULL, SELF
-- [ ] 10\. Subqueries
+- [x] 9\. JOINs (inner, left, right, full, self)
+- [ ] 10\. Subqueries 🔄 in progress: next, subquery syntax
 - [ ] 11\. CASE WHEN
 - [ ] 12\. UNION, INTERSECT, EXCEPT
 
