@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-23T17:07:02.737Z",
+  "updatedAt": "2026-12-23T17:07:50.313Z",
   "sections": [
     {
       "path": "sql",
@@ -168,6 +168,19 @@
       ],
       "links": [],
       "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
+    },
+    {
+      "path": "sql/07-joins/join-left-right-full-self-join",
+      "title": "JOIN, LEFT, RIGHT, FULL, SELF JOIN",
+      "created": "2026-12-23",
+      "updated": "2026-12-23",
+      "status": "learning",
+      "tags": [
+        "sql",
+        "joins"
+      ],
+      "links": [],
+      "summary": "JOIN, LEFT, RIGHT, FULL, SELF JOIN Covers Status JOIN (inner), aliases, JOIN with WHERE, GROUP BY, HAVING, ORDER BY Learned LEFT JOIN, finding missing rows wit…"
     }
   ]
 }
