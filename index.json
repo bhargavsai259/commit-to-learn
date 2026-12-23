@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-23T13:40:46.933Z",
+  "updatedAt": "2026-12-23T17:07:02.737Z",
   "sections": [
     {
       "path": "sql",
@@ -43,6 +43,11 @@
       "path": "sql/06-aggregates-and-group-by",
       "name": "06 - Aggregates and GROUP BY",
       "icon": "chart-line"
+    },
+    {
+      "path": "sql/07-joins",
+      "name": "07 - Joins",
+      "icon": "topology-star"
     }
   ],
   "records": [
