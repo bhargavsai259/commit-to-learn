@@ -1,7 +1,7 @@
 ---
 title: "Roadmap"
 created: 2026-12-15
-updated: 2026-12-23
+updated: 2026-12-25
 status: learning
 tags: ["roadmap", "sql"]
 ---
@@ -15,7 +15,7 @@ tags: ["roadmap", "sql"]
 | Practice story | My self-management tool: tasks, habits |
 | Pace | 1–2 hours a day |
 | Current lesson | 10 – Subqueries |
-| Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data, 05 Filtering more, 06 Aggregates and GROUP BY, 07 Joins |
+| Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data, 05 Filtering more, 06 Aggregates and GROUP BY, 07 Joins, 08 Subqueries |
 
 ---
 
@@ -23,10 +23,11 @@ tags: ["roadmap", "sql"]
 
 | Item | Details |
 | --- | --- |
-| Last session | 2026-12-23 |
-| Lesson finished | 9 – JOIN, LEFT JOIN, RIGHT JOIN, FULL JOIN, SELF JOIN |
-| Last thing done | Self join on employees (employee and manager), habits never logged with LEFT JOIN + IS NULL |
-| Next step | Lesson 10: subquery syntax (a query inside another query), step by step on habits, habit_logs, orders and customers |
+| Last session | 2026-12-25 |
+| Lesson in progress | 10 – Subqueries |
+| Done | One value, IN / NOT IN (and the NULL trap), FROM table with alias, EXISTS with a tiny example, SELECT 1. Also: 6 LeetCode JOIN problems solved |
+| Last correct query | SELECT name FROM habits WHERE id NOT IN (SELECT habit_id FROM habit_logs); |
+| Next step | Practise NOT EXISTS (habits never logged), then tick Lesson 10 and start Lesson 11: CASE WHEN |
 | Open question | None |
 
 ---
@@ -53,7 +54,7 @@ pie showData
 | 5 – Beyond SQL | 0 | 7 | 0% |
 | Overall | 8 | 32 | 25% |
 
-Last updated: 2026-12-23 · In progress: Lesson 10 (Subqueries)
+Last updated: 2026-12-25 · In progress: Lesson 10 (Subqueries: EXISTS learned, NOT EXISTS practice next)
 
 ---
 
@@ -153,7 +154,7 @@ Phase 2 – Core SQL (\~3 weeks)
 - [x] 7\. COUNT, SUM, AVG, GROUP BY, HAVING
 - [x] 8\. Primary & foreign keys
 - [x] 9\. JOINs (inner, left, right, full, self)
-- [ ] 10\. Subqueries 🔄 in progress: next, subquery syntax
+- [ ] 10\. Subqueries 🔄 in progress: one value, IN / NOT IN, FROM table, EXISTS learned, NOT EXISTS practice next
 - [ ] 11\. CASE WHEN
 - [ ] 12\. UNION, INTERSECT, EXCEPT
 
