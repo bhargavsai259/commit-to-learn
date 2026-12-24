@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-24T19:03:16.389Z",
+  "updatedAt": "2026-12-24T19:03:54.380Z",
   "sections": [
     {
       "path": "sql",
@@ -173,19 +173,6 @@
       "summary": "Constraints: PRIMARY KEY, NOT NULL, FOREIGN KEY Covers Status PRIMARY KEY, NOT NULL, adding them to an existing table Learned FOREIGN KEY (REFERENCES) Learned…"
     },
     {
-      "path": "sql/07-joins/join-left-right-full-self-join",
-      "title": "JOIN, LEFT, RIGHT, FULL, SELF JOIN",
-      "created": "2026-12-23",
-      "updated": "2026-12-23",
-      "status": "learning",
-      "tags": [
-        "sql",
-        "joins"
-      ],
-      "links": [],
-      "summary": "JOIN, LEFT, RIGHT, FULL, SELF JOIN Covers Status JOIN (inner), aliases, JOIN with WHERE, GROUP BY, HAVING, ORDER BY Learned LEFT JOIN, finding missing rows wit…"
-    },
-    {
       "path": "sql/roadmap",
       "title": "Roadmap",
       "created": "2026-12-15",
@@ -223,6 +210,19 @@
       ],
       "links": [],
       "summary": "Subqueries: value, IN list, FROM table, EXISTS Covers Status Subquery returning one value (compare with = &gt; &lt;) Learned Subquery returning a list (IN, NOT…"
+    },
+    {
+      "path": "sql/07-joins/join-left-right-full-self-join",
+      "title": "JOIN, LEFT, RIGHT, FULL, SELF JOIN",
+      "created": "2026-12-23",
+      "updated": "2026-12-25",
+      "status": "learning",
+      "tags": [
+        "sql",
+        "joins"
+      ],
+      "links": [],
+      "summary": "JOIN, LEFT, RIGHT, FULL, SELF JOIN Covers Status JOIN (inner), aliases, JOIN with WHERE, GROUP BY, HAVING, ORDER BY Learned LEFT JOIN, finding missing rows wit…"
     }
   ]
 }

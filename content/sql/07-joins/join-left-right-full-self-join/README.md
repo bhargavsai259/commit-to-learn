@@ -1,7 +1,7 @@
 ---
 title: "JOIN, LEFT, RIGHT, FULL, SELF JOIN"
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-25
 status: learning
 tags: ["sql", "joins"]
 ---
@@ -227,3 +227,62 @@ JOIN employees m
 | What makes it self | 2 aliases on one table (e = employee copy, m = manager copy) |
 | Rule | The alias whose manager_id is in ON is the employee; the alias whose id is in ON is the manager |
 | FK check timing | A multi-row INSERT is checked at the end of the command, so kartheek can point to naveen added later in the same INSERT |
+
+---
+
+### What is the LEFT JOIN + COUNT trap?
+
+```sql
+SELECT h.name, COUNT(hl.id)          -- not COUNT(*)
+FROM habits h
+LEFT JOIN habit_logs hl ON h.id = hl.habit_id
+GROUP BY h.name
+ORDER BY COUNT(hl.id) DESC;           -- Learn SQL 3, Drink 3L water 2, Read 30 min 1, others 0
+```
+
+| Join | Count with | Why |
+| --- | --- | --- |
+| JOIN | COUNT(\*) | No NULL rows |
+| LEFT JOIN | COUNT(right_table.column) | A no-match row is 1 row of NULLs: COUNT(\*) gives 1, COUNT(column) gives 0 |
+
+> [!WARNING]
+> My mistake: LEFT JOIN with COUNT(\*) showed never-logged habits as 1 instead of 0.
+
+### Which join for "every X, even with no Y"?
+
+```sql
+SELECT c.name, COUNT(o.customer_id)
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id
+GROUP BY c.name;
+```
+
+| Question says | Use |
+| --- | --- |
+| Every customer, even with no orders | FROM customers LEFT JOIN orders |
+| Everything from both sides, to compare | FULL JOIN |
+
+| Row | LEFT JOIN from customers | FULL JOIN |
+| --- | --- | --- |
+| Order 104 with customer_id 99 (no such customer) | Skipped | Kept, shows up as a NULL customer with 1 order |
+
+> [!WARNING]
+> My mistake: used FULL JOIN for "every customer". It worked only because no order had a missing customer.
+
+| Tip | Details |
+| --- | --- |
+| JOIN vs LEFT JOIN when every row matches | Same result (e.g. logs to habits, thanks to the FOREIGN KEY) |
+| Self join count | SELECT m.name, COUNT(\*) FROM employees m JOIN employees n ON m.id = n.manager_id GROUP BY m.name; kartheek 3, naveen 1, madhukar 1 |
+
+### Which LeetCode JOIN problems have I solved?
+
+| \# | Problem | Tests |
+| --- | --- | --- |
+| 1378 | Replace Employee ID With The Unique Identifier | LEFT JOIN, keep people with no match |
+| 1068 | Product Sales Analysis I | Simple JOIN |
+| 1581 | Customer Who Visited but Did Not Make Any Transactions | LEFT JOIN + IS NULL + GROUP BY + COUNT |
+| 577 | Employee Bonus | LEFT JOIN + OR … IS NULL |
+| 570 | Managers with at Least 5 Direct Reports | SELF JOIN + GROUP BY + HAVING |
+| 596 | Classes More Than 5 Students | GROUP BY + HAVING |
+
+Still to try: 197 Rising Temperature, 1661 Average Time of Process per Machine, 1280 Students and Examinations (CROSS JOIN).
