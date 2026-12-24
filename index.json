@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-24T09:50:26.630Z",
+  "updatedAt": "2026-12-24T09:53:52.113Z",
   "sections": [
     {
       "path": "sql",
@@ -54,6 +54,11 @@
       "name": "mern",
       "icon": "brand-javascript",
       "color": "violet"
+    },
+    {
+      "path": "mern/01-javascript",
+      "name": "01 - JavaScript",
+      "icon": "folder"
     }
   ],
   "records": [
