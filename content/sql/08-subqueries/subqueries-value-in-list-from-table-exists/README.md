@@ -14,7 +14,8 @@ tags: ["sql", "subqueries"]
 | Subquery returning a list (IN, NOT IN, NULL trap) | Learned |
 | Subquery returning a table (FROM … alias) | Learned |
 | EXISTS, correlated subquery, SELECT 1 | Learned |
-| NOT EXISTS practice | Next |
+| EXISTS explained word by word, performance, lookup | Learned |
+| NOT EXISTS practice, LeetCode 183 / 1978 / 176 / 1045 | Next |
 
 Syntax at a glance
 
@@ -167,3 +168,85 @@ Memory hook: EXISTS is a doorbell check. Someone answers = yes. You don't count 
 | Yes/no: does it have any? | EXISTS / NOT EXISTS (stops at first match, fast, NULL-safe) |
 | How many | JOIN + COUNT |
 | Details from the other table | JOIN |
+
+---
+
+### How does EXISTS work? (teacher picture, no SQL)
+
+| Students | Homework submitted |
+| --- | --- |
+| Ravi | Priya |
+| Priya |  |
+
+| Student | Teacher checks: is this name in the homework list? | Keep? |
+| --- | --- | --- |
+| Ravi | Not there | No |
+| Priya | Found | Yes |
+
+EXISTS: for each row, is there a matching row in the other list? Yes = keep, No = skip.
+
+| Teacher's example | My tables |
+| --- | --- |
+| Students list | habits |
+| Homework list | habit_logs |
+| Is this name in the homework list? | Is this habit's id in habit_logs.habit_id? |
+
+### What does each word of the EXISTS query mean?
+
+```sql
+SELECT h.name              -- show the name
+FROM habits h              -- go down the habits list (call it h)
+WHERE EXISTS (             -- keep the row only if the brackets find something
+    SELECT 1               -- found-one signal, the 1 means nothing
+    FROM habit_logs hl     -- search in habit_logs (call it hl)
+    WHERE hl.habit_id = h.id   -- only logs for THIS habit; h.id comes from outside
+);
+```
+
+| Checking | h.id | Inner query looks for | Found? | Keep? |
+| --- | --- | --- | --- | --- |
+| running | 1 | logs with habit_id = 1 | No | No |
+| Read 30 min | 2 | logs with habit_id = 2 | Yes | Yes |
+| Learn SQL | 3 | logs with habit_id = 3 | Yes | Yes |
+| Meditate | 4 | logs with habit_id = 4 | No | No |
+
+Plain English: show habit names, only where at least one log exists with this habit's id.
+
+### What is the EXISTS fill-in-the-blanks syntax?
+
+```sql
+SELECT … FROM [list to check] a
+WHERE EXISTS (               -- or NOT EXISTS for "never"
+    SELECT 1 FROM [list to search] b
+    WHERE b.[link column] = a.[id]
+);
+```
+
+| Word | Keeps the row when |
+| --- | --- |
+| EXISTS | A match is found |
+| NOT EXISTS | No match is found |
+
+### Is EXISTS slow on large data (checking every row)?
+
+No. The one-at-a-time picture is for understanding, not how PostgreSQL runs it.
+
+| Trick | Idea |
+| --- | --- |
+| Hash lookup | Read the other list once into a quick-find table, then check each row instantly (about n + m, not n × m) |
+| Index | Jump straight to the match, like a book index |
+| Stops at first match | No need to read every matching row |
+| Query planner | PostgreSQL picks the fastest way; EXISTS, IN and JOIN often run the same way. EXPLAIN shows it (Lesson 17) |
+
+Look up = search for a matching row.
+
+### Which LeetCode problems practise subqueries?
+
+| \# | Problem | Try with | Status |
+| --- | --- | --- | --- |
+| 183 | Customers Who Never Order | NOT EXISTS, NOT IN, LEFT JOIN … IS NULL (all 3) | To do |
+| 1978 | Employees Whose Manager Left the Company | NOT IN (SELECT id …) AND salary &lt; … | To do |
+| 176 | Second Highest Salary | MAX(salary) WHERE salary &lt; (SELECT MAX(salary) …), returns NULL if none | To do |
+| 1045 | Customers Who Bought All Products | HAVING COUNT(DISTINCT …) = (SELECT COUNT(\*) FROM product) | To do |
+
+COUNT(DISTINCT col) counts unique values only.

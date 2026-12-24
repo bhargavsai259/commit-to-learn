@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-24T19:04:28.992Z",
+  "updatedAt": "2026-12-24T19:49:16.320Z",
   "sections": [
     {
       "path": "sql",
@@ -186,19 +186,6 @@
       "summary": "Work from top to bottom. Tick a topic when you can explain it out loud and write a small example without help. Basics var, let and const Data types: primitive…"
     },
     {
-      "path": "sql/08-subqueries/subqueries-value-in-list-from-table-exists",
-      "title": "Subqueries: value, IN list, FROM table, EXISTS",
-      "created": "2026-12-25",
-      "updated": "2026-12-25",
-      "status": "learning",
-      "tags": [
-        "sql",
-        "subqueries"
-      ],
-      "links": [],
-      "summary": "Subqueries: value, IN list, FROM table, EXISTS Covers Status Subquery returning one value (compare with = &gt; &lt;) Learned Subquery returning a list (IN, NOT…"
-    },
-    {
       "path": "sql/07-joins/join-left-right-full-self-join",
       "title": "JOIN, LEFT, RIGHT, FULL, SELF JOIN",
       "created": "2026-12-23",
@@ -223,6 +210,19 @@
       ],
       "links": [],
       "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
+    },
+    {
+      "path": "sql/08-subqueries/subqueries-value-in-list-from-table-exists",
+      "title": "Subqueries: value, IN list, FROM table, EXISTS",
+      "created": "2026-12-25",
+      "updated": "2026-12-25",
+      "status": "learning",
+      "tags": [
+        "sql",
+        "subqueries"
+      ],
+      "links": [],
+      "summary": "Subqueries: value, IN list, FROM table, EXISTS Covers Status Subquery returning one value (compare with = &gt; &lt;) Learned Subquery returning a list (IN, NOT…"
     }
   ]
 }
