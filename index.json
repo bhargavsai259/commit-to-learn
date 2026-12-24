@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-24T19:02:34.915Z",
+  "updatedAt": "2026-12-24T19:03:16.389Z",
   "sections": [
     {
       "path": "sql",
@@ -210,6 +210,19 @@
       ],
       "links": [],
       "summary": "Work from top to bottom. Tick a topic when you can explain it out loud and write a small example without help. Basics var, let and const Data types: primitive…"
+    },
+    {
+      "path": "sql/08-subqueries/subqueries-value-in-list-from-table-exists",
+      "title": "Subqueries: value, IN list, FROM table, EXISTS",
+      "created": "2026-12-25",
+      "updated": "2026-12-25",
+      "status": "learning",
+      "tags": [
+        "sql",
+        "subqueries"
+      ],
+      "links": [],
+      "summary": "Subqueries: value, IN list, FROM table, EXISTS Covers Status Subquery returning one value (compare with = &gt; &lt;) Learned Subquery returning a list (IN, NOT…"
     }
   ]
 }
