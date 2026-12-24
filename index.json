@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-24T09:53:52.113Z",
+  "updatedAt": "2026-12-24T09:54:32.580Z",
   "sections": [
     {
       "path": "sql",
@@ -192,6 +192,19 @@
       ],
       "links": [],
       "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
+    },
+    {
+      "path": "mern/01-javascript/javascript-interview-topics",
+      "title": "JavaScript interview topics",
+      "created": "2026-12-24",
+      "updated": "2026-12-24",
+      "status": "learning",
+      "tags": [
+        "javascript",
+        "interview"
+      ],
+      "links": [],
+      "summary": "Work from top to bottom. Tick a topic when you can explain it out loud and write a small example without help. Basics var, let and const Data types: primitive…"
     }
   ]
 }
