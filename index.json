@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-23T17:08:27.189Z",
+  "updatedAt": "2026-12-24T09:50:26.630Z",
   "sections": [
     {
       "path": "sql",
@@ -48,6 +48,12 @@
       "path": "sql/07-joins",
       "name": "07 - Joins",
       "icon": "topology-star"
+    },
+    {
+      "path": "mern",
+      "name": "mern",
+      "icon": "brand-javascript",
+      "color": "violet"
     }
   ],
   "records": [
