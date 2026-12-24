@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-24T09:54:32.580Z",
+  "updatedAt": "2026-12-24T19:02:34.915Z",
   "sections": [
     {
       "path": "sql",
@@ -59,6 +59,11 @@
       "path": "mern/01-javascript",
       "name": "01 - JavaScript",
       "icon": "folder"
+    },
+    {
+      "path": "sql/08-subqueries",
+      "name": "08 - Subqueries",
+      "icon": "brain"
     }
   ],
   "records": [
