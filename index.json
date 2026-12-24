@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-24T19:49:16.320Z",
+  "updatedAt": "2026-12-24T19:49:50.827Z",
   "sections": [
     {
       "path": "sql",
@@ -199,19 +199,6 @@
       "summary": "JOIN, LEFT, RIGHT, FULL, SELF JOIN Covers Status JOIN (inner), aliases, JOIN with WHERE, GROUP BY, HAVING, ORDER BY Learned LEFT JOIN, finding missing rows wit…"
     },
     {
-      "path": "sql/roadmap",
-      "title": "Roadmap",
-      "created": "2026-12-15",
-      "updated": "2026-12-25",
-      "status": "learning",
-      "tags": [
-        "roadmap",
-        "sql"
-      ],
-      "links": [],
-      "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
-    },
-    {
       "path": "sql/08-subqueries/subqueries-value-in-list-from-table-exists",
       "title": "Subqueries: value, IN list, FROM table, EXISTS",
       "created": "2026-12-25",
@@ -223,6 +210,19 @@
       ],
       "links": [],
       "summary": "Subqueries: value, IN list, FROM table, EXISTS Covers Status Subquery returning one value (compare with = &gt; &lt;) Learned Subquery returning a list (IN, NOT…"
+    },
+    {
+      "path": "sql/roadmap",
+      "title": "Roadmap",
+      "created": "2026-12-15",
+      "updated": "2026-12-25",
+      "status": "learning",
+      "tags": [
+        "roadmap",
+        "sql"
+      ],
+      "links": [],
+      "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
     }
   ]
 }

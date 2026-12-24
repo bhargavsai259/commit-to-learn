@@ -25,10 +25,9 @@ tags: ["roadmap", "sql"]
 | --- | --- |
 | Last session | 2026-12-25 |
 | Lesson in progress | 10 – Subqueries |
-| Done | One value, IN / NOT IN (and the NULL trap), FROM table with alias, EXISTS with a tiny example, SELECT 1. Also: 6 LeetCode JOIN problems solved |
-| Last correct query | SELECT name FROM habits WHERE id NOT IN (SELECT habit_id FROM habit_logs); |
-| Next step | Practise NOT EXISTS (habits never logged), then tick Lesson 10 and start Lesson 11: CASE WHEN |
-| Open question | None |
+| Done | EXISTS re-taught slowly: teacher picture, each word of the query, SELECT 1, h.id from outside, performance (hash lookup, index, planner) |
+| Next step | Answer the NOT EXISTS question (habits never logged), then LeetCode 183, 1978, 176, 1045. Then tick Lesson 10 and do Lesson 6 (functions) to finish Phase 1, then Lesson 11 CASE WHEN |
+| Open question | Show habits that were never logged, using NOT EXISTS |
 
 ---
 
@@ -54,7 +53,7 @@ pie showData
 | 5 – Beyond SQL | 0 | 7 | 0% |
 | Overall | 8 | 32 | 25% |
 
-Last updated: 2026-12-25 · In progress: Lesson 10 (Subqueries: EXISTS learned, NOT EXISTS practice next)
+Last updated: 2026-12-25 · In progress: Lesson 10 (EXISTS understood, NOT EXISTS + LeetCode practice next)
 
 ---
 
@@ -154,7 +153,7 @@ Phase 2 – Core SQL (\~3 weeks)
 - [x] 7\. COUNT, SUM, AVG, GROUP BY, HAVING
 - [x] 8\. Primary & foreign keys
 - [x] 9\. JOINs (inner, left, right, full, self)
-- [ ] 10\. Subqueries 🔄 in progress: one value, IN / NOT IN, FROM table, EXISTS learned, NOT EXISTS practice next
+- [ ] 10\. Subqueries 🔄 in progress: one value, IN / NOT IN, FROM table, EXISTS (explained word by word) learned; NOT EXISTS question + LeetCode 183, 1978, 176, 1045 next
 - [ ] 11\. CASE WHEN
 - [ ] 12\. UNION, INTERSECT, EXCEPT
 
