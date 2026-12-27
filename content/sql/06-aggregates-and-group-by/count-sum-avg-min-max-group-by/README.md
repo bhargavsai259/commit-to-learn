@@ -1,7 +1,7 @@
 ---
 title: "COUNT, SUM, AVG, MIN, MAX, GROUP BY"
 created: 2026-12-19
-updated: 2026-12-22
+updated: 2026-12-27
 status: learning
 tags: ["sql", "aggregates"]
 ---
@@ -278,3 +278,93 @@ Ask: am I counting rows, or counting filled-in values?
 | "How many have a …?" | COUNT(column) |
 
 Memory trick: \* means every row. A column name means only rows where it's filled in.
+
+---
+
+### Does an aggregate always need GROUP BY?
+
+No. Without GROUP BY the whole table is one pile, so the result is always exactly 1 row.
+
+```sql
+SELECT COUNT(*) FROM habit_logs;                                  -- 1 row: 6
+SELECT MIN(done_on), MAX(done_on) FROM habit_logs;                -- 1 row: 2026-12-20, 2026-12-22
+SELECT COUNT(*) FROM habit_logs WHERE done_on = '2026-12-22';     -- 1 row: 3
+SELECT COUNT(*) FROM habit_logs WHERE habit_id = 99;              -- 1 row: 0
+```
+
+| Situation | GROUP BY? |
+| --- | --- |
+| Only aggregates in SELECT | Not needed |
+| A plain column next to an aggregate | Required |
+| Question says each / per / for every | Yes |
+| Question says in total / overall | No |
+
+| Function on zero rows | Gives |
+| --- | --- |
+| COUNT(\*) | 0 |
+| SUM, AVG, MIN, MAX | NULL |
+
+### Which way does the GROUP BY rule go?
+
+| Rule | True? |
+| --- | --- |
+| Plain column in SELECT must be in GROUP BY | Always |
+| GROUP BY column must be in SELECT | Not required, but include it so each number has a label |
+
+```sql
+SELECT COUNT(*) FROM habit_logs GROUP BY habit_id;            -- 3, 2, 1 (no labels)
+SELECT habit_id, COUNT(*) FROM habit_logs GROUP BY habit_id;  -- 3|3, 5|2, 2|1
+```
+
+### What does GROUP BY do, in two steps?
+
+| Step | Does |
+| --- | --- |
+| 1\. GROUP BY | Make piles of rows with the same value |
+| 2\. COUNT, MIN, MAX… | Calculate inside each pile separately |
+
+```sql
+SELECT habit_id, MIN(done_on), MAX(done_on)
+FROM habit_logs
+GROUP BY habit_id;     -- first and last day each habit was done
+```
+
+| Pile | COUNT(\*) | MIN(done_on) | MAX(done_on) |
+| --- | --- | --- | --- |
+| 3 | 3 | 20 Dec | 22 Dec |
+| 5 | 2 | 21 Dec | 22 Dec |
+| 2 | 1 | 22 Dec | 22 Dec |
+
+### What does COUNT(DISTINCT col) do?
+
+Removes repeats first, then counts.
+
+```sql
+SELECT COUNT(habit_id) FROM habit_logs;            -- 6 (3,3,3,5,5,2)
+SELECT COUNT(DISTINCT habit_id) FROM habit_logs;   -- 3 (3,5,2)
+
+SELECT done_on, COUNT(DISTINCT habit_id)
+FROM habit_logs
+GROUP BY done_on;     -- 20 Dec 1, 21 Dec 2, 22 Dec 3
+```
+
+Use it when a table can repeat rows and I'm counting things, not rows.
+
+### How do I find a "did everything" group? (HAVING + one-value subquery)
+
+```sql
+SELECT done_on, COUNT(DISTINCT habit_id)
+FROM habit_logs
+GROUP BY done_on
+HAVING COUNT(DISTINCT habit_id) = (SELECT COUNT(DISTINCT habit_id) FROM habit_logs);
+-- 2026-12-22: the only day I did all 3 habits
+```
+
+| Part | Does |
+| --- | --- |
+| GROUP BY done_on | Pile per day |
+| COUNT(DISTINCT habit_id) | Different habits that day |
+| ( SELECT … ) | One value: total different habits ever (3) |
+| HAVING … = … | Keep the day only if it did all of them |
+
+Same pattern as LeetCode 1045 (customers who bought all products).

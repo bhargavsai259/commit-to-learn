@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-24T19:49:50.827Z",
+  "updatedAt": "2026-12-27T13:46:01.903Z",
   "sections": [
     {
       "path": "sql",
@@ -134,19 +134,6 @@
       "summary": "SELECT, WHERE, ORDER BY, LIMIT Covers Status SELECT, WHERE, comparison signs, ORDER BY, ASC/DESC, NULLS FIRST/LAST, LIMIT Learned Syntax at a glance Order is f…"
     },
     {
-      "path": "sql/06-aggregates-and-group-by/count-sum-avg-min-max-group-by",
-      "title": "COUNT, SUM, AVG, MIN, MAX, GROUP BY",
-      "created": "2026-12-19",
-      "updated": "2026-12-22",
-      "status": "learning",
-      "tags": [
-        "sql",
-        "aggregates"
-      ],
-      "links": [],
-      "summary": "COUNT, SUM, AVG, MIN, MAX, GROUP BY Covers Status COUNT(\\ ), COUNT(column), SUM, AVG, MIN, MAX Learned GROUP BY (COUNT, SUM per group) Learned HAVING, WHERE vs…"
-    },
-    {
       "path": "sql/05-filtering-more/and-or-not-is-null-in",
       "title": "AND, OR, NOT, IS NULL, IN",
       "created": "2026-12-17",
@@ -223,6 +210,19 @@
       ],
       "links": [],
       "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
+    },
+    {
+      "path": "sql/06-aggregates-and-group-by/count-sum-avg-min-max-group-by",
+      "title": "COUNT, SUM, AVG, MIN, MAX, GROUP BY",
+      "created": "2026-12-19",
+      "updated": "2026-12-27",
+      "status": "learning",
+      "tags": [
+        "sql",
+        "aggregates"
+      ],
+      "links": [],
+      "summary": "COUNT, SUM, AVG, MIN, MAX, GROUP BY Covers Status COUNT(\\ ), COUNT(column), SUM, AVG, MIN, MAX Learned GROUP BY (COUNT, SUM per group) Learned HAVING, WHERE vs…"
     }
   ]
 }
