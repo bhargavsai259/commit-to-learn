@@ -1,7 +1,7 @@
 ---
 title: "Subqueries: value, IN list, FROM table, EXISTS"
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 status: learning
 tags: ["sql", "subqueries"]
 ---
@@ -15,7 +15,8 @@ tags: ["sql", "subqueries"]
 | Subquery returning a table (FROM … alias) | Learned |
 | EXISTS, correlated subquery, SELECT 1 | Learned |
 | EXISTS explained word by word, performance, lookup | Learned |
-| NOT EXISTS practice, LeetCode 183 / 1978 / 176 / 1045 | Next |
+| NOT EXISTS practice (7 drills), LeetCode 1045 | Learned |
+| LeetCode 183 / 1978 / 176 | To do |
 
 Syntax at a glance
 
@@ -247,6 +248,90 @@ Look up = search for a matching row.
 | 183 | Customers Who Never Order | NOT EXISTS, NOT IN, LEFT JOIN … IS NULL (all 3) | To do |
 | 1978 | Employees Whose Manager Left the Company | NOT IN (SELECT id …) AND salary &lt; … | To do |
 | 176 | Second Highest Salary | MAX(salary) WHERE salary &lt; (SELECT MAX(salary) …), returns NULL if none | To do |
-| 1045 | Customers Who Bought All Products | HAVING COUNT(DISTINCT …) = (SELECT COUNT(\*) FROM product) | To do |
+| 1045 | Customers Who Bought All Products | HAVING COUNT(DISTINCT …) = (SELECT COUNT(\*) FROM product) | Solved (fixed COUNT DISTINCT) |
 
 COUNT(DISTINCT col) counts unique values only.
+
+---
+
+### What do the 3 EXISTS ideas say?
+
+| Idea | In one line |
+| --- | --- |
+| 1 | c = the row I'm on right now (FROM customers c) |
+| 2 | c.id carries that id into the brackets (WHERE o.customer_id = c.id) |
+| 3 | EXISTS: found anything? Yes = show, No = skip |
+
+Run the inner query by hand to see it: SELECT 1 FROM orders o WHERE o.customer_id = 1; gives rows (YES), with a no-order customer's id gives 0 rows (NO). c.id is the number I was typing by hand.
+
+JavaScript version: customers.filter(c =&gt; orders.some(o =&gt; o.customer_id === c.id)). EXISTS = .some()
+
+### Plain-words EXISTS syntax
+
+```sql
+SELECT what_to_show
+FROM   main_table  m
+WHERE  EXISTS (               -- NOT EXISTS for never / don't
+         SELECT 1
+         FROM   other_table  o
+         WHERE  o.main_id = m.id
+       );
+```
+
+Show what_to_show from main_table, only if other_table has at least one row pointing to it.
+
+### Is SELECT 1 different from SELECT \* inside EXISTS?
+
+| Inside EXISTS | Outside EXISTS |
+| --- | --- |
+| Same result, same speed: EXISTS only checks whether a row came back | SELECT \* shows all columns, SELECT 1 shows a column of 1s |
+
+SELECT 1 is a habit that says "I only care whether a row exists".
+
+### My EXISTS drills (all correct)
+
+```sql
+-- 1. habits logged at least once: Read 30 min, Learn SQL, Drink 3L water
+SELECT name FROM habits h
+WHERE EXISTS (SELECT 1 FROM habit_logs hl WHERE hl.habit_id = h.id);
+
+-- 2. habits never logged: running, Meditate, Gym, Journal, No sugar
+SELECT name FROM habits h
+WHERE NOT EXISTS (SELECT 1 FROM habit_logs hl WHERE hl.habit_id = h.id);
+
+-- 3. customers who never ordered
+SELECT name FROM customers c
+WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);
+
+-- 4. employees who manage someone: naveen, kartheek, madhukar
+SELECT name FROM employees e
+WHERE EXISTS (SELECT 1 FROM employees e2 WHERE e.id = e2.manager_id);
+
+-- 5. habits logged on 2026-12-22 (extra condition inside)
+SELECT name FROM habits h
+WHERE EXISTS (SELECT 1 FROM habit_logs hl
+              WHERE hl.done_on = '2026-12-22' AND hl.habit_id = h.id);
+
+-- 6. employees who manage nobody: saikiran, bhargav, raj
+SELECT name FROM employees e
+WHERE NOT EXISTS (SELECT 1 FROM employees e2 WHERE e.id = e2.manager_id);
+
+-- 7. customers who ordered any biryani (LIKE inside)
+SELECT name FROM customers c
+WHERE EXISTS (SELECT 1 FROM orders o
+              WHERE c.id = o.customer_id AND item LIKE '%biryani%');
+```
+
+### LeetCode 1045: Customers Who Bought All Products
+
+Bought every product = number of different products bought equals total products.
+
+```sql
+SELECT customer_id
+FROM Customer
+GROUP BY customer_id
+HAVING COUNT(DISTINCT product_key) = (SELECT COUNT(*) FROM Product);
+```
+
+> [!WARNING]
+> My mistake: used HAVING COUNT(*). The Customer table can repeat a purchase (2, 6 twice), so COUNT(*) gives 2 and wrongly looks like "bought everything". COUNT(DISTINCT product_key) gives 1.
