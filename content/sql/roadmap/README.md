@@ -1,7 +1,7 @@
 ---
 title: "Roadmap"
 created: 2026-12-15
-updated: 2026-12-25
+updated: 2026-12-27
 status: learning
 tags: ["roadmap", "sql"]
 ---
@@ -14,7 +14,7 @@ tags: ["roadmap", "sql"]
 | Practice DB | `learn_sql` (PostgreSQL, DBeaver) |
 | Practice story | My self-management tool: tasks, habits |
 | Pace | 1–2 hours a day |
-| Current lesson | 10 – Subqueries |
+| Current lesson | 6 – Text, number & date functions (to finish Phase 1), then 11 – CASE WHEN |
 | Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data, 05 Filtering more, 06 Aggregates and GROUP BY, 07 Joins, 08 Subqueries |
 
 ---
@@ -23,37 +23,37 @@ tags: ["roadmap", "sql"]
 
 | Item | Details |
 | --- | --- |
-| Last session | 2026-12-25 |
-| Lesson in progress | 10 – Subqueries |
-| Done | EXISTS re-taught slowly: teacher picture, each word of the query, SELECT 1, h.id from outside, performance (hash lookup, index, planner) |
-| Next step | Answer the NOT EXISTS question (habits never logged), then LeetCode 183, 1978, 176, 1045. Then tick Lesson 10 and do Lesson 6 (functions) to finish Phase 1, then Lesson 11 CASE WHEN |
-| Open question | Show habits that were never logged, using NOT EXISTS |
+| Last session | 2026-12-27 |
+| Lesson finished | 10 – Subqueries (7 EXISTS / NOT EXISTS drills all correct, LeetCode 1045 solved) |
+| Also practised | Aggregates step by step in DBeaver: 1 row without GROUP BY, piles, MIN/MAX per pile, COUNT(DISTINCT), the perfect-day HAVING query |
+| Next step | HAVING revision: Step 1 (the problem HAVING solves) done, continue from Step 2 (writing it). Then Lesson 6: text, number and date functions |
+| Open question | None (LeetCode 183, 1978, 176 still optional) |
 
 ---
 
 ## 📊 Progress
 
 ```
-█████░░░░░░░░░░░░░░░  25%   (8 of 32 lessons done)
+██████░░░░░░░░░░░░░░  28%   (9 of 32 lessons done)
 ```
 
 ```mermaid
 pie showData
     title Overall progress
-    "Done" : 8
-    "Left" : 24
+    "Done" : 9
+    "Left" : 23
 ```
 
 | Phase | Done | Total | % |
 | --- | --- | --- | --- |
 | 1 – SQL Basics | 5 | 6 | 83% |
-| 2 – Core SQL | 3 | 6 | 50% |
+| 2 – Core SQL | 4 | 6 | 67% |
 | 3 – Advanced SQL | 0 | 6 | 0% |
 | 4 – SQL for Data Engineering | 0 | 7 | 0% |
 | 5 – Beyond SQL | 0 | 7 | 0% |
-| Overall | 8 | 32 | 25% |
+| Overall | 9 | 32 | 28% |
 
-Last updated: 2026-12-25 · In progress: Lesson 10 (EXISTS understood, NOT EXISTS + LeetCode practice next)
+Last updated: 2026-12-27 · In progress: HAVING revision, then Lesson 6 (functions)
 
 ---
 
@@ -120,9 +120,9 @@ flowchart TD
     classDef todo fill:#334155,stroke:#475569,color:#e2e8f0
     classDef ends fill:#7c3aed,stroke:#6d28d9,color:#ffffff
 
-    class L1,L2,L3,L4,L5,L7,L8,L9 done
-    class L10 current
-    class L6,L11,L12,L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
+    class L1,L2,L3,L4,L5,L7,L8,L9,L10 done
+    class L6 current
+    class L11,L12,L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
     class START,GOAL ends
 ```
 
@@ -146,14 +146,14 @@ Phase 1 – SQL Basics (\~2 weeks)
 - [x] 3\. INSERT, UPDATE, DELETE
 - [x] 4\. SELECT, WHERE, ORDER BY, LIMIT
 - [x] 5\. AND/OR, IN, BETWEEN, LIKE, IS NULL
-- [ ] 6\. Text, number & date functions
+- [ ] 6\. Text, number & date functions 🔄 in progress: next (after a short HAVING revision)
 
 Phase 2 – Core SQL (\~3 weeks)
 
 - [x] 7\. COUNT, SUM, AVG, GROUP BY, HAVING
 - [x] 8\. Primary & foreign keys
 - [x] 9\. JOINs (inner, left, right, full, self)
-- [ ] 10\. Subqueries 🔄 in progress: one value, IN / NOT IN, FROM table, EXISTS (explained word by word) learned; NOT EXISTS question + LeetCode 183, 1978, 176, 1045 next
+- [x] 10\. Subqueries
 - [ ] 11\. CASE WHEN
 - [ ] 12\. UNION, INTERSECT, EXCEPT
 
