@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-27T13:47:26.998Z",
+  "updatedAt": "2026-12-28T07:38:09.705Z",
   "sections": [
     {
       "path": "sql",
@@ -64,6 +64,11 @@
       "path": "sql/08-subqueries",
       "name": "08 - Subqueries",
       "icon": "brain"
+    },
+    {
+      "path": "sql/09-functions",
+      "name": "09 - Functions",
+      "icon": "code"
     }
   ],
   "records": [
