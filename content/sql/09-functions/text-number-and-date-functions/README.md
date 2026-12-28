@@ -12,8 +12,8 @@ tags: ["sql", "functions"]
 | --- | --- |
 | Text: UPPER, LOWER, LENGTH, TRIM, concat with two pipes, SUBSTRING, REPLACE | Learned |
 | Numbers: ROUND, ABS, % (remainder) | Learned |
-| Dates: CURRENT_DATE, NOW(), EXTRACT, DATE literal | Learned |
-| Date maths (d + n, d1 - d2), COALESCE, CAST | Next |
+| Dates: CURRENT_DATE, NOW(), EXTRACT, DATE literal, date + n, date - date | Learned |
+| COALESCE, CAST | Learned |
 
 Syntax at a glance
 
@@ -178,12 +178,112 @@ A DATE column like done_on doesn't need this.
 
 | \# | Problem | Uses | Status |
 | --- | --- | --- | --- |
-| 1683 | Invalid Tweets | LENGTH | To do |
-| 620 | Not Boring Movies | %, &lt;&gt;, ORDER BY DESC | To do |
+| 1683 | Invalid Tweets | LENGTH | Solved |
+| 620 | Not Boring Movies | %, &lt;&gt;, ORDER BY DESC | Solved |
 | 1667 | Fix Names in a Table | UPPER, LOWER, SUBSTRING, concat | To do |
 | 1484 | Group Sold Products By The Date | COUNT(DISTINCT), STRING_AGG | To do |
 | 1661 | Average Time of Process per Machine | Self join, AVG, ROUND | To do |
-| 197 | Rising Temperature | Date maths (next) | Later |
-| 1251 | Average Selling Price | ROUND, BETWEEN, COALESCE (next) | Later |
+| 197 | Rising Temperature | Date maths (next) | To do |
+| 1251 | Average Selling Price | ROUND, BETWEEN, COALESCE (next) | To do |
 
 1667 tip: UPPER(SUBSTRING(name, 1, 1)) followed by LOWER(SUBSTRING(name, 2)), joined with two pipes.
+
+---
+
+### Why is a bare '2029-12-22' not a date?
+
+| You write | PostgreSQL sees |
+| --- | --- |
+| 'Gym' | Text |
+| '2029-12-22' | Text that only looks like a date |
+| DATE '2029-12-22' | A real date |
+
+```sql
+SELECT EXTRACT(DAY FROM DATE '2029-12-22');   -- 22
+```
+
+### How do I add days to a date?
+
+```sql
+date + number
+SELECT DATE '2026-12-28' + 1;    -- 2026-12-29
+SELECT DATE '2026-12-28' + 7;    -- 2027-01-04 (crosses month and year)
+SELECT DATE '2026-12-28' - 1;    -- 2026-12-27
+```
+
+### How do I get the days between two dates?
+
+```sql
+date1 - date2
+SELECT DATE '2026-12-28' - DATE '2026-12-20';   -- 8
+SELECT CURRENT_DATE - DATE '2026-12-15';         -- days since I started SQL
+
+SELECT done_on, CURRENT_DATE - done_on AS days_ago
+FROM habit_logs;                                 -- 8, 7, 6 on 28 Dec
+```
+
+| Maths | Result type |
+| --- | --- |
+| date + number | A date |
+| date - date | A number of days |
+
+LeetCode 197 (Rising Temperature) uses this in a self join: today.recordDate = yesterday.recordDate + 1
+
+### What does COALESCE do?
+
+```sql
+COALESCE(value, backup)
+SELECT COALESCE(5, 0);       -- 5
+SELECT COALESCE(NULL, 0);    -- 0
+SELECT name, COALESCE(goal_per_week, 0) FROM habits;   -- Meditate, Journal show 0
+```
+
+### How does COALESCE fix the disappearing sentence?
+
+```sql
+SELECT name || ' – goal ' || COALESCE(goal_per_week, 0) || ' days'
+FROM habits;     -- Meditate – goal 0 days (was NULL)
+```
+
+### What does CAST do?
+
+```sql
+CAST(value AS type)
+value::type                   -- PostgreSQL shortcut, same thing
+
+SELECT '2026-12-28'::DATE + 1;   -- 2026-12-29
+```
+
+| You write | Changes | Gives |
+| --- | --- | --- |
+| CAST('2026-12-28' AS DATE) | text to date | 2026-12-28 |
+| '42'::INTEGER | text to number | 42 |
+| 5::TEXT | number to text | '5' |
+
+---
+
+### Why is id % 2 &lt;&gt; 0 safer than id % 2 = 1?
+
+The remainder keeps the sign of the left number (sharing sweets: owing 7 sweets in 2s leaves -1 owed).
+
+| Number | % 2 | Odd? |
+| --- | --- | --- |
+| 7 | 1 | Yes |
+| \-7 | \-1 | Yes |
+| 6 | 0 | No |
+
+| Check | Catches 7 | Catches -7 |
+| --- | --- | --- |
+| = 1 | Yes | No |
+| &lt;&gt; 0 (not even) | Yes | Yes |
+
+% on decimals: 7.5 % 2 = 1.5. Use odd/even checks on whole numbers only. MOD(id, 2) is the same as id % 2.
+
+### LeetCode 620: Not Boring Movies (solved)
+
+```sql
+SELECT id, movie, description, rating
+FROM cinema
+WHERE description <> 'boring' AND id % 2 <> 0
+ORDER BY rating DESC;
+```
