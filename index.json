@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-28T10:22:34.294Z",
+  "updatedAt": "2026-12-28T10:23:15.972Z",
   "sections": [
     {
       "path": "sql",
@@ -217,19 +217,6 @@
       "summary": "COUNT, SUM, AVG, MIN, MAX, GROUP BY Covers Status COUNT(\\ ), COUNT(column), SUM, AVG, MIN, MAX Learned GROUP BY (COUNT, SUM per group) Learned HAVING, WHERE vs…"
     },
     {
-      "path": "sql/roadmap",
-      "title": "Roadmap",
-      "created": "2026-12-15",
-      "updated": "2026-12-28",
-      "status": "learning",
-      "tags": [
-        "roadmap",
-        "sql"
-      ],
-      "links": [],
-      "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
-    },
-    {
       "path": "sql/09-functions/text-number-and-date-functions",
       "title": "Text, number and date functions",
       "created": "2026-12-28",
@@ -241,6 +228,19 @@
       ],
       "links": [],
       "summary": "Text, number and date functions Covers Status Text: UPPER, LOWER, LENGTH, TRIM, concat with two pipes, SUBSTRING, REPLACE Learned Numbers: ROUND, ABS, % (remai…"
+    },
+    {
+      "path": "sql/roadmap",
+      "title": "Roadmap",
+      "created": "2026-12-15",
+      "updated": "2026-12-28",
+      "status": "learning",
+      "tags": [
+        "roadmap",
+        "sql"
+      ],
+      "links": [],
+      "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
     }
   ]
 }

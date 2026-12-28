@@ -14,7 +14,7 @@ tags: ["roadmap", "sql"]
 | Practice DB | `learn_sql` (PostgreSQL, DBeaver) |
 | Practice story | My self-management tool: tasks, habits |
 | Pace | 1–2 hours a day |
-| Current lesson | 6 – Text, number & date functions (to finish Phase 1), then 11 – CASE WHEN |
+| Current lesson | 11 – CASE WHEN |
 | Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data, 05 Filtering more, 06 Aggregates and GROUP BY, 07 Joins, 08 Subqueries, 09 Functions |
 
 ---
@@ -24,36 +24,36 @@ tags: ["roadmap", "sql"]
 | Item | Details |
 | --- | --- |
 | Last session | 2026-12-28 |
-| Lesson in progress | 6 – Text, number & date functions |
-| Done | HAVING revision (5 steps). Functions: UPPER, LOWER, LENGTH, TRIM, concat, SUBSTRING, REPLACE, ROUND, ABS, %, CURRENT_DATE, NOW(), EXTRACT, DATE literal |
-| Next step | Finish explaining why a bare text date fails (problem 2 of the 2029-12-32 error), then date maths (d + n, d1 - d2), COALESCE, CAST. Then tick Lesson 6 and start Lesson 11 CASE WHEN |
-| Open question | None. LeetCode to try: 1683, 620, 1667, 1484, 1661 |
+| Lesson finished | 6 – Text, number & date functions. Phase 1 is 100% |
+| Also done | LeetCode 620 (Not Boring Movies) and 1683 (Invalid Tweets); % with negative numbers |
+| Next step | Lesson 11: CASE WHEN syntax, one small step at a time, on habits and tasks |
+| Open question | None. LeetCode to try: 1667, 1484, 1661, 197, 1251 |
 
 ---
 
 ## 📊 Progress
 
 ```
-██████░░░░░░░░░░░░░░  28%   (9 of 32 lessons done)
+██████░░░░░░░░░░░░░░  31%   (10 of 32 lessons done)
 ```
 
 ```mermaid
 pie showData
     title Overall progress
-    "Done" : 9
-    "Left" : 23
+    "Done" : 10
+    "Left" : 22
 ```
 
 | Phase | Done | Total | % |
 | --- | --- | --- | --- |
-| 1 – SQL Basics | 5 | 6 | 83% |
+| 1 – SQL Basics | 6 | 6 | 100% |
 | 2 – Core SQL | 4 | 6 | 67% |
 | 3 – Advanced SQL | 0 | 6 | 0% |
 | 4 – SQL for Data Engineering | 0 | 7 | 0% |
 | 5 – Beyond SQL | 0 | 7 | 0% |
-| Overall | 9 | 32 | 28% |
+| Overall | 10 | 32 | 31% |
 
-Last updated: 2026-12-28 · In progress: Lesson 6 (functions: date maths, COALESCE, CAST next)
+Last updated: 2026-12-28 · Phase 1 complete 🎉 · In progress: Lesson 11 (CASE WHEN)
 
 ---
 
@@ -120,9 +120,9 @@ flowchart TD
     classDef todo fill:#334155,stroke:#475569,color:#e2e8f0
     classDef ends fill:#7c3aed,stroke:#6d28d9,color:#ffffff
 
-    class L1,L2,L3,L4,L5,L7,L8,L9,L10 done
-    class L6 current
-    class L11,L12,L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
+    class L1,L2,L3,L4,L5,L6,L7,L8,L9,L10 done
+    class L11 current
+    class L12,L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
     class START,GOAL ends
 ```
 
@@ -146,7 +146,7 @@ Phase 1 – SQL Basics (\~2 weeks)
 - [x] 3\. INSERT, UPDATE, DELETE
 - [x] 4\. SELECT, WHERE, ORDER BY, LIMIT
 - [x] 5\. AND/OR, IN, BETWEEN, LIKE, IS NULL
-- [ ] 6\. Text, number & date functions 🔄 in progress: text (UPPER, LOWER, LENGTH, TRIM, concat, SUBSTRING, REPLACE), numbers (ROUND, ABS, %), CURRENT_DATE, NOW, EXTRACT done; date maths, COALESCE, CAST next
+- [x] 6\. Text, number & date functions
 
 Phase 2 – Core SQL (\~3 weeks)
 
@@ -154,7 +154,7 @@ Phase 2 – Core SQL (\~3 weeks)
 - [x] 8\. Primary & foreign keys
 - [x] 9\. JOINs (inner, left, right, full, self)
 - [x] 10\. Subqueries
-- [ ] 11\. CASE WHEN
+- [ ] 11\. CASE WHEN 🔄 in progress: next, CASE WHEN syntax
 - [ ] 12\. UNION, INTERSECT, EXCEPT
 
 Phase 3 – Advanced SQL (\~3 weeks)
