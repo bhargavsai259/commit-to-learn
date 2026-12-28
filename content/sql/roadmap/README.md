@@ -1,7 +1,7 @@
 ---
 title: "Roadmap"
 created: 2026-12-15
-updated: 2026-12-27
+updated: 2026-12-28
 status: learning
 tags: ["roadmap", "sql"]
 ---
@@ -15,7 +15,7 @@ tags: ["roadmap", "sql"]
 | Practice story | My self-management tool: tasks, habits |
 | Pace | 1–2 hours a day |
 | Current lesson | 6 – Text, number & date functions (to finish Phase 1), then 11 – CASE WHEN |
-| Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data, 05 Filtering more, 06 Aggregates and GROUP BY, 07 Joins, 08 Subqueries |
+| Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data, 05 Filtering more, 06 Aggregates and GROUP BY, 07 Joins, 08 Subqueries, 09 Functions |
 
 ---
 
@@ -23,11 +23,11 @@ tags: ["roadmap", "sql"]
 
 | Item | Details |
 | --- | --- |
-| Last session | 2026-12-27 |
-| Lesson finished | 10 – Subqueries (7 EXISTS / NOT EXISTS drills all correct, LeetCode 1045 solved) |
-| Also practised | Aggregates step by step in DBeaver: 1 row without GROUP BY, piles, MIN/MAX per pile, COUNT(DISTINCT), the perfect-day HAVING query |
-| Next step | HAVING revision: Step 1 (the problem HAVING solves) done, continue from Step 2 (writing it). Then Lesson 6: text, number and date functions |
-| Open question | None (LeetCode 183, 1978, 176 still optional) |
+| Last session | 2026-12-28 |
+| Lesson in progress | 6 – Text, number & date functions |
+| Done | HAVING revision (5 steps). Functions: UPPER, LOWER, LENGTH, TRIM, concat, SUBSTRING, REPLACE, ROUND, ABS, %, CURRENT_DATE, NOW(), EXTRACT, DATE literal |
+| Next step | Finish explaining why a bare text date fails (problem 2 of the 2029-12-32 error), then date maths (d + n, d1 - d2), COALESCE, CAST. Then tick Lesson 6 and start Lesson 11 CASE WHEN |
+| Open question | None. LeetCode to try: 1683, 620, 1667, 1484, 1661 |
 
 ---
 
@@ -53,7 +53,7 @@ pie showData
 | 5 – Beyond SQL | 0 | 7 | 0% |
 | Overall | 9 | 32 | 28% |
 
-Last updated: 2026-12-27 · In progress: HAVING revision, then Lesson 6 (functions)
+Last updated: 2026-12-28 · In progress: Lesson 6 (functions: date maths, COALESCE, CAST next)
 
 ---
 
@@ -146,7 +146,7 @@ Phase 1 – SQL Basics (\~2 weeks)
 - [x] 3\. INSERT, UPDATE, DELETE
 - [x] 4\. SELECT, WHERE, ORDER BY, LIMIT
 - [x] 5\. AND/OR, IN, BETWEEN, LIKE, IS NULL
-- [ ] 6\. Text, number & date functions 🔄 in progress: next (after a short HAVING revision)
+- [ ] 6\. Text, number & date functions 🔄 in progress: text (UPPER, LOWER, LENGTH, TRIM, concat, SUBSTRING, REPLACE), numbers (ROUND, ABS, %), CURRENT_DATE, NOW, EXTRACT done; date maths, COALESCE, CAST next
 
 Phase 2 – Core SQL (\~3 weeks)
 
