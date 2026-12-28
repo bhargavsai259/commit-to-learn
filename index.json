@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-28T07:38:09.705Z",
+  "updatedAt": "2026-12-28T07:38:51.402Z",
   "sections": [
     {
       "path": "sql",
@@ -228,6 +228,19 @@
       ],
       "links": [],
       "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
+    },
+    {
+      "path": "sql/09-functions/text-number-and-date-functions",
+      "title": "Text, number and date functions",
+      "created": "2026-12-28",
+      "updated": "2026-12-28",
+      "status": "learning",
+      "tags": [
+        "sql",
+        "functions"
+      ],
+      "links": [],
+      "summary": "Text, number and date functions Covers Status Text: UPPER, LOWER, LENGTH, TRIM, concat with two pipes, SUBSTRING, REPLACE Learned Numbers: ROUND, ABS, % (remai…"
     }
   ]
 }
