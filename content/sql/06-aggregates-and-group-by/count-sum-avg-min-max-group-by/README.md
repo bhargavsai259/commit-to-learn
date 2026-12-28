@@ -1,7 +1,7 @@
 ---
 title: "COUNT, SUM, AVG, MIN, MAX, GROUP BY"
 created: 2026-12-19
-updated: 2026-12-27
+updated: 2026-12-28
 status: learning
 tags: ["sql", "aggregates"]
 ---
@@ -368,3 +368,74 @@ HAVING COUNT(DISTINCT habit_id) = (SELECT COUNT(DISTINCT habit_id) FROM habit_lo
 | HAVING … = … | Keep the day only if it did all of them |
 
 Same pattern as LeetCode 1045 (customers who bought all products).
+
+---
+
+### HAVING revision: which piles survive HAVING COUNT(\*) &gt;= 2?
+
+```sql
+SELECT habit_id, COUNT(*)
+FROM habit_logs
+GROUP BY habit_id
+HAVING COUNT(*) >= 2;      -- 3 | 3, 5 | 2
+```
+
+| Pile | COUNT(\*) | &gt;= 2? | Kept? |
+| --- | --- | --- | --- |
+| 3 | 3 | Yes | Yes |
+| 5 | 2 | Yes | Yes |
+| 2 | 1 | No | Removed |
+
+### What happens when WHERE and HAVING are in one query?
+
+```sql
+SELECT habit_id, COUNT(*)
+FROM habit_logs
+WHERE done_on >= '2026-12-21'
+GROUP BY habit_id
+HAVING COUNT(*) >= 2;      -- 3 | 2, 5 | 2
+```
+
+| Order | Step | Effect |
+| --- | --- | --- |
+| 1 | WHERE | Removes the 20 Dec row (6 → 5 rows) |
+| 2 | GROUP BY | Piles: 3 → 2 rows, 5 → 2, 2 → 1 |
+| 3 | HAVING | Removes pile 2 |
+
+Habit 3 counts 2, not 3, because WHERE removed a row before counting.
+
+### Can HAVING use aggregates other than COUNT?
+
+```sql
+SELECT habit_id, MIN(done_on)
+FROM habit_logs
+GROUP BY habit_id
+HAVING MIN(done_on) >= '2026-12-21';   -- habits 5 and 2 (started recently)
+```
+
+| You write | Keeps piles where |
+| --- | --- |
+| HAVING COUNT(\*) &gt;= 2 | 2 or more rows |
+| HAVING MIN(done_on) &gt;= '2026-12-21' | The first date is recent |
+| HAVING MAX(done_on) &lt; '2026-12-22' | Not done on the latest day |
+| HAVING SUM(…) &gt; 10 | Total above 10 |
+
+### How do I show names with HAVING?
+
+```sql
+SELECT h.name, COUNT(*)
+FROM habit_logs hl
+JOIN habits h ON hl.habit_id = h.id
+GROUP BY h.name
+HAVING COUNT(*) >= 2;      -- Learn SQL 3, Drink 3L water 2
+```
+
+| Order | Clause | Job |
+| --- | --- | --- |
+| 1 | SELECT | What to show |
+| 2 | FROM … JOIN … ON | Tables glued together |
+| 3 | WHERE | Remove rows |
+| 4 | GROUP BY | Make piles |
+| 5 | HAVING | Remove piles |
+| 6 | ORDER BY | Sort |
+| 7 | LIMIT | Keep the first N |

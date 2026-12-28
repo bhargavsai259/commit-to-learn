@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-28T07:38:51.402Z",
+  "updatedAt": "2026-12-28T07:39:28.154Z",
   "sections": [
     {
       "path": "sql",
@@ -191,19 +191,6 @@
       "summary": "JOIN, LEFT, RIGHT, FULL, SELF JOIN Covers Status JOIN (inner), aliases, JOIN with WHERE, GROUP BY, HAVING, ORDER BY Learned LEFT JOIN, finding missing rows wit…"
     },
     {
-      "path": "sql/06-aggregates-and-group-by/count-sum-avg-min-max-group-by",
-      "title": "COUNT, SUM, AVG, MIN, MAX, GROUP BY",
-      "created": "2026-12-19",
-      "updated": "2026-12-27",
-      "status": "learning",
-      "tags": [
-        "sql",
-        "aggregates"
-      ],
-      "links": [],
-      "summary": "COUNT, SUM, AVG, MIN, MAX, GROUP BY Covers Status COUNT(\\ ), COUNT(column), SUM, AVG, MIN, MAX Learned GROUP BY (COUNT, SUM per group) Learned HAVING, WHERE vs…"
-    },
-    {
       "path": "sql/08-subqueries/subqueries-value-in-list-from-table-exists",
       "title": "Subqueries: value, IN list, FROM table, EXISTS",
       "created": "2026-12-25",
@@ -241,6 +228,19 @@
       ],
       "links": [],
       "summary": "Text, number and date functions Covers Status Text: UPPER, LOWER, LENGTH, TRIM, concat with two pipes, SUBSTRING, REPLACE Learned Numbers: ROUND, ABS, % (remai…"
+    },
+    {
+      "path": "sql/06-aggregates-and-group-by/count-sum-avg-min-max-group-by",
+      "title": "COUNT, SUM, AVG, MIN, MAX, GROUP BY",
+      "created": "2026-12-19",
+      "updated": "2026-12-28",
+      "status": "learning",
+      "tags": [
+        "sql",
+        "aggregates"
+      ],
+      "links": [],
+      "summary": "COUNT, SUM, AVG, MIN, MAX, GROUP BY Covers Status COUNT(\\ ), COUNT(column), SUM, AVG, MIN, MAX Learned GROUP BY (COUNT, SUM per group) Learned HAVING, WHERE vs…"
     }
   ]
 }
