@@ -1,7 +1,7 @@
 ---
 title: "Roadmap"
 created: 2026-12-15
-updated: 2026-12-28
+updated: 2027-01-01
 status: learning
 tags: ["roadmap", "sql"]
 ---
@@ -15,7 +15,7 @@ tags: ["roadmap", "sql"]
 | Practice story | My self-management tool: tasks, habits |
 | Pace | 1–2 hours a day |
 | Current lesson | 11 – CASE WHEN |
-| Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data, 05 Filtering more, 06 Aggregates and GROUP BY, 07 Joins, 08 Subqueries, 09 Functions |
+| Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data, 05 Filtering more, 06 Aggregates and GROUP BY, 07 Joins, 08 Subqueries, 09 Functions, 10 CASE WHEN |
 
 ---
 
@@ -23,11 +23,11 @@ tags: ["roadmap", "sql"]
 
 | Item | Details |
 | --- | --- |
-| Last session | 2026-12-28 |
-| Lesson finished | 6 – Text, number & date functions. Phase 1 is 100% |
-| Also done | LeetCode 620 (Not Boring Movies) and 1683 (Invalid Tweets); % with negative numbers |
-| Next step | Lesson 11: CASE WHEN syntax, one small step at a time, on habits and tasks |
-| Open question | None. LeetCode to try: 1667, 1484, 1661, 197, 1251 |
+| Last session | 2027-01-01 |
+| Lesson in progress | 11 – CASE WHEN |
+| Done | CASE WHEN basics (syntax, AS, multiple WHEN, NULL first). LeetCode solved: 1978, 1873, 610, 627 |
+| Next step | CASE inside aggregates: SUM(CASE …) and AVG(CASE …), step by step on habits and habit_logs. Then LeetCode 1393, 1211, 1934, 1193, tick Lesson 11, then Lesson 12: UNION, INTERSECT, EXCEPT |
+| Open question | None |
 
 ---
 
@@ -53,7 +53,7 @@ pie showData
 | 5 – Beyond SQL | 0 | 7 | 0% |
 | Overall | 10 | 32 | 31% |
 
-Last updated: 2026-12-28 · Phase 1 complete 🎉 · In progress: Lesson 11 (CASE WHEN)
+Last updated: 2027-01-01 · In progress: Lesson 11 (CASE inside aggregates next)
 
 ---
 
@@ -154,7 +154,7 @@ Phase 2 – Core SQL (\~3 weeks)
 - [x] 8\. Primary & foreign keys
 - [x] 9\. JOINs (inner, left, right, full, self)
 - [x] 10\. Subqueries
-- [ ] 11\. CASE WHEN 🔄 in progress: next, CASE WHEN syntax
+- [ ] 11\. CASE WHEN 🔄 in progress: syntax, AS, multiple WHEN, NULL first done; LeetCode 1873, 610, 627 solved; CASE inside aggregates next
 - [ ] 12\. UNION, INTERSECT, EXCEPT
 
 Phase 3 – Advanced SQL (\~3 weeks)
