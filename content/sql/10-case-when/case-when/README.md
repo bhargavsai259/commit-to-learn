@@ -12,7 +12,7 @@ tags: ["sql", "case-when"]
 | --- | --- |
 | CASE WHEN idea, syntax, AS, multiple WHEN, NULL handling | Learned |
 | LeetCode 1873, 610, 627 | Solved |
-| CASE inside aggregates: SUM(CASE …), AVG(CASE …) | Next |
+| CASE inside aggregates: SUM(CASE …), AVG(CASE …), with GROUP BY | Learned |
 
 Syntax at a glance
 
@@ -105,8 +105,57 @@ FROM habits;
 | 1934 | Confirmation Rate | LEFT JOIN + AVG(CASE …) + ROUND | To do |
 | 1193 | Monthly Transactions I | SUM(CASE …), TO_CHAR(date, 'YYYY-MM') | To do |
 
-### What is CASE inside an aggregate? (next)
+### What is CASE inside an aggregate?
+
+CASE gives 1 or 0 per row, so an aggregate can add or average them.
 
 ```sql
-SUM(CASE WHEN state = 'approved' THEN 1 ELSE 0 END)   -- count only approved rows
+SELECT name, CASE WHEN goal_per_week >= 5 THEN 1 ELSE 0 END AS is_hard
+FROM habits;            -- 1 for hard habits, 0 for the rest
+
+SELECT SUM(CASE WHEN goal_per_week >= 5 THEN 1 ELSE 0 END) AS hard_habits
+FROM habits;            -- 4
 ```
+
+### Why count with SUM(CASE …) instead of WHERE?
+
+| Way | Answer |
+| --- | --- |
+| SELECT COUNT(\*) FROM habits WHERE goal_per_week &gt;= 5; | 4 |
+| SELECT SUM(CASE WHEN goal_per_week &gt;= 5 THEN 1 ELSE 0 END) FROM habits; | 4 |
+
+Same answer. The reason to use SUM(CASE): several counts side by side in one query.
+
+```sql
+SELECT
+    SUM(CASE WHEN goal_per_week >= 5 THEN 1 ELSE 0 END) AS hard,   -- 4
+    SUM(CASE WHEN goal_per_week < 5  THEN 1 ELSE 0 END) AS easy    -- 2
+FROM habits;
+```
+
+### How does SUM(CASE …) work with GROUP BY?
+
+```sql
+SELECT habit_id,
+       COUNT(*) AS total_logs,
+       SUM(CASE WHEN done_on = '2026-12-22' THEN 1 ELSE 0 END) AS on_22nd
+FROM habit_logs
+GROUP BY habit_id;      -- 3: 3 and 1, 5: 2 and 1, 2: 1 and 1
+```
+
+### How does AVG(CASE …) give a percentage?
+
+| Values | AVG | Means |
+| --- | --- | --- |
+| 1, 1, 0, 0 | 0.5 | 50% |
+| 1, 1, 1, 0 | 0.75 | 75% |
+
+```sql
+SELECT ROUND(AVG(CASE WHEN goal_per_week >= 5 THEN 1 ELSE 0 END), 2) AS hard_share
+FROM habits;            -- 0.50 (4 of 8)
+```
+
+| Pattern | Does | LeetCode |
+| --- | --- | --- |
+| SUM(CASE WHEN … THEN 1 ELSE 0 END) | Count rows matching a rule | 1393, 1193 |
+| AVG(CASE WHEN … THEN 1 ELSE 0 END) | Share (percentage) matching | 1934, 1211 |

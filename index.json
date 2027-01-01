@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-01T12:52:40.972Z",
+  "updatedAt": "2027-01-01T13:15:38.860Z",
   "sections": [
     {
       "path": "sql",
@@ -222,19 +222,6 @@
       "summary": "Text, number and date functions Covers Status Text: UPPER, LOWER, LENGTH, TRIM, concat with two pipes, SUBSTRING, REPLACE Learned Numbers: ROUND, ABS, % (remai…"
     },
     {
-      "path": "sql/10-case-when/case-when",
-      "title": "CASE WHEN",
-      "created": "2027-01-01",
-      "updated": "2027-01-01",
-      "status": "learning",
-      "tags": [
-        "sql",
-        "case-when"
-      ],
-      "links": [],
-      "summary": "CASE WHEN Covers Status CASE WHEN idea, syntax, AS, multiple WHEN, NULL handling Learned LeetCode 1873, 610, 627 Solved CASE inside aggregates: SUM(CASE …), AV…"
-    },
-    {
       "path": "sql/08-subqueries/subqueries-value-in-list-from-table-exists",
       "title": "Subqueries: value, IN list, FROM table, EXISTS",
       "created": "2026-12-25",
@@ -259,6 +246,19 @@
       ],
       "links": [],
       "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
+    },
+    {
+      "path": "sql/10-case-when/case-when",
+      "title": "CASE WHEN",
+      "created": "2027-01-01",
+      "updated": "2027-01-01",
+      "status": "learning",
+      "tags": [
+        "sql",
+        "case-when"
+      ],
+      "links": [],
+      "summary": "CASE WHEN Covers Status CASE WHEN idea, syntax, AS, multiple WHEN, NULL handling Learned LeetCode 1873, 610, 627 Solved CASE inside aggregates: SUM(CASE …), AV…"
     }
   ]
 }
