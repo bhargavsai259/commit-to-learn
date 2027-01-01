@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-28T10:23:15.972Z",
+  "updatedAt": "2027-01-01T12:50:47.330Z",
   "sections": [
     {
       "path": "sql",
@@ -69,6 +69,11 @@
       "path": "sql/09-functions",
       "name": "09 - Functions",
       "icon": "code"
+    },
+    {
+      "path": "sql/10-case-when",
+      "name": "10 - CASE WHEN",
+      "icon": "binary-tree"
     }
   ],
   "records": [
