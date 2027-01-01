@@ -14,7 +14,7 @@ tags: ["roadmap", "sql"]
 | Practice DB | `learn_sql` (PostgreSQL, DBeaver) |
 | Practice story | My self-management tool: tasks, habits |
 | Pace | 1–2 hours a day |
-| Current lesson | 11 – CASE WHEN |
+| Current lesson | 12 – UNION, INTERSECT, EXCEPT |
 | Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data, 05 Filtering more, 06 Aggregates and GROUP BY, 07 Joins, 08 Subqueries, 09 Functions, 10 CASE WHEN |
 
 ---
@@ -24,9 +24,8 @@ tags: ["roadmap", "sql"]
 | Item | Details |
 | --- | --- |
 | Last session | 2027-01-01 |
-| Lesson in progress | 11 – CASE WHEN |
-| Done | CASE WHEN basics (syntax, AS, multiple WHEN, NULL first). LeetCode solved: 1978, 1873, 610, 627 |
-| Next step | CASE inside aggregates: SUM(CASE …) and AVG(CASE …), step by step on habits and habit_logs. Then LeetCode 1393, 1211, 1934, 1193, tick Lesson 11, then Lesson 12: UNION, INTERSECT, EXCEPT |
+| Lesson finished | 11 – CASE WHEN (incl. SUM(CASE …), AVG(CASE …), with GROUP BY) |
+| Next step | Lesson 12: UNION syntax, one small step at a time. Optional LeetCode: 1393, 1211, 1934, 1193 |
 | Open question | None |
 
 ---
@@ -34,26 +33,26 @@ tags: ["roadmap", "sql"]
 ## 📊 Progress
 
 ```
-██████░░░░░░░░░░░░░░  31%   (10 of 32 lessons done)
+███████░░░░░░░░░░░░░  34%   (11 of 32 lessons done)
 ```
 
 ```mermaid
 pie showData
     title Overall progress
-    "Done" : 10
-    "Left" : 22
+    "Done" : 11
+    "Left" : 21
 ```
 
 | Phase | Done | Total | % |
 | --- | --- | --- | --- |
 | 1 – SQL Basics | 6 | 6 | 100% |
-| 2 – Core SQL | 4 | 6 | 67% |
+| 2 – Core SQL | 5 | 6 | 83% |
 | 3 – Advanced SQL | 0 | 6 | 0% |
 | 4 – SQL for Data Engineering | 0 | 7 | 0% |
 | 5 – Beyond SQL | 0 | 7 | 0% |
-| Overall | 10 | 32 | 31% |
+| Overall | 11 | 32 | 34% |
 
-Last updated: 2027-01-01 · In progress: Lesson 11 (CASE inside aggregates next)
+Last updated: 2027-01-01 · In progress: Lesson 12 (UNION, INTERSECT, EXCEPT)
 
 ---
 
@@ -120,9 +119,9 @@ flowchart TD
     classDef todo fill:#334155,stroke:#475569,color:#e2e8f0
     classDef ends fill:#7c3aed,stroke:#6d28d9,color:#ffffff
 
-    class L1,L2,L3,L4,L5,L6,L7,L8,L9,L10 done
-    class L11 current
-    class L12,L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
+    class L1,L2,L3,L4,L5,L6,L7,L8,L9,L10,L11 done
+    class L12 current
+    class L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
     class START,GOAL ends
 ```
 
@@ -154,8 +153,8 @@ Phase 2 – Core SQL (\~3 weeks)
 - [x] 8\. Primary & foreign keys
 - [x] 9\. JOINs (inner, left, right, full, self)
 - [x] 10\. Subqueries
-- [ ] 11\. CASE WHEN 🔄 in progress: syntax, AS, multiple WHEN, NULL first done; LeetCode 1873, 610, 627 solved; CASE inside aggregates next
-- [ ] 12\. UNION, INTERSECT, EXCEPT
+- [x] 11\. CASE WHEN
+- [ ] 12\. UNION, INTERSECT, EXCEPT 🔄 in progress: next, UNION syntax
 
 Phase 3 – Advanced SQL (\~3 weeks)
 
