@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-01T12:51:27.193Z",
+  "updatedAt": "2027-01-01T12:52:05.375Z",
   "sections": [
     {
       "path": "sql",
@@ -196,19 +196,6 @@
       "summary": "JOIN, LEFT, RIGHT, FULL, SELF JOIN Covers Status JOIN (inner), aliases, JOIN with WHERE, GROUP BY, HAVING, ORDER BY Learned LEFT JOIN, finding missing rows wit…"
     },
     {
-      "path": "sql/08-subqueries/subqueries-value-in-list-from-table-exists",
-      "title": "Subqueries: value, IN list, FROM table, EXISTS",
-      "created": "2026-12-25",
-      "updated": "2026-12-27",
-      "status": "learning",
-      "tags": [
-        "sql",
-        "subqueries"
-      ],
-      "links": [],
-      "summary": "Subqueries: value, IN list, FROM table, EXISTS Covers Status Subquery returning one value (compare with = &gt; &lt;) Learned Subquery returning a list (IN, NOT…"
-    },
-    {
       "path": "sql/06-aggregates-and-group-by/count-sum-avg-min-max-group-by",
       "title": "COUNT, SUM, AVG, MIN, MAX, GROUP BY",
       "created": "2026-12-19",
@@ -259,6 +246,19 @@
       ],
       "links": [],
       "summary": "CASE WHEN Covers Status CASE WHEN idea, syntax, AS, multiple WHEN, NULL handling Learned LeetCode 1873, 610, 627 Solved CASE inside aggregates: SUM(CASE …), AV…"
+    },
+    {
+      "path": "sql/08-subqueries/subqueries-value-in-list-from-table-exists",
+      "title": "Subqueries: value, IN list, FROM table, EXISTS",
+      "created": "2026-12-25",
+      "updated": "2027-01-01",
+      "status": "learning",
+      "tags": [
+        "sql",
+        "subqueries"
+      ],
+      "links": [],
+      "summary": "Subqueries: value, IN list, FROM table, EXISTS Covers Status Subquery returning one value (compare with = &gt; &lt;) Learned Subquery returning a list (IN, NOT…"
     }
   ]
 }

@@ -1,7 +1,7 @@
 ---
 title: "Subqueries: value, IN list, FROM table, EXISTS"
 created: 2026-12-25
-updated: 2026-12-27
+updated: 2027-01-01
 status: learning
 tags: ["sql", "subqueries"]
 ---
@@ -246,7 +246,7 @@ Look up = search for a matching row.
 | \# | Problem | Try with | Status |
 | --- | --- | --- | --- |
 | 183 | Customers Who Never Order | NOT EXISTS, NOT IN, LEFT JOIN … IS NULL (all 3) | To do |
-| 1978 | Employees Whose Manager Left the Company | NOT IN (SELECT id …) AND salary &lt; … | To do |
+| 1978 | Employees Whose Manager Left the Company | NOT IN (SELECT id …) AND salary &lt; … | Solved |
 | 176 | Second Highest Salary | MAX(salary) WHERE salary &lt; (SELECT MAX(salary) …), returns NULL if none | To do |
 | 1045 | Customers Who Bought All Products | HAVING COUNT(DISTINCT …) = (SELECT COUNT(\*) FROM product) | Solved (fixed COUNT DISTINCT) |
 
@@ -335,3 +335,45 @@ HAVING COUNT(DISTINCT product_key) = (SELECT COUNT(*) FROM Product);
 
 > [!WARNING]
 > My mistake: used HAVING COUNT(*). The Customer table can repeat a purchase (2, 6 twice), so COUNT(*) gives 2 and wrongly looks like "bought everything". COUNT(DISTINCT product_key) gives 1.
+
+---
+
+### LeetCode 1978: Employees Whose Manager Left the Company (solved)
+
+Rules: salary &lt; 30000, manager_id is not NULL, and no employee exists with that manager_id.
+
+```sql
+SELECT e.employee_id
+FROM Employees e
+WHERE e.salary < 30000
+  AND e.manager_id IS NOT NULL
+  AND NOT EXISTS (
+        SELECT 1
+        FROM Employees m
+        WHERE m.employee_id = e.manager_id
+      )
+ORDER BY e.employee_id;
+```
+
+| Alias | Job |
+| --- | --- |
+| e | The employee I'm checking right now |
+| m | The copy I search to find their manager |
+| m.employee_id = e.manager_id | Find the boss whose id equals this person's manager_id |
+
+| Employee | manager_id | Manager exists in m? | Shown? |
+| --- | --- | --- | --- |
+| Kalel | 11 | Yes (Joziah) | No |
+| Joziah | 6 | No | Yes |
+
+| Is it efficient? | Why |
+| --- | --- |
+| Yes | NOT EXISTS becomes an anti-join; employee_id is the primary key (indexed); planner reorders WHERE conditions itself |
+
+| Other ways | Note |
+| --- | --- |
+| manager_id NOT IN (SELECT employee_id FROM Employees) | Works here because employee_id is never NULL; also skips NULL manager_ids |
+| LEFT JOIN … WHERE m.employee_id IS NULL | Same anti-join |
+
+> [!TIP]
+> Clean style: prefix every column with its alias (e.salary), simple filters first, NOT EXISTS last, one condition per line. ASC is the default.
