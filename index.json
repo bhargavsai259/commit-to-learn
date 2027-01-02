@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-02T14:04:47.182Z",
+  "updatedAt": "2027-01-02T14:05:25.795Z",
   "sections": [
     {
       "path": "sql",
@@ -253,19 +253,6 @@
       "summary": "CASE WHEN Covers Status CASE WHEN idea, syntax, AS, multiple WHEN, NULL handling Learned LeetCode 1873, 610, 627 Solved CASE inside aggregates: SUM(CASE …), AV…"
     },
     {
-      "path": "sql/roadmap",
-      "title": "Roadmap",
-      "created": "2026-12-15",
-      "updated": "2027-01-01",
-      "status": "learning",
-      "tags": [
-        "roadmap",
-        "sql"
-      ],
-      "links": [],
-      "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
-    },
-    {
       "path": "sql/11-union-intersect-except/union-union-all-intersect-except",
       "title": "UNION, UNION ALL, INTERSECT, EXCEPT",
       "created": "2027-01-02",
@@ -277,6 +264,19 @@
       ],
       "links": [],
       "summary": "UNION, UNION ALL, INTERSECT, EXCEPT Covers Status UNION, UNION ALL, INTERSECT, EXCEPT Learned LeetCode 1907, 602, 1341 To do Syntax at a glance What's the diff…"
+    },
+    {
+      "path": "sql/roadmap",
+      "title": "Roadmap",
+      "created": "2026-12-15",
+      "updated": "2027-01-02",
+      "status": "learning",
+      "tags": [
+        "roadmap",
+        "sql"
+      ],
+      "links": [],
+      "summary": "SQL → Data Engineer Roadmap Item Details Started 2026-12-15 Practice DB learn sql (PostgreSQL, DBeaver) Practice story My self-management tool: tasks, habits P…"
     }
   ]
 }

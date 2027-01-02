@@ -1,7 +1,7 @@
 ---
 title: "Roadmap"
 created: 2026-12-15
-updated: 2027-01-01
+updated: 2027-01-02
 status: learning
 tags: ["roadmap", "sql"]
 ---
@@ -14,8 +14,8 @@ tags: ["roadmap", "sql"]
 | Practice DB | `learn_sql` (PostgreSQL, DBeaver) |
 | Practice story | My self-management tool: tasks, habits |
 | Pace | 1–2 hours a day |
-| Current lesson | 12 – UNION, INTERSECT, EXCEPT |
-| Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data, 05 Filtering more, 06 Aggregates and GROUP BY, 07 Joins, 08 Subqueries, 09 Functions, 10 CASE WHEN |
+| Current lesson | 13 – CTEs (WITH) |
+| Notes | sql › 01 Basics, 02 Data types, 03 Create and change data, 04 Reading data, 05 Filtering more, 06 Aggregates and GROUP BY, 07 Joins, 08 Subqueries, 09 Functions, 10 CASE WHEN, 11 UNION INTERSECT EXCEPT |
 
 ---
 
@@ -23,36 +23,36 @@ tags: ["roadmap", "sql"]
 
 | Item | Details |
 | --- | --- |
-| Last session | 2027-01-01 |
-| Lesson finished | 11 – CASE WHEN (incl. SUM(CASE …), AVG(CASE …), with GROUP BY) |
-| Next step | Lesson 12: UNION syntax, one small step at a time. Optional LeetCode: 1393, 1211, 1934, 1193 |
-| Open question | None |
+| Last session | 2027-01-02 |
+| Lesson finished | 12 – UNION, UNION ALL, INTERSECT, EXCEPT. Phase 2 is 100% |
+| Next step | Phase 3 starts: Lesson 13 CTEs (WITH), syntax first, one small step at a time |
+| Open question | None. Optional LeetCode: 1907, 602, 1341 (UNION), 1393, 1211, 1934, 1193 (CASE) |
 
 ---
 
 ## 📊 Progress
 
 ```
-███████░░░░░░░░░░░░░  34%   (11 of 32 lessons done)
+████████░░░░░░░░░░░░  38%   (12 of 32 lessons done)
 ```
 
 ```mermaid
 pie showData
     title Overall progress
-    "Done" : 11
-    "Left" : 21
+    "Done" : 12
+    "Left" : 20
 ```
 
 | Phase | Done | Total | % |
 | --- | --- | --- | --- |
 | 1 – SQL Basics | 6 | 6 | 100% |
-| 2 – Core SQL | 5 | 6 | 83% |
+| 2 – Core SQL | 6 | 6 | 100% |
 | 3 – Advanced SQL | 0 | 6 | 0% |
 | 4 – SQL for Data Engineering | 0 | 7 | 0% |
 | 5 – Beyond SQL | 0 | 7 | 0% |
-| Overall | 11 | 32 | 34% |
+| Overall | 12 | 32 | 38% |
 
-Last updated: 2027-01-01 · In progress: Lesson 12 (UNION, INTERSECT, EXCEPT)
+Last updated: 2027-01-02 · Phases 1 and 2 complete 🎉 · In progress: Lesson 13 (CTEs)
 
 ---
 
@@ -119,9 +119,9 @@ flowchart TD
     classDef todo fill:#334155,stroke:#475569,color:#e2e8f0
     classDef ends fill:#7c3aed,stroke:#6d28d9,color:#ffffff
 
-    class L1,L2,L3,L4,L5,L6,L7,L8,L9,L10,L11 done
-    class L12 current
-    class L13,L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
+    class L1,L2,L3,L4,L5,L6,L7,L8,L9,L10,L11,L12 done
+    class L13 current
+    class L14,L15,L16,L17,L18,L19,L20,L21,L22,L23,L24,L25,S26,S27,S28,S29,S30,S31,S32 todo
     class START,GOAL ends
 ```
 
@@ -154,11 +154,11 @@ Phase 2 – Core SQL (\~3 weeks)
 - [x] 9\. JOINs (inner, left, right, full, self)
 - [x] 10\. Subqueries
 - [x] 11\. CASE WHEN
-- [ ] 12\. UNION, INTERSECT, EXCEPT 🔄 in progress: next, UNION syntax
+- [x] 12\. UNION, INTERSECT, EXCEPT
 
 Phase 3 – Advanced SQL (\~3 weeks)
 
-- [ ] 13\. CTEs (WITH)
+- [ ] 13\. CTEs (WITH) 🔄 in progress: next, WITH syntax
 - [ ] 14\. Window functions
 - [ ] 15\. Removing duplicates
 - [ ] 16\. Views & materialized views
