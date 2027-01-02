@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-01T13:16:17.716Z",
+  "updatedAt": "2027-01-02T14:04:12.685Z",
   "sections": [
     {
       "path": "sql",
@@ -74,6 +74,11 @@
       "path": "sql/10-case-when",
       "name": "10 - CASE WHEN",
       "icon": "binary-tree"
+    },
+    {
+      "path": "sql/11-union-intersect-except",
+      "name": "11 - UNION, INTERSECT, EXCEPT",
+      "icon": "server"
     }
   ],
   "records": [
